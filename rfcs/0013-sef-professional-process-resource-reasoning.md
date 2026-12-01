@@ -1,6 +1,6 @@
 # RFC 0013 — Professional process, estimation and resource reasoning in SEF
 
-- **Status:** `draft`
+- **Status:** `accepted`
 - **Author:** 0xBUFF (proposal prepared for steward review)
 - **Created:** 2026-12-01
 - **Last updated:** 2026-12-01
@@ -97,7 +97,7 @@ Use successors AS9 → AS13 and AS8 → AS14. Preserve all existing outcome desc
 
 Review the precise source changes against the pinned predecessor and verify every predecessor outcome, assessment field and current/historical reference. Verify O25 preparation and evidence for both initial and revised plan, O26 preparation and an actual comparable local resource indicator plus qualified model. Recount modules, lessons, outcomes and assessments from source. Add regression checks for successor mappings, retained predecessor clauses and negative cases (e.g. missing estimate revision or unsupported proxy-to-energy claim in the required contract). Run the full current-curriculum, SEF integrity, inventory, documentation, links, DCO and applicable Toolkit/consumer checks on the actual implementation revision.
 
-Before readiness, run a disposable synthetic-feature resource comparison with independent expected output and actual indicator, review a complete sample initial/observed/revised effort trail, obtain independent academic review and measure learner/reviewer workload. No actual learner trial, energy measurement, full assessment or hosted implementation validation is claimed by this draft.
+Before readiness, run a disposable synthetic-feature resource comparison with independent expected output and actual indicator, review a complete sample initial/observed/revised effort trail, obtain independent academic review and measure learner/reviewer workload. A disposable Python standard-library probe compared two CSV line-ending representations with quoted synthetic rows, including embedded newline, comma and quote cases. Both decoded to the independently specified four rows; observed sizes were 69 and 65 bytes. For 100 equivalent retained copies the simple model gives 6,900 and 6,500 bytes, excluding filesystem overhead and other workload effects. This proves bounded mechanism feasibility only, not environmental benefit or a mandated format choice. No actual learner trial, observed effort trajectory, energy measurement, full assessment or hosted implementation validation is claimed.
 
 ## 9. Open questions
 
@@ -105,9 +105,9 @@ Whether the added preparation and evidence fit the existing workload; which reso
 
 ## 10. Decision
 
-- **Decision:** Pending
-- **Decision date:** pending
-- **Decision-maker:** OEE steward
-- **Rationale:** pending
+- **Decision:** Accepted for bounded implementation
+- **Decision date:** 2026-12-01
+- **Decision-maker:** OEE steward, under [recorded delegated authority](https://github.com/0xbuffdev/open-engineering-education/pull/310#issuecomment-7317046596)
+- **Rationale:** Explicit common professional reasoning in existing SEF9 artifacts with no added summative count, preserved predecessor obligations and truthful resource claim boundaries.
 - **Conditions:** Separate accepted public decision and reviewed implementation, exact preservation and validation; independent academic review and actual learner/reviewer workload remain separate.
 - **Implementation pull request:** pending
