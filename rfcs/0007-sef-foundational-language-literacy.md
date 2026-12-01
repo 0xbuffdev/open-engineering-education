@@ -1,6 +1,6 @@
 # RFC 0007 — Foundational programming language literacy in SEF
 
-- **Status:** `draft`
+- **Status:** `accepted`
 - **Author:** 0xBUFF (proposal prepared for steward review)
 - **Created:** 2026-12-01
 - **Last updated:** 2026-12-01
@@ -123,9 +123,9 @@ Whether the bounded addition fits current novice study and review effort, whethe
 
 ## 10. Decision
 
-- **Decision:** Pending
-- **Decision date:** pending
-- **Decision-maker:** OEE steward
-- **Rationale:** pending
-- **Conditions:** pending
-- **Implementation pull request:** pending
+- **Decision:** Accepted for bounded implementation
+- **Decision date:** 2026-12-01
+- **Decision-maker:** OEE steward, recorded under delegated acceptance authority in [PR #296](https://github.com/0xbuffdev/open-engineering-education/pull/296#issuecomment-7313891255)
+- **Rationale:** Require observable shared language literacy in the existing SEF2 investigations without duplicating APP/SYS specialization or adding another course, module, language or project.
+- **Conditions:** Preserve predecessor obligations, prerequisites, draft status and historical evidence. Require review, technical checks and learner workload evidence; no release, readiness promotion or independent acceptance follows from this decision.
+- **Implementation pull request:** pending reviewed merge.
