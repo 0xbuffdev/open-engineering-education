@@ -57,6 +57,13 @@ class CommonAILiteracyTests(unittest.TestCase):
             with self.subTest(term=term):
                 with self.assertRaisesRegex(ValueError, term):
                     validate_literacy(blocks[3].replace(term, "removed"))
+        # Undo only RFC 0017 additions and current successor references.
+        blocks[2] = blocks[2].replace(
+            "SEF9-AS16** (required focused peer code review, authorization, standards interpretation and regression repair)",
+            "SEF9-AS10** (required focused peer code review, authorization and regression repair)", 1,
+        ).replace(", SEF9-O28\n", "\n", 1)
+        blocks[2] = re.sub(r"(?m) RFC 0017 addition: .+$", "", blocks[2])
+        blocks[7] = blocks[7].replace("SEF9-AS16,", "SEF9-AS10,", 1)
         blocks[3] = blocks[3].replace(
             "SEF9-AS15** (required common AI literacy, constrained assistant proposal and human verification)",
             "SEF9-AS4** (required constrained assistant proposal and human verification)", 1,
