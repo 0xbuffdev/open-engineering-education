@@ -311,6 +311,16 @@ Use these questions as a review aid, **not** a mandatory new metadata section or
 11. Are versioned source records and downstream consumers treated explicitly?
 12. Are readiness, conformance and performance claims limited to available evidence?
 
+### Final program readability review
+
+After a program's competency and instructional remediation, review the complete learner-facing source before recording its source-remediation checkpoint. Apply the Humanizer editorial method used for OEE-related documentation: read for the actual learner, mark unnecessary staging and repetition, rewrite in plain technical language, and compare the revision with the original. Check for unsupported additions, lost claims, ambiguous obligations, dense paragraphs, unnecessary emphasis and repetitive sentence structures.
+
+Review the program catalog and every course. Pay particular attention to orientation, prerequisites and tools, instructional descriptions, assessment navigation, workload explanations and revision notes. Use paragraphs, lists or tables where they make real relationships easier to follow. Keep lesson titles and descriptions specific; preserve parser-required headings, delimiters and metadata. Do not introduce a uniform presentation template or arbitrary lesson-count targets.
+
+Treat normative outcome and assessment wording, stable IDs, required evidence and review conditions, prerequisites, catalog rows, code, commands, paths, citations and historical records as protected during a prose-only pass. If a genuine contract defect is found, record it separately and follow the relevant governance instead of changing the requirement in an editorial PR. Correct demonstrably stale descriptive references to the current contract and retain the original historical evidence. A clearer description must not silently broaden or weaken an obligation.
+
+Check exact outcome and assessment preservation, metadata, instructional mappings, lesson sequence, source/catalog consistency, links and the applicable validators and regression tests. Record the editorial scope, meaningful changes, any remaining readability or workload limitations and validation results in the PR and existing program checkpoint. Apply the same review approach to SEF, APP, SYS, AI and SEC, adapting the writing to each discipline. This is non-normative authoring guidance; editorial quality is not evidence of measured learner feasibility, independent academic acceptance or a higher readiness status.
+
 ## 14. Editorial foundations and further reading
 
 These public sources informed the guide's research-led, outcome-aligned approach; they are **review references**, not mandatory learner resources or evidence of OEE accreditation.

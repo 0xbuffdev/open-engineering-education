@@ -12,7 +12,9 @@
 
 ## Overview
 
-Design, build, measure, review, release and defend **one useful command-line developer utility**. Before entry, an assessor verifies all ten prerequisite SEF course completions or genuinely governed assessed equivalences; an unverified prerequisite cannot be earned through this project. The learner scopes the useful problem at the first teaching stage, develops the **same artifact** through test-driven changes and measured decisions, and presents the result under an unfamiliar unassisted defense. The ten-course graduation index records authentic prior evidence and meaningful application or conceptual transfer, **not** ten miniature re-assessments.
+Design, build, measure, review, release and defend **one useful command-line developer utility**. An assessor must verify all ten prerequisite SEF course completions or genuinely governed assessed equivalences before entry. The project cannot award missing prerequisite credit.
+
+Scope a useful problem in the first teaching stage. Develop the **same artifact** through test-driven changes and measured decisions, then defend it through an unfamiliar unassisted challenge. The ten-course graduation index records authentic prior evidence and meaningful application or conceptual transfer. It does not require ten miniature re-assessments.
 
 The capstone integrates software construction, algorithms, data structures, computing/operating-system models, version control, testing, debugging, reproducible measurement, mathematical reasoning and the professional responsibilities acquired throughout SEF. [SEF9](SEF9.md) supplies **honest risk communication**, non-AI ethics, licensing, privacy, accessible communication and truthful AI-use disclosures; those obligations still apply to hand-written code. **Integration is not a requirement to embed every earlier course's tool or exercise into one utility.** A Python-only tool need not implement C pointers or Unix sockets; a command-line tool need not manufacture calculus or a hardware simulator. Prior course evidence establishes that mastery, while the capstone makes genuine, relevant transfer visible and tests its own technical and professional claims.
 
@@ -87,7 +89,7 @@ For each row, link the prior assessment/decision and identify the one most relev
 2. **Select and bound one useful problem** — Choose a genuinely useful and feasible developer-utility problem, identify intended users and a substantive core algorithm/operation, then reject unrelated stretch features, copied tutorials and artificial predecessor demonstrations.
 3. **State the operating envelope** — Declare nonprivileged commands, supported tools, disposable paths, data limits, file permissions and safe cleanup before accepting a potentially destructive project.
 4. **Define observable CLI contracts** — Specify actual commands, argument/input validation, text or binary output, exit codes and persistence effects for an unfamiliar reader.
-5. **Construct independent acceptance oracles** — Derive normal, empty, boundary, malformed and operational-failure expectations from requirements rather than copying the first implementation.
+5. **Construct independent acceptance oracles** — Derive expected results for normal, empty, boundary, malformed and operational-failure cases from the requirements. Keep the expectations independent of the first implementation.
 6. **Identify real professional risk** — Map data loss, private reporting, missing code rights or inaccessible evidence to plausible harm, an accountable authority and a proportionate safe fallback.
 7. **Review and revise the brief** — Challenge an assumption with a reproducible input and record actual scope approval or a clearly labeled structured self-review before implementation.
 

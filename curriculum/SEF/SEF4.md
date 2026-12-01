@@ -12,7 +12,7 @@
 
 ## Overview
 
-Learn to select, implement, test, and explain core data structures and algorithms. Build linear containers, linked lists, search trees, and graph traversals; compare sorting and search procedures; reason about invariants, asymptotic and amortized cost, heap-based scheduling, shortest paths, dependency graphs, dynamic programming, and the foundations of computability and tractability. The emphasis is on **demonstrated correctness and an honest analysis of trade-offs**, not a collection of completed coding exercises.
+Learn to select, implement, test and explain core data structures and algorithms. Build linear containers, linked lists and search trees, and implement graph traversals. Compare sorting and search procedures. Study invariants, asymptotic and amortized cost, heap-based scheduling, shortest paths, dependency graphs and dynamic programming before examining computability and tractability. For each implementation, demonstrate correctness and explain its trade-offs.
 
 Python 3.11 or later and its standard library are the reference environment. All required work can be completed offline in a learner-controlled, nonprivileged environment without purchased material, private grading software or network access. Learners may use `unittest`, `collections`, `random`, `timeit`, and other standard-library tools for fixtures, oracles, and measurements. Built-in `sorted` and `heapq` may be used as *independent references* but cannot replace an algorithm that the assessment explicitly asks the learner to implement. Record the actual interpreter version, platform, test commands, deterministic seeds, and performance-measurement limitations.
 
@@ -70,7 +70,7 @@ A **proof** addresses all inputs satisfying declared assumptions; a finite oracl
 
 1. **Course orientation and algorithmic responsibility** — Connect the history and practical uses of searching, sorting and data organization to executable procedures; explain why a plausible output or faster benchmark cannot establish correctness, and identify where SEF11 proof and SEF2 Python skills enter the course.
 2. **Contracts, domains and representations** — Translate an unfamiliar problem into explicit input domains, preconditions, postconditions and representation assumptions; distinguish a mathematical sequence from a mutable Python collection and reject hidden sortedness requirements.
-3. **Loop invariants and exit reasoning** — Identify initialization, preservation and the postcondition at exit for a loop using a bounded half-open interval; provide a counterexample when a claimed invariant is insufficient.
+3. **Loop invariants and exit reasoning** — For a loop over a bounded half-open interval, identify initialization, preservation and the postcondition at exit. Provide a counterexample when a claimed invariant is insufficient.
 4. **Termination variants and recursion** — Identify a natural-valued termination variant and a strictly smaller recursive subproblem; distinguish mathematical termination from Python's finite recursion-depth limit.
 5. **Algorithmic cost models** — Choose input-size parameters, counted operations and storage assumptions; explain why a Python slice, dictionary lookup or graph representation must not be treated as constant-time without a justified model.
 6. **Recurrence and asymptotic proof** — Obtain a recurrence and base case from actual recursive work, justify a bound with expansion/induction and distinguish the witness for Big-O from finite timing evidence.

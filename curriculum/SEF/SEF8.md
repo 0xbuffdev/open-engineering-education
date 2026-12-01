@@ -12,7 +12,9 @@
 
 ## Overview
 
-Use mathematics to explain and verify small numerical programs and to evaluate what their computed results can legitimately claim. Begin with domains, functions and limits; build dimensionally valid linear algebra; model probability before making statistical inferences; derive calculus results before numerically approximating them; then investigate floating-point errors and bounded gradient descent. Work from independently checkable derivations to Python computations, distinguishing exact identities, numerical approximations, statistical uncertainty and the limitations of finite evidence.
+Use mathematics to explain and verify small numerical programs and judge what their results can support. Begin with domains, functions and limits, followed by dimensionally valid linear algebra. Model probability before drawing statistical inferences. Derive calculus results before approximating them numerically, then investigate floating-point errors and bounded gradient descent.
+
+Work from independently checkable derivations to Python computations. Distinguish exact identities from numerical approximations, and account for statistical uncertainty and the limits of finite evidence.
 
 **SEF11 is the prerequisite**, providing arithmetic and algebraic fluency, logic, counting, proof, recurrence and graph reasoning for the numerical topics in this course. No separate entrance diagnostic is required here; mathematics support is available through formative review without an additional admission gate. SEF4 may proceed in parallel with SEF8 after SEF11, but both retain their own completion requirements.
 
@@ -53,7 +55,7 @@ The 12–14-week duration is provisional pending actual learner and reviewer cal
 2. **Domains and excluded inputs** — Evaluate polynomial and rational functions on declared domains, identify zero denominators, and give a counterexample when a function or composition is used outside its valid inputs.
 3. **Algebraic equations and function composition** — Factor and solve simple equations with independent substitution checks; trace both stages of a composed function and reject an undefined intermediate value.
 4. **Exponential growth and logarithms** — Apply exponent laws and inverse logarithm relationships with correct positive-argument restrictions, and distinguish a mathematical inverse from blindly reversing floating-point code.
-5. **Graphs, secants and rates** — Calculate coordinates and finite secant slopes for a simple function; explain what the observed rate tells us and why a rate measured over an interval is not automatically a derivative at a point.
+5. **Graphs, secants and rates** — Calculate coordinates and finite secant slopes for a simple function. Explain what the observed rate tells us and why a rate measured over an interval is not automatically a derivative at a point.
 6. **Limits, continuity and algebraic justification** — Establish elementary polynomial/rational limits using a stated domain and algebra rather than just tables; distinguish the limit at a point from the value assigned at that point.
 7. **Independent exact and approximate checks** — Use `fractions.Fraction` and selected `math` functions to compare hand-derived values with finite calculations, documenting invalid inputs and why rounded agreement does not prove a limiting claim.
 
