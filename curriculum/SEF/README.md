@@ -26,7 +26,7 @@ Learners who have satisfied the published course assessments can:
 - Apply C11 representation, conversion and object-lifetime rules, including pointer boundaries, allocation failures, undefined behavior, bounded parsing and owned data structures; explain native call traces, memory hierarchy and locality.
 - Use the Linux shell and foundational Unix interfaces for controlled files, processes, descriptors, signals, directories, pipes and loopback networking, while respecting Bash, C11, POSIX and Linux-specific boundaries; distinguish virtual addressing, private process state and process protection.
 - Use functions, vectors, matrices, probability, statistics, calculus and elementary numerical optimization to investigate programs with justified assumptions and uncertainty.
-- Deliver and defend a useful software project with traceable evidence, ethical and licensing decisions, privacy and accessibility safeguards, accurate AI-use disclosure where relevant, independent review and an unassisted technical challenge.
+- Deliver and defend a useful software project with traceable evidence, ethical and licensing decisions, threat modelling, authorization and cryptographic literacy, privacy and accessibility safeguards, accurate AI-use disclosure where relevant, independent review and an unassisted technical challenge.
 
 ## Program completion standard
 
@@ -75,14 +75,14 @@ The catalog gives one prerequisite-valid order. Different branches may proceed c
 - **Initial foundations:** SEF1 explains the bit-to-program machine model. SEF2 introduces Python, state, files and programming abstractions. SEF11 adds an ungraded arithmetic/algebra diagnostic and the mathematics needed for independent proof and counting.
 - **Branches after SEF2:** SEF3 develops Linux and shell skills, SEF5 covers Git, software design, verification and review, and SEF11 develops discrete mathematics. Following SEF11, **SEF4 and SEF8 may proceed concurrently**. Algorithms in SEF4 use SEF11; they do not secretly require SEF8 probability or calculus.
 - **C and Unix systems:** SEF6 follows SEF3, SEF4 and SEF5, applying prior programming and algorithm reasoning to C11 memory and failure-safe resource contracts. SEF7 follows SEF3 and SEF6, adding POSIX files, processes, pipes, directories and bounded local-loopback networking. Advanced SYS courses develop Rust, kernel, concurrency and multi-client systems skills after the SEF7 C/POSIX foundation. SEF7 remains responsible for its own assessed outcomes.
-- **Professional work:** SEF9 follows SEF5. Learners manage requirements and decisions, review changes, verify proposed AI code, address ethics, rights and privacy, and communicate accessibly. The exercises use locally prepared synthetic scenarios and can be completed without a paid assistant, private customer records or a hosted tracker.
+- **Professional work:** SEF9 follows SEF5. Learners manage requirements and decisions, review changes, verify proposed AI code, address ethics, rights, privacy and shared security foundations, and communicate accessibly. The exercises use locally prepared synthetic scenarios and can be completed without a paid assistant, private customer records or a hosted tracker.
 - **Graduation:** SEF10 starts after verified completion of the other ten courses. The learner implements one bounded project and explains relevant transfer from previous study; no second specialist application is required.
 
 ## Workload and pacing
 
 The listed durations are provisional estimates, generally based on 10–15 focused hours a week. Added together, the courses total **115–143 course-weeks**, approximately **1,150–2,145 focused hours** at those weekly workloads. These sums are **not an elapsed-time requirement**, a guaranteed graduation date or a fixed passing threshold. Parallel courses can shorten calendar time, while preparation, debugging, accessibility needs and review may increase individual study time.
 
-The current courses publish **154 learning outcomes and 68 required summative assessments**. These are source counts, not design targets or a requirement to submit 68 separate applications. A previously evaluated artifact may be reused where it genuinely demonstrates later published criteria. Actual assessed competence determines progress; planning estimates require calibration with real learner experience.
+The current courses publish **157 learning outcomes and 68 required summative assessments**. These are source counts, not design targets or a requirement to submit 68 separate applications. A previously evaluated artifact may be reused where it genuinely demonstrates later published criteria. Actual assessed competence determines progress; planning estimates require calibration with real learner experience.
 
 ## Course format and readiness
 

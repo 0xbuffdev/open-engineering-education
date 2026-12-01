@@ -76,17 +76,33 @@ class SEF9ProfessionalTests(unittest.TestCase):
         self.assertEqual(checksum(old_outcomes.rstrip()), PRIOR_OUTCOMES)
         blocks = assessment_blocks(completion)
         self.assertEqual(len(blocks), 8)
-        self.assertEqual([checksum(x) for x in blocks[:7]], list(PRIOR_ASSESSMENTS))
-        for i, block in enumerate(blocks[:7], start=1):
+        retained = list(blocks[:7])
+        headers = (
+            "required requirements, acceptance and traceable delivery plan",
+            "required decision records, alternatives and supersession",
+            "required focused peer code review and regression repair",
+        )
+        for index, outcome in enumerate(("SEF9-O21", "SEF9-O23", "SEF9-O22")):
+            retained[index] = re.sub(
+                r"(?m)^- \*\*SEF9-AS\d+\*\* \(required [^\n]+\)$",
+                f"- **SEF9-AS{index + 1}** ({headers[index]})",
+                retained[index], count=1,
+            ).replace(f", {outcome}\n", "\n", 1)
+            retained[index] = re.sub(
+                r"(?m)^(  - (?:Work|Criteria|Evidence): .+?) In addition, .+$",
+                r"\1", retained[index],
+            )
+        self.assertEqual([checksum(x) for x in retained], list(PRIOR_ASSESSMENTS))
+        for i, block in zip((9, 11, 10, 4, 5, 6, 7), blocks[:7], strict=True):
             self.assertTrue(block.startswith(f"- **SEF9-AS{i}**"))
 
-    def test_twenty_outcomes_and_eight_assessments_are_fully_mapped(self):
+    def test_twenty_three_outcomes_and_eight_assessments_are_fully_mapped(self):
         _, learning, _, completion = sections()
         ids = re.findall(r"(?m)^- \*\*(SEF9-O\d+):\*\*", learning)
-        self.assertEqual(ids, [f"SEF9-O{i}" for i in range(1, 21)])
+        self.assertEqual(ids, [f"SEF9-O{i}" for i in range(1, 24)])
         blocks = assessment_blocks(completion)
         claimed = set()
-        for i, block in enumerate(blocks, start=1):
+        for i, block in zip((9, 11, 10, 4, 5, 6, 7, 8), blocks, strict=True):
             self.assertTrue(block.startswith(f"- **SEF9-AS{i}**"))
             for section in ("Outcomes", "Work", "Criteria", "Evidence"):
                 self.assertRegex(block, rf"(?m)^  - {section}: \S")
