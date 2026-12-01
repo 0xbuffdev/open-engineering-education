@@ -69,7 +69,7 @@ For optional public technical reference, use the [WG14 C11 working-draft informa
 9. **Defined, unspecified, implementation-defined and undefined** — Classify an actual example of each C11 category, distinguishing a machine observation, a compiler warning and a standard-mandated result.
 10. **Object bytes versus portable values** — Read an initialized object representation through an `unsigned char` view, explain padding and nonportable raw-object serialization, and distinguish a C byte from an external eight-bit protocol octet.
 11. **Formatted output** — Match `printf` conversion specifiers to their argument types, including `%zu` for `size_t`, `%td` for `ptrdiff_t` and `%p` for a `void *` (convert an object pointer appropriately). Predict which format and argument pairs are valid; correct mismatches without executing undefined behavior.
-12. **Checked numeric input** — Interpret a decimal string using `strtol` with an explicit whitespace and range policy. Distinguish no digits, trailing invalid characters, `ERANGE` and values outside the destination type's range using the end-pointer and `errno`; apply the `unsigned char` or `EOF` argument rule for `ctype.h`. Compare valid and invalid inputs against the declared policy before accepting a converted value.
+12. **Checked numeric input** — Interpret a decimal string using `strtol` with base 10 and an explicit whitespace and range policy. Clear `errno` before conversion; distinguish no digits, trailing invalid characters, `ERANGE` and values outside the destination type's range using the end-pointer and `errno`. Pass only `EOF` or a value representable as `unsigned char` to `ctype.h` classification functions. Compare valid and invalid inputs against the declared policy before accepting a converted value.
 13. **A checked arithmetic and parsing regression** — Compare hand-derived limits, signed/unsigned values and valid/invalid decimal strings against the actual implementation; repair a defined failure and document why no result from running UB is required.
 
 *Optional practice:* Predict the output of a safe `UINT_MAX + 1u` program and identify which similar signed expression cannot be evaluated to obtain a portable observation.
@@ -121,8 +121,9 @@ For optional public technical reference, use the [WG14 C11 working-draft informa
 8. **Effective type, alignment and permitted byte access** — Analyze why incompatible type-punning and misaligned accesses may be invalid while `unsigned char` may inspect object representations; avoid unsupported union tricks.
 9. **Unsequenced side effects and semantic categories** — Diagnose an expression with unspecified evaluation order or unsequenced modification, separating C11 standard constraints from an optimizer's observed code path.
 10. **Strings require storage and terminators** — Model a NUL-terminated character array, `strlen` and permitted standard string operations, distinguishing a text string from a general byte buffer with embedded NULs.
-11. **Copying, overlap and bounded formatting** — Check `memcpy` versus `memmove` preconditions and `snprintf` size/return/truncation behavior; do not assume `strncpy` always produces a terminator.
-12. **A trace with unfamiliar boundary values** — Predict scalar, array and caller-visible values, four-element pointer relations and empty/invalid string policy, then compare real defined observations and a safe failure/repair regression.
+11. **Copying and overlapping storage** — Check source and destination ranges and compare `memcpy` with `memmove` when they overlap; explain why `strncpy` does not always produce a terminator. Predict whether a proposed copy respects its bounds and overlap preconditions without executing an invalid operation.
+12. **Bounded string formatting** — Use `snprintf` with a declared destination size; distinguish a negative return (encoding error), a result that fits and a result indicating truncation by comparing the nonnegative return to the supplied size. Trace the zero-size case and reject a truncated result when the caller requires a complete string.
+13. **A trace with unfamiliar boundary values** — Predict scalar, array and caller-visible values, four-element pointer relations and empty/invalid string policy, then compare real defined observations and a safe failure/repair regression.
 
 *Optional practice:* Diagram four array elements and a one-past pointer; predict which accesses or comparisons are permitted before compiling a safe trace.
 
@@ -167,13 +168,14 @@ For optional public technical reference, use the [WG14 C11 working-draft informa
 
 1. **Structures, nodes and member representation** — Model `struct` members, alignment and padding, nested ownership and a self-referential node pointer without treating raw memory layout as a public text or binary schema.
 2. **Unions and bit-fields have constraints** — Explain what selected union/bit-field declarations actually promise under C11 and why their implementation-sensitive representation is not a portable encoding.
-3. **Checked `FILE *` lifetime** — Use `fopen`, `fclose`, `fgets`, `fputs` and `fread`/`fwrite` with declared ownership and real return-value checks; separate clean EOF from I/O error with `feof`/`ferror`.
-4. **A declared line-record schema** — State integer ID, bounded name, delimiter, maximum line length, encoding assumptions and whether a final record may omit a newline.
-5. **Truncated `fgets` fragments** — Recognize when a line exceeds the input buffer; reject or explicitly drain an overlong record instead of accepting the first fragment as a complete message.
-6. **Numeric and character field validation** — Use `strtol`, `errno`, end-pointer, width/range and full-consumption checks, with correct `ctype.h` preconditions and a deterministic whitespace/duplicate-ID policy.
-7. **Invalid, empty and duplicate records** — Distinguish EOF, an empty valid file, malformed fields, duplicate keys, disallowed embedded NUL and failed reads, returning observable statuses without merging bad data.
-8. **Portable text writing and cleanup** — Serialize by documented fields rather than `fwrite(struct)` bytes; detect failed writes, close resources, and avoid publishing partial or unowned state after a rejected record.
-9. **Independent text fixtures and round-trip limits** — Hand-derive normal, truncated, delimiter, final-line, duplicate and I/O-fault examples; verify that encoder/decoder mutual agreement alone cannot establish a correct external schema.
+3. **Stream ownership and lifetime** — Use `fopen` with a declared access mode, check whether it succeeded, and give each opened `FILE *` one closing responsibility. Check the result of `fclose`, including a possible buffered-output failure, and do not reuse a closed stream.
+4. **Checked stream operations** — Interpret the actual return values of `fgets`, `fputs` and `fread`/`fwrite`, including a short transfer or failed write. Distinguish clean EOF from an I/O error with `feof`/`ferror` after an incomplete read; do not use the EOF indicator to predict whether the next read will succeed.
+5. **A declared line-record schema** — State integer ID, bounded name, delimiter, maximum line length, encoding assumptions and whether a final record may omit a newline.
+6. **Truncated `fgets` fragments** — Recognize when a line exceeds the input buffer; reject or explicitly drain an overlong record instead of accepting the first fragment as a complete message.
+7. **Numeric and character field validation** — Use `strtol`, `errno`, end-pointer, width/range and full-consumption checks, with correct `ctype.h` preconditions and a deterministic whitespace/duplicate-ID policy.
+8. **Invalid, empty and duplicate records** — Distinguish EOF, an empty valid file, malformed fields, duplicate keys, disallowed embedded NUL and failed reads, returning observable statuses without merging bad data.
+9. **Portable text writing and cleanup** — Serialize by documented fields rather than `fwrite(struct)` bytes; detect failed writes, close resources, and avoid publishing partial or unowned state after a rejected record.
+10. **Independent text fixtures and round-trip limits** — Hand-derive normal, truncated, delimiter, final-line, duplicate and I/O-fault examples; verify that encoder/decoder mutual agreement alone cannot establish a correct external schema.
 
 *Optional practice:* Feed an overlong line and a final line without newline into the same bounded text parser; predict two different outcomes according to the published policy.
 
