@@ -34,6 +34,10 @@ or real hardware work an entry requirement. Differences between the model
 and real systems must be explained rather than hidden.
 
 The duration is an initial planning estimate, not a readiness claim.
+RFC 0015 adds an estimated 1–2 focused hours of source preparation and
+comparison, 30–60 minutes of evidence integration and explanation, and
+15–30 minutes of reviewer effort. These increments are unmeasured;
+actual beginner workload requires calibration.
 Course completion depends on the outcome evidence below.
 
 ## Learning outcomes
@@ -45,6 +49,8 @@ Course completion depends on the outcome evidence below.
 - **SEF1-O5:** Encode and trace reference-machine instructions, including fetch/decode/execute, branching, memory effects, and explicit fault states.
 - **SEF1-O6:** Explain how memory-mapped devices, persistent storage, firmware, software, operating systems, and file systems relate without treating the teaching machine as a real OS.
 - **SEF1-O7:** Connect tested logic and storage components to a defensible end-to-end program-to-output trace, including assumptions, failures, and model limitations.
+
+- **SEF1-O8:** Explain and compare a bounded historical development in computing using attributable evidence, relate a changed technical capability and an enduring principle to the course machine model, and analyze a plausible societal benefit, access constraint or adverse consequence for identified users or institutions while distinguishing documented fact from inference.
 
 ## Modules
 
@@ -161,6 +167,7 @@ Course completion depends on the outcome evidence below.
 - SEF1-O5
 - SEF1-O6
 - SEF1-O7
+- SEF1-O8
 
 #### Lessons
 
@@ -168,6 +175,7 @@ Course completion depends on the outcome evidence below.
 2. **Program-to-Output Trace** — Follow initialized instruction bytes through state transitions to a device result.
 3. **Fault Diagnosis** — Distinguish wrong bit order, arithmetic errors, invalid branches, and unavailable devices.
 4. **Model Boundaries** — Defend what the simplified machine explains and what real systems additionally require.
+5. **Computing developments in historical and societal context** — Compare two documented systems or use contexts across a bounded historical transition; identify a technical change, explain an enduring principle through the existing machine trace, and examine a benefit, access constraint or harm for identified users or institutions. Distinguish source-backed facts from inference and qualify unsupported claims.
 
 ## Completion requirements
 
@@ -178,7 +186,7 @@ against the public criteria of three **required summative assessments**:
 | --- | --- | --- |
 | `SEF1-AS1` — Representation and Logic | SEF1-O1, SEF1-O2 | Encoding analysis, circuit exports, exhaustive truth tables |
 | `SEF1-AS2` — Storage and ALU | SEF1-O3, SEF1-O4 | Clock/storage traces, RAM checks, ALU circuits and verification |
-| `SEF1-AS3` — Program-to-Output Investigation | SEF1-O5, SEF1-O6, SEF1-O7 | Machine-state traces, device and boot explanation, reproducible fault investigation |
+| `SEF1-AS4` — Program-to-Output and Contextual Investigation | SEF1-O5, SEF1-O6, SEF1-O7, SEF1-O8 | Machine-state traces, device and boot explanation, reproducible fault investigation, sourced historical comparison |
 
 These are three evidence checkpoints across a coherent progression, **not**
 a requirement to submit an independent quiz and lab in every module.
@@ -199,7 +207,7 @@ For SEF1-AS1 and SEF1-AS2, include **inspectable simulator circuits** for
 the required gates, register, addressable memory, and ALU; paper-only
 assertions do not demonstrate these construction outcomes.
 
-For SEF1-AS3, the processor may be represented by a transparent educational
+For SEF1-AS4, the processor may be represented by a transparent educational
 emulator or an independently checkable manual instruction-state table; a
 fully gate-implemented CPU is **not required**. Connect that state model
 explicitly to the previously inspected circuits. No programming language,
@@ -213,7 +221,7 @@ do not interact with uncontrolled hardware or real firmware.
 
 ### Shared eight-bit reference machine
 
-All SEF1-AS3 evaluations use the following deterministic educational machine,
+All SEF1-AS4 evaluations use the following deterministic educational machine,
 or an explicitly documented simulator mapping whose observable semantics are
 equivalent.
 
@@ -326,8 +334,8 @@ published evaluation behaviors.
     The adder stages are **part of the same ALU evidence**, not a new
     separate required lab or submission.
 
-- **SEF1-AS3** (required program-to-output investigation)
-  - Outcomes: SEF1-O5, SEF1-O6, SEF1-O7
+- **SEF1-AS4** (required program-to-output and contextual investigation)
+  - Outcomes: SEF1-O5, SEF1-O6, SEF1-O7, SEF1-O8
   - Work: draw an inspectable block diagram relating program image,
     program ROM, `PC`, decoder, accumulator, ALU, zero flag, RAM,
     and mapped input/output to the previously built circuits. Hand-encode
@@ -345,6 +353,19 @@ published evaluation behaviors.
     firmware/bootloader, device controllers/drivers, operating-system
     and file-system responsibilities. Identify at least two material
     ways the teaching machine differs from a modern computer.
+    RFC 0015 addition: select one bounded historical transition related to
+    the existing diagram, trace or model limitation. Use at least two
+    attributable credible source items that together support technical
+    and use-context claims, including at least one primary historical
+    artifact, reputable museum/archive account or scholarly source.
+    Prefer independently originating accounts for corroborating disputed
+    or material claims. Identify the compared systems or use contexts,
+    approximate period, one specific technical capability or access change,
+    an enduring principle linked to the learner's actual diagram or trace,
+    and a plausible benefit, access constraint or harm for identified
+    people or institutions. Explain a relevant limitation or unanswered
+    question. Integrate a concise comparison table or structured prose
+    into the existing model-boundary explanation, not a separate essay.
   - Criteria: correctly aligned two-byte decoding; taken and untaken
     branch traces follow `Z` semantics, including destination validation
     only when used; `PC`, accumulator, flag, memory, and output changes
@@ -355,11 +376,40 @@ published evaluation behaviors.
     explained without claiming that the tiny machine implements a
     real operating system. A reviewer must reproduce the normal
     output and at least one selected fault from a clean start.
+    RFC 0015 addition: historical and technical claims follow attributable
+    sources; the comparison establishes a specific technical change,
+    enduring principle, model boundary and affected group or context.
+    Distinguish documented fact, interpretation and reasoned inference;
+    avoid assuming that a single invention caused adoption, equal access
+    or a particular societal outcome. The reviewer can inspect the sources
+    and challenge one contextual claim in the existing defense. Correct
+    attribution and substantive reasoning matter, not chronology recall,
+    word count or a prescribed technology.
   - Evidence: architecture and boot-boundary diagrams, program bytes,
     stepwise state tables for both branch cases and device input,
     fault observations, links to SEF1-AS1/AS2 circuit evidence,
     clean-start instructions, and a concise explanation of the
     model's limits and one meaningful technical decision.
+    RFC 0015 addition: include the compact comparison in the same
+    explanation, with source titles and locators, claim-to-source pointers,
+    a reference-machine evidence pointer, qualified impact or constraint,
+    uncertainty and reviewer feedback or clarification. For offline supplied
+    sources, record provenance, source date if known, permission/access
+    basis and sufficient locating information. No paid source, live web
+    access during evaluation or new hardware is required.
+
+### Optional historical source starting points
+
+- [Computer History Museum — The Silicon Engine timeline](https://www.computerhistory.org/siliconengine/timeline/)
+  and [1971 microprocessor integration](https://www.computerhistory.org/siliconengine/microprocessor-integrates-cpu-function-onto-a-single-chip/).
+- [Computer History Museum — Personal Computers](https://www.computerhistory.org/brochures/personal-computers/).
+- [Information Processing Society of Japan — Personal Computers](https://museum.ipsj.or.jp/en/computer/personal/)
+  and [NEC PC-8001](https://museum.ipsj.or.jp/en/computer/personal/0001.html).
+
+These publicly readable sources are optional; use credible alternatives or
+lawfully supplied accessible material. Cite and summarize in your own words;
+public access does not grant redistribution rights. A museum exhibit alone
+cannot establish population-wide access or causal societal impact.
 
 ### Optional formative practice
 
@@ -374,10 +424,6 @@ The following are study aids, **not additional summative submissions**:
   represent an abstract Boolean state; identify voltage thresholds, noise,
   timing and device physics as details intentionally omitted by the
   idealized gate simulator.
-- Place stored-program computing, the transistor, integrated circuits,
-  and single-chip microprocessors in a short historical narrative;
-  explain what is relevant to the course model without asserting
-  that the eight-bit machine represents modern CPU internals.
 - Predict a NAND/AND/XOR output before inspecting a simulator.
 - Trace register behavior for changing bus inputs with enable disabled.
 - Explain a bus-contention diagram and replace it with controlled selection.
@@ -406,6 +452,12 @@ they establish course outcomes. Old completion records remain associated
 with their original course revision; this rewrite neither invalidates
 them nor automatically claims equivalence. Any historical
 re-evaluation needs explicit review of the substantive evidence.
+
+**RFC 0015 evidence compatibility:** [Immediate predecessor revision](https://github.com/0xbuffdev/open-engineering-education/blob/69f7991a305b54ebfbbab57c28fa646804981151/curriculum/SEF/SEF1.md).
+[RFC 0015](../../rfcs/0015-sef-computing-historical-societal-context.md)
+retains all seven prior outcomes and three substantive assessment contracts,
+adds O8 and replaces `SEF1-AS3` with `SEF1-AS4`. Historical evidence retains
+its assessed revision and does not automatically demonstrate O8.
 
 This course remains `draft`: the structural checks and assessment
 design do not establish learner testing, reproducibility by an

@@ -1,6 +1,6 @@
 # RFC 0015 — Computing history and societal context in SEF
 
-- **Status:** `draft`
+- **Status:** `accepted`
 - **Author:** 0xBUFF (proposal prepared for steward review)
 - **Created:** 2026-12-01
 - **Last updated:** 2026-12-01
@@ -94,15 +94,17 @@ Keep the seven prior outcome descriptions and all three predecessor assessment o
 
 Verify exact predecessor outcome and assessment preservation, all current/historical reference reconciliations, module mappings, lesson progression and actual catalog counts. Add regression checks for O8 coverage, retained technical obligations and required contextual evidence; negative mutations must catch missing mapping and removed source/impact qualifications. Review a concise sourced sample comparison to check that the activity is possible using accessible material and the existing model without additional technical prerequisites. A source-access or sample-reasoning check is not a learner trial, real independent reviewer assessment or measured workload. Run applicable SEF integrity, current-curriculum, inventory, links, Markdown, public-boundary, DCO and Toolkit/consumer checks on the actual implementation revision.
 
+**Bounded source-reasoning feasibility check (2026-12-01):** The [Computer History Museum microprocessor account](https://www.computerhistory.org/siliconengine/microprocessor-integrates-cpu-function-onto-a-single-chip/) describes the 1971 Intel 4004 CPU as one component of a multi-chip system. The [IPSJ NEC PC-8001 account](https://museum.ipsj.or.jp/en/computer/personal/0001.html) documents a 1979 modular personal computer with ROM BASIC, keyboard and optional peripherals. Compare processor integration with a later interactive system context; instruction decoding, stored state and device interaction remain conceptually relevant to the teaching model. The latter documented interface suggests a lower barrier for a beginner with access to the equipment, but neither source establishes affordability, equal access, adoption rates or direct causation between these particular products. The reference-machine trace remains an illustrative conceptual link, not evidence that either historical machine implemented the course ISA. This is a source review and sample reasoning only, not a learner submission, independent assessment, timing trial or tool-access guarantee.
+
 ## 9. Open questions
 
 Whether actual beginners can complete the comparison in the proposed time, obtain accessible credible sources without internet, and explain their inference under independent review. Resolve through real learner/reviewer evidence; no readiness or audit acceptance claim is made here.
 
 ## 10. Decision
 
-- **Decision:** Pending
-- **Decision date:** pending
-- **Decision-maker:** OEE steward
-- **Rationale:** pending
+- **Decision:** Accepted for bounded implementation
+- **Decision date:** 2026-12-01
+- **Decision-maker:** OEE steward, under [recorded delegated authority](https://github.com/0xbuffdev/open-engineering-education/pull/314#issuecomment-7317646977)
+- **Rationale:** Integrate source-backed historical and societal reasoning in existing SEF1 model evidence, preserving technical mastery, beginner entry and distinct professional responsibilities.
 - **Conditions:** Separate recorded public decision and reviewed implementation; exact predecessor and applicable validation, actual independent academic review and learner/reviewer workload remain separate.
 - **Implementation pull request:** pending
