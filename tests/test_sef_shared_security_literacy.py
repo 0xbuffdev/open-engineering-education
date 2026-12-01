@@ -121,7 +121,11 @@ class SharedSecurityLiteracyTests(unittest.TestCase):
                     self.assertEqual(outcome in mapping.split(", "), name == assessment)
                 for term in terms:
                     self.assertIn(term, blocks[assessment])
-                damaged = source.replace(f", {outcome}\n", "\n", 1)
+                damaged = re.sub(
+                    r"(?m)^(  - Outcomes: .+)$",
+                    lambda m: m.group(1).replace(", " + outcome, ""),
+                    source,
+                )
                 self.assertNotEqual(damaged, source)
                 with tempfile.TemporaryDirectory() as directory:
                     target = Path(directory) / "SEF9.md"
