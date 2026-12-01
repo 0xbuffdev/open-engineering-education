@@ -82,7 +82,7 @@ The catalog gives one prerequisite-valid order. Different branches may proceed c
 
 The listed durations are provisional estimates, generally based on 10–15 focused hours a week. Added together, the courses total **115–143 course-weeks**, approximately **1,150–2,145 focused hours** at those weekly workloads. These sums are **not an elapsed-time requirement**, a guaranteed graduation date or a fixed passing threshold. Parallel courses can shorten calendar time, while preparation, debugging, accessibility needs and review may increase individual study time.
 
-The current courses publish **149 learning outcomes and 68 required summative assessments**. These are source counts, not design targets or a requirement to submit 68 separate applications. A previously evaluated artifact may be reused where it genuinely demonstrates later published criteria. Actual assessed competence determines progress; planning estimates require calibration with real learner experience.
+The current courses publish **151 learning outcomes and 68 required summative assessments**. These are source counts, not design targets or a requirement to submit 68 separate applications. A previously evaluated artifact may be reused where it genuinely demonstrates later published criteria. Actual assessed competence determines progress; planning estimates require calibration with real learner experience.
 
 ## Course format and readiness
 
