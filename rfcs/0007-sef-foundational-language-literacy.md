@@ -128,4 +128,4 @@ Whether the bounded addition fits current novice study and review effort, whethe
 - **Decision-maker:** OEE steward, recorded under delegated acceptance authority in [PR #296](https://github.com/0xbuffdev/open-engineering-education/pull/296#issuecomment-7313891255)
 - **Rationale:** Require observable shared language literacy in the existing SEF2 investigations without duplicating APP/SYS specialization or adding another course, module, language or project.
 - **Conditions:** Preserve predecessor obligations, prerequisites, draft status and historical evidence. Require review, technical checks and learner workload evidence; no release, readiness promotion or independent acceptance follows from this decision.
-- **Implementation pull request:** pending reviewed merge.
+- **Implementation pull request:** [PR #297](https://github.com/0xbuffdev/open-engineering-education/pull/297), merged 2026-12-01 at [`f936d01915e7`](https://github.com/0xbuffdev/open-engineering-education/commit/f936d01915e798c6619bccca6539036265cb3577). Follow-up repository validation repairs and independent learner review remain separate.
