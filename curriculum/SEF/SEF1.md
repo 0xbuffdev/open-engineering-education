@@ -12,10 +12,7 @@
 
 ## Overview
 
-Build an evidence-based model of how a computer works, from physical
-two-state signals through logic, storage, arithmetic, instruction execution,
-and external output. The goal is to explain and investigate what changes
-when a stored program runs, not merely to memorize hardware terminology.
+Explore how a computer works, from physical two-state signals through logic, storage, arithmetic, instruction execution and external output. You will explain and investigate what changes when a stored program runs. Understanding these changes matters more than remembering hardware terminology.
 
 The course begins without a programming prerequisite. Learners use a free
 digital-logic simulator for essential gates, storage, and ALU demonstrations.
@@ -63,7 +60,7 @@ Course completion depends on the outcome evidence below.
 #### Lessons
 
 1. **From Bits to Computers** — Introduce the machine-building purpose, a short history from switching devices and stored-program computers to transistors and integrated circuits, and examples of where the same underlying computing model appears today. Distinguish a teaching model from a physical computer without suggesting they are identical.
-2. **Physical Signals and Logical States** — Explain how an agreed high/low convention represents logical states; distinguish abstract 0/1 values from real voltage ranges, thresholds, noise, and switching delays without requiring transistor-level circuit design.
+2. **Physical Signals and Logical States** — Explain how an agreed high/low convention represents logical states. Distinguish abstract 0/1 values from real voltage ranges, thresholds, noise and switching delays. Transistor-level circuit design is outside this lesson's scope.
 3. **Bits and Bytes** — Reason about individual bits, ordered bit patterns, eight-bit bytes, and the 256 possible eight-bit patterns.
 4. **Number Representations** — Convert selected unsigned values between binary, decimal, and hexadecimal; distinguish the stored pattern from a signed or unsigned interpretation.
 5. **Codes and Meaning** — Explain how the same byte pattern has different meanings under number and character encodings, and why a character is not necessarily one byte in every encoding.

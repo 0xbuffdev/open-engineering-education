@@ -14,7 +14,9 @@
 
 SEF2 provides the foundational Python vocabulary for this engineering-practice course: function and module boundaries, small user-defined classes, meaningful composition, basic type annotations and explicit runtime validation. SEF5 extends that prior knowledge into maintainable software design, collaborative review, testing and release discipline; it does not silently treat a type hint as proof of safety or require a third-party type checker.
 
-Develop the engineering practices needed to improve software safely after it works for the first time. In addition to Git, testing, CI, and maintainable delivery, explicitly investigate design responsibilities, cohesion, coupling, information hiding, dependency direction, public interface contracts, and how real reviewers can inspect quality evidence in accessible formats. Start with the program and tests built in SEF2, or a comparable small learner-owned command-line application. Learn to isolate changes in Git, diagnose failures with evidence, design meaningful tests, refactor without breaking a public contract, review code, build repeatable quality checks, and hand off a maintainable application for independent reproduction.
+Learn how to change working software safely. Start with the program and tests built in SEF2, or a comparable small learner-owned command-line application. Isolate changes in Git, diagnose failures from evidence, design useful tests and refactor without breaking public contracts.
+
+Study design responsibilities, cohesion, coupling, information hiding, dependency direction and public interface contracts. Review code, build reproducible CI and quality checks, and communicate quality evidence in accessible formats. Finish by handing off a maintainable application for independent reproduction.
 
 The reference environment is Python 3.11 or later, the Python standard library, and a local Git installation. The course can be completed offline with disposable repositories, `unittest` or equivalent independently runnable tests, a local quality-gate script, and a reviewable version-controlled CI configuration. Optional `pytest`, hosted Git platforms, remote pull requests, formatting tools, or type checkers may be used when available but are **not** required for completion. Any additional development dependency used in submitted work must be recorded with a reproducible installation procedure; a standard-library-only route requires none.
 
@@ -54,7 +56,7 @@ Instruction follows the engineering competencies needed to change a working appl
 
 1. **From working code to safe engineering changes** — Reuse the SEF2 CLI and distinguish executable behavior from the source revision, independent test evidence and change intent another maintainer must understand.
 2. **Working tree, staging index and commits** — Predict untracked, ignored, unstaged, staged and committed content in a disposable local repository, then inspect the exact staged diff before committing.
-3. **Selective staging and secret hygiene** — Correct an accidental generated-file stage while retaining an unrelated edit; demonstrate ignore rules and why a secret must never enter committed test history.
+3. **Selective staging and secret hygiene** — Correct the accidental staging of a generated file while retaining an unrelated edit. Demonstrate ignore rules and explain why a secret must never enter committed test history.
 4. **History, diffs and reviewable boundaries** — Connect one focused source change and its tests to a specific revision, distinguishing a minimal change from distracting unrelated formatting.
 5. **Branches and merging** — Create concurrent local branches and an integration branch, comparing common ancestry and how changes combine without requiring a hosted repository.
 6. **Conflict resolution from a behavior contract** — Reproduce overlapping functional changes, preserve the warranted behavior from both sides, and rerun independently expected tests after resolution.

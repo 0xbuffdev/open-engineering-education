@@ -12,7 +12,9 @@
 
 ## Overview
 
-Establish the exact mathematical reasoning needed to study algorithms, data structures, and software engineering without hidden prerequisites. Begin with number sense and elementary algebra, then develop logic, sets, functions, relations, proof and induction before using those methods for counting, asymptotic reasoning, recurrences, finite graphs, state models, regular languages and elementary grammars. Learners must not merely recognize notation: they must independently solve, explain, prove or refute claims on unfamiliar examples, and distinguish a finite computation from a mathematical proof.
+Develop the mathematical reasoning needed to study algorithms, data structures and software engineering without hidden prerequisites. Begin with number sense and elementary algebra. Study logic, sets, functions, relations, proof and induction, then apply those methods to counting, asymptotic reasoning, recurrences, finite graphs, state models, regular languages and elementary grammars.
+
+Solve unfamiliar examples independently. Explain, prove or refute mathematical claims, and distinguish a finite computation from a mathematical proof.
 
 **No prior formal mathematics course is required.** SEF2 is the only course prerequisite. An **ungraded entry diagnostic** examines basic arithmetic, fractions, signed values, proportions, equations and input-output tables; it directs individual bridge practice and may not exclude learners or impose a fixed number of attempts. A learner who demonstrates readiness may move ahead without completing redundant practice. Core readiness competencies still must be demonstrated in required evaluation before the modules that depend on them.
 
@@ -89,7 +91,7 @@ The new formal-language work has a provisional incremental allocation of 6–10 
 2. **Boolean connectives** — Construct complete truth tables for AND, OR, NOT, implication and equivalence.
 3. **Logical equivalence** — Verify De Morgan laws, implication rewrites, converse and contrapositive.
 4. **Quantifiers** — Interpret universal and existential claims over an explicit domain.
-5. **Negating quantified statements** — Correctly swap quantifiers and negate predicates; supply counterexamples.
+5. **Negating quantified statements** — Swap quantifiers and negate predicates correctly. Supply counterexamples.
 6. **Arguments and inference** — Separate valid logical steps from a true conclusion reached by invalid reasoning.
 7. **Computing contracts** — Express small input preconditions, postconditions and invariant candidates as precise propositions.
 
