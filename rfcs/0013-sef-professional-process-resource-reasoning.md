@@ -1,6 +1,6 @@
 # RFC 0013 — Professional process, estimation and resource reasoning in SEF
 
-- **Status:** `draft`
+- **Status:** `accepted`
 - **Author:** 0xBUFF (proposal prepared for steward review)
 - **Created:** 2026-12-01
 - **Last updated:** 2026-12-01
@@ -105,9 +105,9 @@ Whether the added preparation and evidence fit the existing workload; which reso
 
 ## 10. Decision
 
-- **Decision:** Pending
-- **Decision date:** pending
-- **Decision-maker:** OEE steward
-- **Rationale:** pending
+- **Decision:** Accepted for bounded implementation
+- **Decision date:** 2026-12-01
+- **Decision-maker:** OEE steward, under [recorded delegated authority](https://github.com/0xbuffdev/open-engineering-education/pull/310#issuecomment-7317046596)
+- **Rationale:** Explicit common professional reasoning in existing SEF9 artifacts with no added summative count, preserved predecessor obligations and truthful resource claim boundaries.
 - **Conditions:** Separate accepted public decision and reviewed implementation, exact preservation and validation; independent academic review and actual learner/reviewer workload remain separate.
 - **Implementation pull request:** pending
