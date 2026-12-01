@@ -115,7 +115,7 @@ jobs:
                   assert "not additional summative submissions" in excerpt
               if item["kind"]=="shared-rules" and "SEF1-AS1" in item["assessmentIds"]:
                   assert "inspectable simulator circuits" in excerpt and "SEF1-AS2" in item["assessmentIds"]
-              if item["kind"]=="shared-rules" and item["assessmentIds"]==["SEF1-AS3"]:
+              if item["kind"]=="shared-rules" and item["assessmentIds"]==["SEF1-AS4"]:
                   for phrase in ("reset `Z=0`", "**untaken** `JZ`", "without changing `PC`", "LOAD F1", "STORE F0"):
                       assert phrase in excerpt,phrase
           digest=context.pop("contextSha256")
@@ -129,7 +129,8 @@ jobs:
           assert body["source"]["manifestSha256"]==digest
           assert body["source"]["releaseId"]=="2099.01.1"
           assert body["course"]["code"]=="SEF1"
-          assert len(body["outcomes"])==7 and len(body["assessments"])==3
+          assert [item["id"] for item in body["outcomes"]]==[f"SEF1-O{i}" for i in range(1,9)],body["outcomes"]
+          assert [item["id"] for item in body["assessments"]]==["SEF1-AS1","SEF1-AS2","SEF1-AS4"],body["assessments"]
           assert body["validation"]=={
             "structural":"passed","manualReviewRequired":True}
           print("Full 76-course signed snapshot validated without Git by consumer CLI")
