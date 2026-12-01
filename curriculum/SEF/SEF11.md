@@ -12,13 +12,15 @@
 
 ## Overview
 
-Establish the exact mathematical reasoning needed to study algorithms, data structures, and software engineering without hidden prerequisites. Begin with number sense and elementary algebra, then develop logic, sets, functions, relations, proof and induction before using those methods for counting, asymptotic reasoning, recurrences, finite graphs, and state models. Learners must not merely recognize notation: they must independently solve, explain, prove or refute claims on unfamiliar examples, and distinguish a finite computation from a mathematical proof.
+Establish the exact mathematical reasoning needed to study algorithms, data structures, and software engineering without hidden prerequisites. Begin with number sense and elementary algebra, then develop logic, sets, functions, relations, proof and induction before using those methods for counting, asymptotic reasoning, recurrences, finite graphs, state models, regular languages and elementary grammars. Learners must not merely recognize notation: they must independently solve, explain, prove or refute claims on unfamiliar examples, and distinguish a finite computation from a mathematical proof.
 
 **No prior formal mathematics course is required.** SEF2 is the only course prerequisite. An **ungraded entry diagnostic** examines basic arithmetic, fractions, signed values, proportions, equations and input-output tables; it directs individual bridge practice and may not exclude learners or impose a fixed number of attempts. A learner who demonstrates readiness may move ahead without completing redundant practice. Core readiness competencies still must be demonstrated in required evaluation before the modules that depend on them.
 
 Hand-written, typed, spoken or equivalently accessible mathematics is acceptable. Learners may verify small instances with Python 3.11+ standard-library modules such as `fractions`, `math`, `itertools` and `unittest`, but verification cannot replace a general proof. No NumPy, paid book, hosted account, proprietary evaluator or network access is required. Use small public, synthetic examples, document assumptions and preserve independent expected values.
 
 The 10–14-week duration is a **provisional planning range**, not a readiness prediction for all beginners; the mathematical bridge is self-paced. Every module has optional formative practice, but only the six published summative assessments establish course completion. The course remains `draft` until reviewed learner evidence supports a higher status.
+
+The new formal-language work has a provisional incremental allocation of 6–10 focused hours: 2–3 for recognizer construction, 2–3 for grammar and nesting reasoning, and 2–4 for unfamiliar examples, feedback and evidence. Plan toward the upper end of the existing flexible duration range, with additional time when needed rather than compressing practice. This is an editorial estimate, not measured learner effort.
 
 ## Learning outcomes
 
@@ -32,6 +34,7 @@ The 10–14-week duration is a **provisional planning range**, not a readiness p
 - **SEF11-O8:** Reason about finite graphs, degree, paths, connectivity, and deterministic finite-state transitions, and justify elementary invariants and reachability claims.
 - **SEF11-O9:** Independently verify or falsify mathematical claims using a hand-derived oracle, bounded enumeration, optional exact Python calculations, and explicit counterexamples without confusing empirical evidence with proof.
 - **SEF11-O10:** Integrate arithmetic, logical, combinatorial, proof and graph reasoning in a reviewable unfamiliar computing example and defend assumptions, corrections and limitations.
+- **SEF11-O11:** Construct and trace a deterministic finite recognizer for a simple regular language, derive strings and interpret a parse tree from a small supplied context-free grammar, and explain the limits of finite-state recognition for unrestricted nesting.
 
 ## Modules
 
@@ -172,13 +175,14 @@ The 10–14-week duration is a **provisional planning range**, not a readiness p
 
 *Optional practice:* Expand `T(n)=T(n/2)+1` for powers of two; justify a logarithmic bound and verify several small instances independently.
 
-### Module 8 — Finite Graphs and State Transitions
+### Module 8 — Finite Graphs, State Transitions and Formal Languages
 
 #### Outcomes
 
 - SEF11-O8
 - SEF11-O6
 - SEF11-O9
+- SEF11-O11
 
 #### Lessons
 
@@ -189,7 +193,12 @@ The 10–14-week duration is a **provisional planning range**, not a readiness p
 5. **Finite-state models** — Trace states, allowed transitions, initial state, reachable states and terminal/fault states.
 6. **Inductive invariants and reachability** — State the initial-state claim, prove that every allowed transition preserves it and identify a violating transition or counterexample when it does not hold; distinguish this argument for all reachable states from merely observing several successful traces.
 
-*Optional practice:* Trace a tiny finite-state parser or access policy by hand and identify unreachable transitions.
+7. **Alphabets, strings and languages** — Define an alphabet, a string including the empty string, and a language as a set of strings. Interpret mathematical regular expressions using union, concatenation and repetition; distinguish them from programming-library extensions.
+8. **Deterministic finite recognition** — Construct a DFA for a simple regular language with a start state, accepting states and a total transition table. Trace complete inputs, including the empty string, justify decisions from state meanings and correct an incomplete transition or wrong accepting state.
+9. **Grammar derivations and parse trees** — Interpret terminals, nonterminals, a start symbol and productions in a supplied context-free grammar. Derive a string, draw or describe its parse tree, check the ordered leaves and diagnose an invalid production or tree.
+10. **Limits of finite-state recognition** — Compare a regular pattern with unrestricted balanced nesting. Follow a supplied indistinguishable-prefix argument explaining why finitely many states cannot track arbitrarily many unmatched opening symbols; distinguish unrestricted from bounded nesting.
+
+*Optional practice:* Trace a tiny recognizer or access policy by hand, identify unreachable transitions and compare its accepted inputs with a separate grammar example.
 
 ### Module 9 — Integrated Discrete Reasoning Investigation
 
@@ -250,11 +259,11 @@ Submit reviewable handwritten, typed, spoken or equivalent accessible reasoning.
   - Criteria: Every proof states the domain, base or hypotheses, justified inference and conclusion; induction does not assume the desired next case. Congruence and divisibility calculations are valid under the stated modulus. Small enumeration is only a check.
   - Evidence: Written proof steps, modular calculations, reviewed false-claim counterexample, corrected flawed proof and independent small-case checks.
 
-- **SEF11-AS5** (required growth, recurrence, graph and state reasoning)
-  - Outcomes: SEF11-O7, SEF11-O8, SEF11-O6, SEF11-O9
-  - Work: Prove a logarithmic bound for `T(n)=T(n/2)+1` on powers of two with a stated base case. Give a valid Big-O witness for a polynomial bound. For a conceptual dynamic array initially holding zero elements with capacity one and doubling whenever full, charge one unit for each append plus one for every element copied during a resize; derive a valid upper bound on total work across `n` appends for `n >= 1`. Explain why one append can cost linear work while the sequence has constant amortized work per append, and why this is not an expected-case probabilistic claim. Prove the handshaking identity for a finite undirected graph; draw and analyze a directed graph with an unreachable vertex and a cycle. Trace a small deterministic state machine and justify a reachable-state invariant, including a deliberately invalid transition.
-  - Criteria: Cost bounds follow valid reasoning rather than measurements; recurrence assumptions and Big-O witnesses are correct. The declared buffer model's total insert/copy cost is bounded by a valid geometric-series or equivalent aggregate argument, and the learner distinguishes worst-case, amortized and distribution-dependent expected claims without conflating them. Graph definitions and edge counts are correct. Reachability and state changes match the declared model; the invariant proof covers the initial state and preservation under every permitted transition, and faults are not silently accepted.
-  - Evidence: Recurrence derivation, constants/thresholds, an append-and-copy cost table and aggregate bound, graph-degree argument, directed graph and state tables, initial/preservation invariant proof, invalid case, independently checked finite instances and correction record.
+- **SEF11-AS7** (required growth, recurrence, graph, state and formal-language reasoning)
+  - Outcomes: SEF11-O7, SEF11-O8, SEF11-O6, SEF11-O9, SEF11-O11
+  - Work: Prove a logarithmic bound for `T(n)=T(n/2)+1` on powers of two with a stated base case. Give a valid Big-O witness for a polynomial bound. For a conceptual dynamic array initially holding zero elements with capacity one and doubling whenever full, charge one unit for each append plus one for every element copied during a resize; derive a valid upper bound on total work across `n` appends for `n >= 1`. Explain why one append can cost linear work while the sequence has constant amortized work per append, and why this is not an expected-case probabilistic claim. Prove the handshaking identity for a finite undirected graph; draw and analyze a directed graph with an unreachable vertex and a cycle. Trace a small deterministic state machine and justify a reachable-state invariant, including a deliberately invalid transition. In addition, within the same investigation, construct a complete DFA for an unfamiliar simple mathematical regular expression or equivalent language specification over a finite alphabet. Trace accepted and rejected inputs including the empty string, and justify acceptance against the specification. Derive a string from a small supplied context-free grammar, interpret its matching parse tree and reject a supplied invalid derivation or tree. Explain why unrestricted balanced nesting cannot be recognized with finitely many states using a supplied indistinguishable-prefix argument.
+  - Criteria: Cost bounds follow valid reasoning rather than measurements; recurrence assumptions and Big-O witnesses are correct. The declared buffer model's total insert/copy cost is bounded by a valid geometric-series or equivalent aggregate argument, and the learner distinguishes worst-case, amortized and distribution-dependent expected claims without conflating them. Graph definitions and edge counts are correct. Reachability and state changes match the declared model; the invariant proof covers the initial state and preservation under every permitted transition, and faults are not silently accepted. In addition, every state and alphabet symbol has exactly one transition, the start and accepting states are correct, and complete input consumption gives the specified decision. Derivation steps use permitted productions, ordered terminal leaves match the derived string, and the invalid case is correctly diagnosed. Explain the finite-state limitation rather than treating samples as proof of language equivalence; distinguish mathematical regular expressions from programming-library extensions.
+  - Evidence: Recurrence derivation, constants/thresholds, an append-and-copy cost table and aggregate bound, graph-degree argument, directed graph and state tables, initial/preservation invariant proof, invalid case, independently checked finite instances and correction record. In addition, a transition table, independently expected accept/reject traces, derivation and parse tree or accessible equivalent, corrected negative case and explanation of unrestricted nesting.
 
 - **SEF11-AS6** (required integrated discrete computing investigation and defense)
   - Outcomes: SEF11-O1, SEF11-O2, SEF11-O3, SEF11-O4, SEF11-O5, SEF11-O6, SEF11-O7, SEF11-O8, SEF11-O9, SEF11-O10
@@ -264,12 +273,16 @@ Submit reviewable handwritten, typed, spoken or equivalent accessible reasoning.
 
 ### Completion decision
 
-All six required assessments must demonstrate SEF11-O1 through SEF11-O10. Optional examples and the **ungraded entry diagnostic** never add hidden pass requirements; an essential missing skill is remediated and reassessed with equivalent unfamiliar examples rather than ignored. Assessment evidence must remain reproducible and reviewable using public material and the learner's accessible chosen format.
+All six required assessments must demonstrate SEF11-O1 through SEF11-O11. SEF11-AS7 establishes O11; the integrated SEF11-AS6 investigation retains its O1–O10 scope. Previously assessed formal-language evidence may be referenced, but no additional integrated defense is required. Optional examples and the **ungraded entry diagnostic** never add hidden pass requirements; an essential missing skill is remediated and reassessed with equivalent unfamiliar examples rather than ignored. Assessment evidence must remain reproducible and reviewable using public material and the learner's accessible chosen format.
 
 Completion of SEF11 establishes the required discrete mathematics preparation for SEF4 and SEF8; work from another course does not automatically satisfy these assessments without an explicit evidence-based equivalence decision. This course remains `draft` until the [readiness requirements](../../spec/status-labels.md) are satisfied.
 
 ### Academic review and prior evidence
 
-This competency-derived realignment preserves the existing ten published outcome identities, six required assessment identities, course prerequisite and ungraded/self-paced arithmetic-and-algebra bridge. Proof methods now precede the combinatorial proofs that use them. The existing SEF11-O4/SEF11-O7 expectations are made directly inspectable in SEF11-AS2 (finite functions, composition and counterexamples) and SEF11-AS5 (a bounded aggregate-cost argument), without adding another separate examination, paid dependency or programming prerequisite.
+The earlier competency-derived realignment preserved the then-existing ten published outcome identities, six required assessment identities, course prerequisite and ungraded/self-paced arithmetic-and-algebra bridge. Proof methods now precede the combinatorial proofs that use them. At that revision, the existing SEF11-O4/SEF11-O7 expectations were made directly inspectable in SEF11-AS2 (finite functions, composition and counterexamples) and SEF11-AS5 (a bounded aggregate-cost argument), without adding another separate examination, paid dependency or programming prerequisite.
 
 Earlier assessed work remains associated with the **course revision under which it was evaluated**; no previous pass is silently invalidated or treated as evidence for newly explicit examples. A reviewer may recognize evidence of the same published competence under an approved, genuinely assessed equivalence decision, or request an unfamiliar equivalent case when necessary. The current source remains `draft`; restructuring and structural validation do not establish tested or verified educational readiness.
+
+### RFC 0006 — Formal-language competency revision
+
+[RFC 0006](../../rfcs/0006-sef-formal-computational-reasoning.md) adds SEF11-O11 within Module 8. The predecessor [SEF11 at OEE commit `11e774a0550cfb65b39c9cb0d94a741f27088286`](https://github.com/0xbuffdev/open-engineering-education/blob/11e774a0550cfb65b39c9cb0d94a741f27088286/curriculum/SEF/SEF11.md) retains the earlier contract. SEF11-AS7 replaces SEF11-AS5, retaining all former outcome coverage, work, criteria and evidence while adding formal-language evidence. SEF11-O1 through O10 and SEF11-AS1–AS4 and AS6 are unchanged; six required assessments remain. Prior evidence retains its assessed revision. A prior AS5 pass does not automatically establish O11; reuse genuinely applicable evidence and assess missing criteria under the new contract. No new course, module, prerequisite, standalone assessment, paid tool or readiness promotion is introduced.

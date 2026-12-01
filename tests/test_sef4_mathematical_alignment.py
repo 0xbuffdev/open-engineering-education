@@ -1,6 +1,6 @@
 """SEF4 mathematics-to-algorithms curriculum regression tests.
 
-The revision is instructional; original outcomes and assessments must not change.
+RFC 0006 adds a successor assessment while preserving the original obligations.
 """
 
 from __future__ import annotations
@@ -71,15 +71,29 @@ class SEF4MathAlignmentTests(unittest.TestCase):
                 )
                 self.assertEqual(proc.returncode, 0, proc.stderr or proc.stdout)
 
-    def test_original_fourteen_outcomes_and_seven_assessments_are_unchanged(self):
+    def test_original_fourteen_outcomes_and_seven_assessment_obligations_are_preserved(self):
         _, learning, _, completion = content_parts()
         outcome_ids = re.findall(r"(?m)^- \*\*(SEF4-O\d+):\*\*", learning)
-        self.assertEqual(outcome_ids, [f"SEF4-O{i}" for i in range(1, 15)])
-        self.assertEqual(checksum(learning.rstrip()), OUTCOME_CHECKSUM)
+        self.assertEqual(outcome_ids, [f"SEF4-O{i}" for i in range(1, 16)])
+        self.assertEqual(checksum(learning.split("- **SEF4-O15:**", 1)[0].rstrip()), OUTCOME_CHECKSUM)
         contracts = assessment_blocks(completion)
         self.assertEqual(len(contracts), 7)
-        self.assertEqual([checksum(c) for c in contracts], list(ASSESSMENT_CHECKSUMS))
-        for i, contract in enumerate(contracts, start=1):
+        preserved = contracts[:5]
+        predecessor = contracts[5].replace(
+            "SEF4-AS8** (required algorithm-design strategy, counterexample and computational limits)",
+            "SEF4-AS6** (required algorithm-design strategy and counterexample)", 1,
+        ).replace(", SEF4-O15\n", "\n", 1)
+        predecessor = re.sub(
+            r"(?m)^(  - (?:Work|Criteria|Evidence): .+?) In addition, .+$",
+            r"\1", predecessor,
+        )
+        preserved.append(predecessor)
+        preserved.append(contracts[6].replace(
+            "SEF4-AS1–AS5 and the algorithm-strategy portion of SEF4-AS8",
+            "SEF4-AS1–AS6", 1,
+        ))
+        self.assertEqual([checksum(c) for c in preserved], list(ASSESSMENT_CHECKSUMS))
+        for i, contract in zip((1, 2, 3, 4, 5, 8, 7), contracts):
             self.assertTrue(contract.startswith(f"- **SEF4-AS{i}**"))
             for field in ("Outcomes", "Work", "Criteria", "Evidence"):
                 self.assertRegex(contract, rf"(?m)^  - {field}: \S")
@@ -169,7 +183,7 @@ class SEF4MathAlignmentTests(unittest.TestCase):
         crosswalk = completion.split(
             "### How the existing assessments demonstrate mathematical transfer", 1
         )[1].split("### Assessment setup and evidence", 1)[0]
-        for i in range(1, 8):
+        for i in (1, 2, 3, 4, 5, 8, 7):
             with self.subTest(i=i):
                 self.assertIn("| " + chr(96) + f"SEF4-AS{i}" + chr(96) + " |", crosswalk)
         for word in ("invariant", "independent", "Bellman", "DAG", "counterexample", "recurrence"):

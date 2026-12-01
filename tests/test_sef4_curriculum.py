@@ -36,13 +36,13 @@ class SEF4CurriculumTests(unittest.TestCase):
         self.assertEqual(current, 11)
         self.assertIn("(OEE v0.2.0)", result.stdout)
 
-    def test_all_fourteen_outcomes_have_required_assessments(self):
+    def test_all_fifteen_outcomes_have_required_assessments(self):
         course = COURSE.read_text(encoding="utf-8")
         learning = course.split("\n## Learning outcomes\n", 1)[1].split(
             "\n## Modules\n", 1
         )[0]
         outcomes = set(re.findall(r"(?m)^- \*\*(SEF4-O\d+):\*\*", learning))
-        self.assertEqual(outcomes, {f"SEF4-O{i}" for i in range(1, 15)})
+        self.assertEqual(outcomes, {f"SEF4-O{i}" for i in range(1, 16)})
         completion = course.split("\n## Completion requirements\n", 1)[1]
         blocks = re.split(
             r"(?=^- \*\*SEF4-AS\d+\*\* \(required )",
@@ -50,7 +50,7 @@ class SEF4CurriculumTests(unittest.TestCase):
         )[1:]
         self.assertEqual(len(blocks), 7)
         covered = set()
-        for number, block in enumerate(blocks, start=1):
+        for number, block in zip((1, 2, 3, 4, 5, 8, 7), blocks):
             self.assertTrue(block.startswith(f"- **SEF4-AS{number}**"))
             for field in ("Outcomes", "Work", "Criteria", "Evidence"):
                 self.assertRegex(block, rf"(?m)^  - {field}: \S")
@@ -84,7 +84,7 @@ class SEF4CurriculumTests(unittest.TestCase):
             numbers = [int(x) for x in re.findall(r"(?m)^(\d+)\. ", lessons)]
             self.assertEqual(numbers, list(range(1, len(numbers) + 1)))
             self.assertTrue(numbers)
-        self.assertEqual(assigned, {f"SEF4-O{i}" for i in range(1, 15)})
+        self.assertEqual(assigned, {f"SEF4-O{i}" for i in range(1, 16)})
 
     def test_status_and_program_authority_preserved(self):
         text = COURSE.read_text(encoding="utf-8")

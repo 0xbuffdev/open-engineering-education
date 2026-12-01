@@ -1,6 +1,6 @@
 # RFC 0006 — Foundational formal and computational reasoning in SEF
 
-- **Status:** `draft`
+- **Status:** `accepted`
 - **Author:** 0xBUFF (proposal prepared for steward review)
 - **Created:** 2026-12-01
 - **Last updated:** 2026-12-01
@@ -107,9 +107,9 @@ The incremental time needed for novice practice and assessment review is unmeasu
 
 ## 10. Decision
 
-- **Decision:** Pending
-- **Decision date:** pending
-- **Decision-maker:** OEE steward
-- **Rationale:** pending
-- **Conditions:** pending
-- **Implementation pull request:** pending
+- **Decision:** Accepted for implementation
+- **Decision date:** 2026-12-01
+- **Decision-maker:** OEE steward (0xBUFF), delegated acceptance recorded in the [public decision](https://github.com/0xbuffdev/open-engineering-education/pull/294#issuecomment-7313043709)
+- **Rationale:** Integrate the missing required capabilities into existing course contracts rather than provide optional-only exposure or create a new mandatory theory course. Preserve all prior competencies and the six/seven assessment counts.
+- **Conditions:** Preserve historical evidence and prerequisites, free accessible study, bounded foundational scope, successor assessment identity, verification and provisional workload. Independent review and learner trials remain outstanding; both courses stay draft. No release authorization.
+- **Implementation pull request:** pending reviewed merge.
