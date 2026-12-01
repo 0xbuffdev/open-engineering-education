@@ -16,7 +16,7 @@ OLD_BLOCKS = (
     "44846c7d", "cfab5249", "4c1a2a57", "c6cdc83c",
     "450a473a", "de6d4cb3", "26e47dad", "66ab59a4",
 )
-IDS = (13, 11, 16, 15, 5, 6, 12, 14)
+IDS = (13, 11, 16, 15, 5, 6, 12, 17)
 
 
 def checksum(value):

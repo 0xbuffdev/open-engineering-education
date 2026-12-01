@@ -39,7 +39,9 @@ class ProfessionalProcessResourceTests(unittest.TestCase):
         ):
             self.assertTrue(blocks[i].startswith(f"- **{assessment}**"))
             self.assertEqual(sum(outcome in b for b in blocks), 1)
-            self.assertIn(f", {outcome}\n", blocks[i])
+            declared = re.search(r"(?m)^  - Outcomes: (.+)$", blocks[i])
+            self.assertIsNotNone(declared)
+            self.assertIn(outcome, declared.group(1).split(", "))
             for term in terms:
                 self.assertIn(term, blocks[i])
         for n, outcome in ((2, "SEF9-O25"), (3, "SEF9-O26"), (9, "SEF9-O25"), (9, "SEF9-O26")):
@@ -77,7 +79,11 @@ class ProfessionalProcessResourceTests(unittest.TestCase):
         source = COURSE.read_text(encoding="utf-8")
         for outcome in ("SEF9-O25", "SEF9-O26"):
             with self.subTest(outcome=outcome):
-                damaged = source.replace(f", {outcome}\n", "\n", 1)
+                damaged = re.sub(
+                    r"(?m)^(  - Outcomes: .+)$",
+                    lambda match: match.group(1).replace(f", {outcome}", ""),
+                    source,
+                )
                 self.assertNotEqual(damaged, source)
                 with tempfile.TemporaryDirectory() as directory:
                     target = Path(directory) / "SEF9.md"
