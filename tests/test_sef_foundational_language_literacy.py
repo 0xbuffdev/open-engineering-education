@@ -48,7 +48,7 @@ class FoundationalLanguageLiteracyTests(unittest.TestCase):
         )
         self.assertEqual(list(self.blocks), [
             "SEF2-AS1", "SEF2-AS2", "SEF2-AS7",
-            "SEF2-AS4", "SEF2-AS5", "SEF2-AS8",
+            "SEF2-AS4", "SEF2-AS9", "SEF2-AS8",
         ])
         retained = []
         for aid, block in self.blocks.items():
@@ -58,7 +58,16 @@ class FoundationalLanguageLiteracyTests(unittest.TestCase):
                     "- **SEF2-AS3** (required state-ownership and debugging investigation)",
                     block, count=1, flags=re.M,
                 ).replace(", SEF2-O13\n", "\n", 1)
+            elif aid == "SEF2-AS9":
+                block = block.replace(
+                    "SEF2-AS9** (required persistent command-line application and bounded data modeling)",
+                    "SEF2-AS5** (required persistent command-line application)", 1,
+                ).replace(", SEF2-O15\n", "\n", 1)
+                block = re.sub(r"(?m) RFC 0016 addition: .+$", "", block)
             elif aid == "SEF2-AS8":
+                block = block.replace("SEF2-AS9 task manager", "SEF2-AS5 task manager", 1).replace(
+                    "persistence from AS9 remain correct", "persistence from AS5 remain correct", 1,
+                )
                 block = re.sub(
                     r"^.+$",
                     "- **SEF2-AS6** (required object abstractions and typing investigation)",
