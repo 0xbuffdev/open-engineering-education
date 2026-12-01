@@ -68,7 +68,7 @@ class MachineMemoryLiteracyTests(unittest.TestCase):
                 )
                 self.assertEqual(
                     list(blocks), [f"{code}-AS{i}" for i in
-                                   ((1, 8, 3, 9, 5, 6, 7) if code == "SEF7"
+                                   ((1, 8, 3, 9, 10, 6, 7) if code == "SEF7"
                                     else (1, 8, 3, 4, 5, 6, 7))]
                 )
                 retained = list(blocks.values())
@@ -94,6 +94,15 @@ class MachineMemoryLiteracyTests(unittest.TestCase):
                     retained[3] = re.sub(
                         r"(?m)^(  - (?:Work|Criteria|Evidence): .+?) In addition, .+$",
                         r"\1", retained[3],
+                    )
+                if code == "SEF7":
+                    retained[4] = retained[4].replace(
+                        "SEF7-AS10** (required common network reasoning and blocking loopback tcp and framing)",
+                        "SEF7-AS5** (required blocking loopback tcp and framing)", 1,
+                    ).replace(", SEF7-O17\n", "\n", 1)
+                    retained[4] = re.sub(
+                        r"(?m)^(  - (?:Work|Criteria|Evidence): .+?) In addition, .+$",
+                        r"\1", retained[4],
                     )
                 self.assertEqual(tuple(map(checksum, retained)), assessments)
 

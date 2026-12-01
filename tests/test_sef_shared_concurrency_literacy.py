@@ -56,6 +56,14 @@ class SharedConcurrencyLiteracyTests(unittest.TestCase):
         ).replace(", SEF7-O16\n", "\n", 1)
         blocks[3] = re.sub(r"(?m)^(  - (?:Work|Criteria|Evidence): .+?) In addition, .+$",
                            r"\1", restored)
+        blocks[4] = blocks[4].replace(
+            "SEF7-AS10** (required common network reasoning and blocking loopback tcp and framing)",
+            "SEF7-AS5** (required blocking loopback tcp and framing)", 1,
+        ).replace(", SEF7-O17\n", "\n", 1)
+        blocks[4] = re.sub(
+            r"(?m)^(  - (?:Work|Criteria|Evidence): .+?) In addition, .+$",
+            r"\1", blocks[4],
+        )
         self.assertEqual(tuple(map(checksum, blocks)), PREVIOUS_ASSESSMENTS)
         self.assertIn("`SEF7-AS4` with `SEF7-AS9`", source)
 

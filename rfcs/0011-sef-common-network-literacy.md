@@ -1,6 +1,6 @@
 # RFC 0011 — Common network literacy in SEF
 
-- **Status:** `draft`
+- **Status:** `accepted`
 - **Author:** 0xBUFF (proposal prepared for steward review)
 - **Created:** 2026-12-01
 - **Last updated:** 2026-12-01
@@ -77,7 +77,7 @@ Record AS5 → AS10 explicitly. Preserve all original outcome statements and oth
 
 Verify all predecessor outcomes and complete assessment blocks, preparation order, exact current/historical references and source totals. Add positive and negative outcome-mapping tests; retain prior RFC regressions. Run full current-curriculum, SEF integrity, inventory, links, Markdown, DCO and applicable Toolkit/consumer checks before implementation merge.
 
-A preliminary isolated Python standard-library probe was executed in the authoring runtime: a supplied IPv4 route table with overlapping prefixes returned the independently specified on-link, less-specific gateway, more-specific gateway and no-route decisions for four documentation addresses. Two UDP loopback datagrams containing 2 and 4 bytes were received intact, with the actual sender endpoint verified; a further receive with a one-second timeout raised a timeout. This is a bounded technical probe using Python, not completion of the proposed C11/POSIX assessment, actual IP forwarding or learner evidence. IPv6/default-route cases and the complete C fixture still require validation. Record measured learner and reviewer effort separately from estimates before readiness decisions.
+A preliminary isolated Python standard-library probe was executed in the authoring runtime: a supplied IPv4 route table with overlapping prefixes returned the independently specified on-link, less-specific gateway, more-specific gateway and no-route decisions for four documentation addresses. Two UDP loopback datagrams containing 2 and 4 bytes were received intact, with the actual sender endpoint verified; a further receive with a one-second timeout raised a timeout. This is a bounded technical probe using Python, not completion of the proposed C11/POSIX assessment, actual IP forwarding or learner evidence. Subsequent isolated checks in the authoring runtime passed seven supplied IPv4/IPv6 route cases (on-link, more-specific, default and no-route) using Python ipaddress. GCC 14.2.0 compiled a C11 loopback UDP fixture with `-Wall -Wextra -Wpedantic -Werror`; under a five-second enclosing timeout it observed distinct 2- and 4-byte datagrams with verified sender endpoint, a 250 ms idle poll timeout and successful closure of both sockets. This tests bounded mechanisms only; no actual IP forwarding, full TCP assessment or learner evidence is claimed. Record measured learner and reviewer effort separately from estimates before readiness decisions.
 
 ## 9. Open questions
 
@@ -85,9 +85,9 @@ Whether the added preparation and small fixture fit SEF7's cumulative provisiona
 
 ## 10. Decision
 
-- **Decision:** Pending
-- **Decision date:** pending
-- **Decision-maker:** OEE steward
-- **Rationale:** Pending public review
-- **Conditions:** Preserve all prior obligations and specialist boundaries; separate reviewed implementation after recorded acceptance. Full validation, independent review and actual workload evidence remain separate.
+- **Decision:** Accepted for bounded implementation
+- **Decision date:** 2026-12-01
+- **Decision-maker:** OEE steward, under [recorded delegated authority](https://github.com/0xbuffdev/open-engineering-education/pull/306#issuecomment-7316161652)
+- **Rationale:** Establish shared networking literacy in existing SEF7 while preserving TCP, concurrency, machine-memory and specialist obligations.
+- **Conditions:** Separate reviewed implementation, exact predecessor/reference preservation and full current-curriculum and applicable hosted checks before merge. Independent review and actual learner/reviewer workload remain outstanding; no release, repin, promotion or audit closure authorized.
 - **Implementation pull request:** pending
