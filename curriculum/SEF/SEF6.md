@@ -384,7 +384,7 @@ This course-level amendment implements the SEF6 workload and library-depth follo
 | Historical required contract | Present required contract | Evidence interpretation |
 | --- | --- | --- |
 | `SEF6-O1`–`SEF6-O16` | **Same 16 IDs and exactly unchanged descriptions** | Previously demonstrated competencies retain their exact meanings |
-| `SEF6-AS1`, `AS3`–`AS7` | Same substantive obligations; AS7 reuse reference updated | Previous evidence remains attributable to its source revision |
+| `SEF6-AS1`, `SEF6-AS3`–`SEF6-AS7` | Same substantive obligations; AS7 reuse reference updated | Previous evidence remains attributable to its source revision |
 | `SEF6-AS2` | `SEF6-AS8` | All predecessor obligations retained; O17/O18 require additional call and locality evidence |
 | Nine initial instruction modules, 8-week planning estimate | Later expanded to 13 modules (now consolidated into competency-owned stages); provisional 14–18 weeks | Instructional presentation changes do not add or remove a completion requirement |
 | Dynamic buffer and one combined final data-structure module | Incremental vector, list, hash-map and library integration stages | Reuse the same implementation and review evidence; no second assessed library or hidden per-module quota |
