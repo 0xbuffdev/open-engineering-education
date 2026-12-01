@@ -16,7 +16,7 @@ OLD_BLOCKS = (
     "44846c7d", "cfab5249", "4c1a2a57", "c6cdc83c",
     "450a473a", "de6d4cb3", "26e47dad", "66ab59a4",
 )
-IDS = (13, 11, 10, 15, 5, 6, 12, 14)
+IDS = (13, 11, 16, 15, 5, 6, 12, 14)
 
 
 def checksum(value):
@@ -56,6 +56,13 @@ class SharedSecurityLiteracyTests(unittest.TestCase):
         )
         self.assertEqual(list(blocks), [f"SEF9-AS{i}" for i in IDS])
         retained = list(blocks.values())
+        # Undo only RFC 0017 additions and current successor references.
+        retained[2] = retained[2].replace(
+            "SEF9-AS16** (required focused peer code review, authorization, standards interpretation and regression repair)",
+            "SEF9-AS10** (required focused peer code review, authorization and regression repair)", 1,
+        ).replace(", SEF9-O28\n", "\n", 1)
+        retained[2] = re.sub(r"(?m) RFC 0017 addition: .+$", "", retained[2])
+        retained[7] = retained[7].replace("SEF9-AS16,", "SEF9-AS10,", 1)
         retained[3] = retained[3].replace(
             "SEF9-AS15** (required common AI literacy, constrained assistant proposal and human verification)",
             "SEF9-AS4** (required constrained assistant proposal and human verification)", 1,
@@ -104,7 +111,7 @@ class SharedSecurityLiteracyTests(unittest.TestCase):
                 "actor/asset/trust-boundary", "unauthorized disclosure",
                 "residual-risk owner", "falsifiable security requirement",
             )),
-            ("SEF9-O22", 5, "SEF9-AS10", (
+            ("SEF9-O22", 5, "SEF9-AS16", (
                 "trusted in-process actor context", "deny-by-default",
                 "unknown or missing identity", "before protected output or mutation",
                 "preserved protected state", "seeded defect fails before repair",

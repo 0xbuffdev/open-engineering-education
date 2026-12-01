@@ -1,6 +1,6 @@
 # RFC 0017 — Versioned standards and evidence literacy in SEF
 
-- **Status:** `draft`
+- **Status:** `accepted`
 - **Author:** 0xBUFF (proposal prepared for steward review)
 - **Created:** 2026-12-01
 - **Last updated:** 2026-12-01
@@ -99,9 +99,9 @@ Can learners accurately separate source status, applicability and observed behav
 
 ## 10. Decision
 
-- **Decision:** Pending
-- **Decision date:** pending
-- **Decision-maker:** OEE steward
-- **Rationale:** Pending recorded decision
+- **Decision:** Accepted for bounded implementation
+- **Decision date:** 2026-12-01
+- **Decision-maker:** OEE steward, under [recorded delegated authority](https://github.com/0xbuffdev/open-engineering-education/pull/318#issuecomment-7319215987)
+- **Rationale:** Explicit source authority, applicability and bounded claim verification complement existing domain-specific technical evidence without duplicating it; retain all prior professional review and authorization obligations.
 - **Conditions:** Separate public decision and reviewed implementation; no release, repin, readiness promotion or audit closure
 - **Implementation pull request:** pending
