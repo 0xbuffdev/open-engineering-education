@@ -48,8 +48,10 @@ class StandardsEvidenceLiteracyTests(unittest.TestCase):
         section = modules.split("### Module 6 — ", 1)[1].split("### Module 7 — ", 1)[0]
         self.assertIn("- SEF9-O28\n", section)
         self.assertLess(section.index("**Review standard and focused patch**"),
-                        section.index("**Versioned specifications, authority and evidence**"))
-        self.assertLess(section.index("**Versioned specifications, authority and evidence**"),
+                        section.index("**Versioned specifications and source authority**"))
+        self.assertLess(section.index("**Versioned specifications and source authority**"),
+                        section.index("**Applicable requirements and bounded verification evidence**"))
+        self.assertLess(section.index("**Applicable requirements and bounded verification evidence**"),
                         section.index("**Reproduce a substantive defect independently**"))
         self.assertIn("Versioned standards and evidence (\x60SEF9-O28\x60) | Module 6", source)
         blocks = [m.group(0).rstrip() for m in re.finditer(

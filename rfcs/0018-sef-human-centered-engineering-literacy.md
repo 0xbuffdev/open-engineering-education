@@ -93,4 +93,4 @@ Can learners distinguish functional, reviewer and participant evidence without s
 - **Decision-maker:** OEE steward, under [recorded delegated authority](https://github.com/0xbuffdev/open-engineering-education/pull/321#issuecomment-7321405101)
 - **Rationale:** Existing requirements and accessible handoff do not explicitly assess task-level barrier/mitigation and recovery reasoning; integrate one bounded evaluation and relevant capstone transfer without specialist duplication.
 - **Conditions:** separate reviewed implementation after recorded acceptance; independent review and measured learner feasibility remain outstanding
-- **Implementation pull request:** pending
+- **Implementation pull request:** [#322](https://github.com/0xbuffdev/open-engineering-education/pull/322) merged; [#323](https://github.com/0xbuffdev/open-engineering-education/pull/323) corrected older regression assertions
