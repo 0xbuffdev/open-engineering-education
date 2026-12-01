@@ -76,6 +76,9 @@ class StandardsEvidenceLiteracyTests(unittest.TestCase):
             "SEF9-AS10** (required focused peer code review, authorization and regression repair)", 1,
         ).replace(", SEF9-O28\n", "\n", 1)
         blocks[2] = re.sub(r"(?m) RFC 0017 addition: .+$", "", blocks[2])
+        # Recover the RFC 0018 predecessor before older checksum comparisons.
+        blocks[7] = re.sub(r"(?m) RFC 0018 addition: .+$", "", blocks[7])
+        blocks[7] = blocks[7].replace("SEF9-AS17**", "SEF9-AS14**", 1).replace(", SEF9-O29\n", "\n", 1)
         blocks[7] = blocks[7].replace("SEF9-AS16,", "SEF9-AS10,", 1)
         self.assertEqual(tuple(map(checksum, blocks)), PREVIOUS_BLOCKS)
 

@@ -116,13 +116,13 @@ class SEF9ProfessionalTests(unittest.TestCase):
         for i, block in zip((13, 11, 16, 15, 5, 6, 12), blocks[:7], strict=True):
             self.assertTrue(block.startswith(f"- **SEF9-AS{i}**"))
 
-    def test_twenty_eight_outcomes_and_eight_assessments_are_fully_mapped(self):
+    def test_twenty_nine_outcomes_and_eight_assessments_are_fully_mapped(self):
         _, learning, _, completion = sections()
         ids = re.findall(r"(?m)^- \*\*(SEF9-O\d+):\*\*", learning)
-        self.assertEqual(ids, [f"SEF9-O{i}" for i in range(1, 29)])
+        self.assertEqual(ids, [f"SEF9-O{i}" for i in range(1, 30)])
         blocks = assessment_blocks(completion)
         claimed = set()
-        for i, block in zip((13, 11, 16, 15, 5, 6, 12, 14), blocks, strict=True):
+        for i, block in zip((13, 11, 16, 15, 5, 6, 12, 17), blocks, strict=True):
             self.assertTrue(block.startswith(f"- **SEF9-AS{i}**"))
             for section in ("Outcomes", "Work", "Criteria", "Evidence"):
                 self.assertRegex(block, rf"(?m)^  - {section}: \S")
