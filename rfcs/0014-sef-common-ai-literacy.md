@@ -1,6 +1,6 @@
 # RFC 0014 — Common AI literacy in SEF
 
-- **Status:** `draft`
+- **Status:** `accepted`
 - **Author:** 0xBUFF (proposal prepared for steward review)
 - **Created:** 2026-12-01
 - **Last updated:** 2026-12-01
@@ -94,7 +94,7 @@ Record AS4 → AS15, retaining all predecessor outcome descriptions, work, crite
 
 Compare exact predecessor source and all eight assessment blocks; preserve original obligations and verify current versus historical references. Check module preparation before assistant-specific work, independent expected/observed results, O27 mapping and explicit nonclaims. Run a disposable bounded comparison of a documented prefit predictor and a rule on fixed synthetic cases, independently checking expected labels and noting disagreement. Review one attributable assistant record and actual verification in the existing assessment; do not represent a fabricated transcript as authentic. Add negative tests for missing O27 mapping and weakened required evidence. Recount the catalog and run current-curriculum, SEF integrity, inventory, Markdown, link, DCO and applicable Toolkit/consumer validation on the actual implementation revision.
 
-No mechanism probe, authentic assistant-record review, learner trial, measured workload or independent academic approval is claimed by this draft. Require actual learner and reviewer evidence before readiness decisions. No broader AI specialization or scope adoption.
+A disposable Python standard-library feasibility probe fitted a one-dimensional nearest-centroid toy predictor using synthetic labeled pairs (1,0), (3,0), (7,1), (9,1), producing centroids 2 and 8. The fitting was solely to document the supplied fixture, not a learner requirement. An independent review policy labels a record for review at score 6 or above or with a critical flag. Separate cases (score, critical flag) (2,false), (8,false), (2,true), (5,false) have expected labels 0,1,1,0; the actual rule produced 0,1,1,0 and the supplied predictor produced 0,1,0,0. The predictor omits the critical flag, so a known policy-relevant case fails; that is not evidence of population-level accuracy, bias or distribution shift. No authentic assistant-record review, learner trial, measured workload or independent academic approval is claimed. Require actual learner and reviewer evidence before readiness decisions. No broader AI specialization or scope adoption.
 
 ## 9. Open questions
 
@@ -102,9 +102,9 @@ Which lawful, accessible prefit fixture best suits the existing feature scenario
 
 ## 10. Decision
 
-- **Decision:** Pending
-- **Decision date:** pending
-- **Decision-maker:** OEE steward
-- **Rationale:** pending
+- **Decision:** Accepted for bounded implementation
+- **Decision date:** 2026-12-01
+- **Decision-maker:** OEE steward, under [recorded delegated authority](https://github.com/0xbuffdev/open-engineering-education/pull/312#issuecomment-7317361036)
+- **Rationale:** Distinct common AI literacy is assessed through existing evidence, preserving prerequisites, specialist depth and predecessor obligations.
 - **Conditions:** Separate public acceptance and reviewed implementation; exact predecessor preservation, applicable validation, independent review and actual learner/reviewer workload remain separate.
 - **Implementation pull request:** pending

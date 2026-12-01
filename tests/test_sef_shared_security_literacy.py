@@ -16,7 +16,7 @@ OLD_BLOCKS = (
     "44846c7d", "cfab5249", "4c1a2a57", "c6cdc83c",
     "450a473a", "de6d4cb3", "26e47dad", "66ab59a4",
 )
-IDS = (13, 11, 10, 4, 5, 6, 12, 14)
+IDS = (13, 11, 10, 15, 5, 6, 12, 14)
 
 
 def checksum(value):
@@ -56,6 +56,12 @@ class SharedSecurityLiteracyTests(unittest.TestCase):
         )
         self.assertEqual(list(blocks), [f"SEF9-AS{i}" for i in IDS])
         retained = list(blocks.values())
+        retained[3] = retained[3].replace(
+            "SEF9-AS15** (required common AI literacy, constrained assistant proposal and human verification)",
+            "SEF9-AS4** (required constrained assistant proposal and human verification)", 1,
+        ).replace(", SEF9-O27\n", "\n", 1)
+        retained[3] = re.sub(r"(?m) RFC 0014 addition: .+$", "", retained[3])
+        retained[7] = retained[7].replace("SEF9-AS15, SEF9-AS5–SEF9-AS6", "SEF9-AS4–SEF9-AS6", 1)
         retained[0] = retained[0].replace(", SEF9-O25\n", "\n", 1)
         retained[7] = retained[7].replace(
             "SEF9-AS14** (required non-AI professional ethics, licensing, privacy, accessibility and resource reasoning)",
