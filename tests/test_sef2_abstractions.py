@@ -35,13 +35,13 @@ class SEF2AbstractionTests(unittest.TestCase):
         learning = source.split("\n## Learning outcomes\n", 1)[1].split(
             "\n## Modules\n", 1)[0]
         outcomes = re.findall(r"(?m)^- \*\*(SEF2-O\d+):\*\*", learning)
-        self.assertEqual(outcomes, [f"SEF2-O{i}" for i in range(1, 13)])
+        self.assertEqual(outcomes, [f"SEF2-O{i}" for i in range(1, 15)])
         completion = source.split("\n## Completion requirements\n", 1)[1]
         ids = re.findall(r"(?m)^- \*\*(SEF2-AS\d+)\*\* \(required ", completion)
-        self.assertEqual(ids, [f"SEF2-AS{i}" for i in range(1, 7)])
-        new = completion.split("- **SEF2-AS6**", 1)[1].split(
+        self.assertEqual(ids, ["SEF2-AS1", "SEF2-AS2", "SEF2-AS7", "SEF2-AS4", "SEF2-AS5", "SEF2-AS8"])
+        new = completion.split("- **SEF2-AS8**", 1)[1].split(
             "\n### Completion decision", 1)[0]
-        self.assertRegex(new, r"(?m)^  - Outcomes: .*SEF2-O11, SEF2-O12$")
+        self.assertRegex(new, r"(?m)^  - Outcomes: .*SEF2-O11, SEF2-O12, SEF2-O14$")
         for field in ("Work", "Criteria", "Evidence"):
             self.assertRegex(new, rf"(?m)^  - {field}: \S")
         self.assertIn("existing SEF2-AS5 task manager", new)
@@ -101,7 +101,8 @@ class SEF2AbstractionTests(unittest.TestCase):
     def test_new_required_outcome_must_not_be_left_unassessed(self):
         original = COURSE.read_text(encoding="utf-8")
         edited = original.replace(
-            "SEF2-O11, SEF2-O12\n  - Work:", "SEF2-O11\n  - Work:", 1,
+            "SEF2-O11, SEF2-O12, SEF2-O14\n  - Work:",
+            "SEF2-O11, SEF2-O14\n  - Work:", 1,
         )
         self.assertNotEqual(edited, original)
         with tempfile.TemporaryDirectory() as location:
