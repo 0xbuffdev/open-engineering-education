@@ -77,6 +77,11 @@ class SEF9ProfessionalTests(unittest.TestCase):
         blocks = assessment_blocks(completion)
         self.assertEqual(len(blocks), 8)
         retained = list(blocks[:7])
+        retained[3] = retained[3].replace(
+            "SEF9-AS15** (required common AI literacy, constrained assistant proposal and human verification)",
+            "SEF9-AS4** (required constrained assistant proposal and human verification)", 1,
+        ).replace(", SEF9-O27\n", "\n", 1)
+        retained[3] = re.sub(r"(?m) RFC 0014 addition: .+$", "", retained[3])
         retained[0] = retained[0].replace(", SEF9-O25\n", "\n", 1)
         headers = (
             "required requirements, acceptance and traceable delivery plan",
@@ -102,16 +107,16 @@ class SEF9ProfessionalTests(unittest.TestCase):
             r"\1", retained[6],
         )
         self.assertEqual([checksum(x) for x in retained], list(PRIOR_ASSESSMENTS))
-        for i, block in zip((13, 11, 10, 4, 5, 6, 12), blocks[:7], strict=True):
+        for i, block in zip((13, 11, 10, 15, 5, 6, 12), blocks[:7], strict=True):
             self.assertTrue(block.startswith(f"- **SEF9-AS{i}**"))
 
-    def test_twenty_six_outcomes_and_eight_assessments_are_fully_mapped(self):
+    def test_twenty_seven_outcomes_and_eight_assessments_are_fully_mapped(self):
         _, learning, _, completion = sections()
         ids = re.findall(r"(?m)^- \*\*(SEF9-O\d+):\*\*", learning)
-        self.assertEqual(ids, [f"SEF9-O{i}" for i in range(1, 27)])
+        self.assertEqual(ids, [f"SEF9-O{i}" for i in range(1, 28)])
         blocks = assessment_blocks(completion)
         claimed = set()
-        for i, block in zip((13, 11, 10, 4, 5, 6, 12, 14), blocks, strict=True):
+        for i, block in zip((13, 11, 10, 15, 5, 6, 12, 14), blocks, strict=True):
             self.assertTrue(block.startswith(f"- **SEF9-AS{i}**"))
             for section in ("Outcomes", "Work", "Criteria", "Evidence"):
                 self.assertRegex(block, rf"(?m)^  - {section}: \S")

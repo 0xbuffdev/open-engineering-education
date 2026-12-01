@@ -45,6 +45,12 @@ class ProfessionalProcessResourceTests(unittest.TestCase):
         for n, outcome in ((2, "SEF9-O25"), (3, "SEF9-O26"), (9, "SEF9-O25"), (9, "SEF9-O26")):
             section = re.search(rf"(?ms)^### Module {n} — .*?(?=^### Module |\Z)", modules)
             self.assertIn(f"- {outcome}\n", section.group(0))
+        blocks[3] = blocks[3].replace(
+            "SEF9-AS15** (required common AI literacy, constrained assistant proposal and human verification)",
+            "SEF9-AS4** (required constrained assistant proposal and human verification)", 1,
+        ).replace(", SEF9-O27\n", "\n", 1)
+        blocks[3] = re.sub(r"(?m) RFC 0014 addition: .+$", "", blocks[3])
+        blocks[7] = blocks[7].replace("SEF9-AS15, SEF9-AS5–SEF9-AS6", "SEF9-AS4–SEF9-AS6", 1)
         blocks[0] = blocks[0].replace(
             "SEF9-AS13** (required requirements, acceptance, threat model, process and revisable delivery plan)",
             "SEF9-AS9** (required requirements, acceptance, threat model and traceable delivery plan)", 1,
