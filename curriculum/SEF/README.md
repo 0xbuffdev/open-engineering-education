@@ -19,7 +19,7 @@ No previous programming or formal mathematics course is required. Basic computer
 Learners who have satisfied the published course assessments can:
 
 - Explain how bit representations, logic gates, memory and instruction execution produce observable behavior, including the limits of a simplified teaching computer.
-- Write and debug Python programs with functions, collections, classes, type annotations, runtime validation, persistent files and predictable command-line behavior.
+- Write and debug Python programs with functions, lexical capture, collections, classes, generic type relationships, explicit result alternatives, runtime validation, persistent files and predictable command-line behavior.
 - Solve discrete mathematical problems using algebra, logic, relations, counting, proof, recurrences and graphs, then apply that reasoning to unfamiliar computing questions; construct finite recognizers and interpret elementary grammar derivations and parse trees.
 - Implement and evaluate data structures and algorithms with correctness and termination arguments, qualified time/space costs and independently determined test expectations; distinguish decidability from tractability and reason about elementary complexity classes and reductions.
 - Work with Git, modular interfaces, maintainable designs, automated tests, failure diagnosis and reproducible checks. Review and document engineering changes for other people.

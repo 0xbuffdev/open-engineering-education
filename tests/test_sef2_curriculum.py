@@ -51,7 +51,7 @@ class SEF2CurriculumTests(unittest.TestCase):
             "\n## Modules\n", 1
         )[0]
         outcomes = set(re.findall(r"^- \*\*(SEF2-O\d+):\*\*", outcomes_section, re.M))
-        self.assertEqual(outcomes, {f"SEF2-O{i}" for i in range(1, 13)})
+        self.assertEqual(outcomes, {f"SEF2-O{i}" for i in range(1, 15)})
 
         completion = text.split("\n## Completion requirements\n", 1)[1]
         assessment_blocks = re.split(
@@ -59,7 +59,7 @@ class SEF2CurriculumTests(unittest.TestCase):
         )[1:]
         self.assertEqual(len(assessment_blocks), 6)
         covered = set()
-        for number, block in enumerate(assessment_blocks, start=1):
+        for number, block in zip((1, 2, 7, 4, 5, 8), assessment_blocks, strict=True):
             self.assertTrue(block.startswith(f"- **SEF2-AS{number}**"))
             for field in ("Outcomes", "Work", "Criteria", "Evidence"):
                 self.assertRegex(block, rf"(?m)^  - {field}: \S")
