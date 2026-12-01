@@ -31,18 +31,18 @@ class SEF11CurriculumTests(unittest.TestCase):
         self.assertEqual(proc.returncode, 0, proc.stderr or proc.stdout)
         self.assertIn("11 courses", proc.stdout)
 
-    def test_ten_outcomes_and_six_assessments_are_mapped(self):
+    def test_eleven_outcomes_and_six_assessments_are_mapped(self):
         text = COURSE.read_text(encoding="utf-8")
         lesson = text.split("\n## Learning outcomes\n", 1)[1].split(
             "\n## Modules\n", 1)[0]
         outcomes = set(re.findall(r"(?m)^- \*\*(SEF11-O\d+):\*\*", lesson))
-        self.assertEqual(outcomes, {f"SEF11-O{i}" for i in range(1, 11)})
+        self.assertEqual(outcomes, {f"SEF11-O{i}" for i in range(1, 12)})
         completion = text.split("\n## Completion requirements\n", 1)[1]
         blocks = re.split(r"(?=^- \*\*SEF11-AS\d+\*\* \(required )",
                           completion, flags=re.M)[1:]
         self.assertEqual(len(blocks), 6)
         covered = set()
-        for index, block in enumerate(blocks, 1):
+        for index, block in zip((1, 2, 3, 4, 7, 6), blocks):
             self.assertTrue(block.startswith(f"- **SEF11-AS{index}**"))
             for field in ("Outcomes", "Work", "Criteria", "Evidence"):
                 self.assertRegex(block, rf"(?m)^  - {field}: \S")
@@ -107,7 +107,7 @@ class SEF11CurriculumTests(unittest.TestCase):
         completion = text.split("\n## Completion requirements\n", 1)[1]
         as2 = completion.split("- **SEF11-AS2**", 1)[1].split(
             "- **SEF11-AS3**", 1)[0]
-        as5 = completion.split("- **SEF11-AS5**", 1)[1].split(
+        as7 = completion.split("- **SEF11-AS7**", 1)[1].split(
             "- **SEF11-AS6**", 1)[0]
         for expectation in (
             r"(?i)injectiv", r"(?i)surjectiv",
@@ -120,8 +120,8 @@ class SEF11CurriculumTests(unittest.TestCase):
             r"(?i)total", r"(?i)expected",
             r"(?i)geometric",
         ):
-            with self.subTest(assessment="AS5", expectation=expectation):
-                self.assertRegex(as5, expectation)
+            with self.subTest(assessment="AS7", expectation=expectation):
+                self.assertRegex(as7, expectation)
 
     def test_prerequisites_and_topological_course_order(self):
         catalog = CATALOG.read_text(encoding="utf-8")
