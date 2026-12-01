@@ -1,6 +1,6 @@
 # RFC 0009 — Shared security foundations in SEF
 
-- **Status:** `draft`
+- **Status:** `accepted`
 - **Author:** 0xBUFF (proposal prepared for steward review)
 - **Created:** 2026-12-01
 - **Last updated:** 2026-12-01
@@ -100,9 +100,9 @@ Whether the additional small evidence fits current SEF9 planning and review effo
 
 ## 10. Decision
 
-- **Decision:** Pending
-- **Decision date:** pending
-- **Decision-maker:** OEE steward
-- **Rationale:** pending
-- **Conditions:** pending
-- **Implementation pull request:** pending
+- **Decision:** Accepted for bounded implementation
+- **Decision date:** 2026-12-01
+- **Decision-maker:** OEE steward, recorded under delegated authority in [PR #302](https://github.com/0xbuffdev/open-engineering-education/pull/302#issuecomment-7315340816)
+- **Rationale:** Establish observable shared security literacy in existing feature planning, decision and review evidence without specialist scope or additional projects.
+- **Conditions:** Preserve predecessor obligations, counts, prerequisites, historical evidence and draft labels; require full regression validation, independent review and measured learner effort. No release or readiness promotion authorized.
+- **Implementation pull request:** pending reviewed merge.
