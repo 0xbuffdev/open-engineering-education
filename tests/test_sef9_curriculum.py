@@ -44,20 +44,20 @@ class SEF9CurriculumTests(unittest.TestCase):
         self.assertIn("All eleven SEF course files use", catalog)
         self.assertIn("OEE `v0.2.0` outcome and summative assessment contracts", catalog)
 
-    def test_twenty_three_outcomes_mapped_to_eight_required_assessments(self):
+    def test_twenty_four_outcomes_mapped_to_eight_required_assessments(self):
         course = COURSE.read_text(encoding="utf-8")
         learning = course.split("\n## Learning outcomes\n", 1)[1].split(
             "\n## Modules\n", 1
         )[0]
         defined = set(re.findall(r"(?m)^- \*\*(SEF9-O\d+):\*\*", learning))
-        self.assertEqual(defined, {f"SEF9-O{i}" for i in range(1, 24)})
+        self.assertEqual(defined, {f"SEF9-O{i}" for i in range(1, 25)})
         completion = course.split("\n## Completion requirements\n", 1)[1]
         blocks = re.split(
             r"(?=^- \*\*SEF9-AS\d+\*\* \(required )", completion, flags=re.M
         )[1:]
         self.assertEqual(len(blocks), 8)
         covered = set()
-        for index, block in zip((9, 11, 10, 4, 5, 6, 7, 8), blocks, strict=True):
+        for index, block in zip((9, 11, 10, 4, 5, 6, 12, 8), blocks, strict=True):
             self.assertTrue(block.startswith(f"- **SEF9-AS{index}**"))
             for field in ("Outcomes", "Work", "Criteria", "Evidence"):
                 self.assertRegex(block, rf"(?m)^  - {field}: \S")

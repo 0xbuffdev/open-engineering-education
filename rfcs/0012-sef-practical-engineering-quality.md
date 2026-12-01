@@ -1,6 +1,6 @@
 # RFC 0012 — Practical engineering quality and transfer in SEF
 
-- **Status:** `draft`
+- **Status:** `accepted`
 - **Author:** 0xBUFF (proposal prepared for steward review)
 - **Created:** 2026-12-01
 - **Last updated:** 2026-12-01
@@ -88,7 +88,7 @@ Record AS2 → AS8 and AS7 → AS9 in SEF5; AS7 → AS12 in SEF9. Reconcile curr
 
 Preserve every predecessor outcome and assessment field, including AS6 references and previous RFC 0009 obligations. Recount source totals, inspect module preparation, current and historical references, and add positive and negative mapping/evidence regressions. Require full current-curriculum, SEF integrity, inventory, Markdown, links, DCO and applicable Toolkit/consumer checks before implementation merge.
 
-Actual isolated Python standard-library probes were executed in disposable directories. A local deprecated API invoked with warnings treated as errors failed with DeprecationWarning; the supported replacement returned the independently expected output 6. Positive, zero and negative decision cases passed, and a mutation incorrectly accepting the negative case was rejected. A separate configuration fixture passed five independently specified cases: default, environment selection, CLI precedence, invalid value rejected with nonzero status, and restored default. These prove bounded mechanism feasibility only; no instrumented coverage percentage, full unfamiliar learner task, real deployment, data rollback, independent review or measured workload is established.
+Actual isolated Python standard-library probes were executed in disposable directories. A local deprecated API invoked with warnings treated as errors failed with DeprecationWarning; the supported replacement returned the independently expected output 6. Positive, zero and negative decision cases passed, and a mutation incorrectly accepting the negative case was rejected. A separate configuration fixture passed five independently specified cases: default, environment selection, CLI precedence, invalid value rejected with nonzero status, and restored default. A subsequent actual disposable Python probe reproduced the deprecated-interface diagnostic, replacement output 6, positive/zero/negative behavior, incomplete-suite acceptance of a seeded mutant and independent negative-test rejection. Five separate subprocess configuration cases returned expected outputs 4, 6, 8, nonzero status 2 for invalid input, and restored output 4. These prove bounded mechanism feasibility only; no instrumented coverage percentage, full unfamiliar learner task, real deployment, data rollback, independent review or measured workload is established.
 
 Record actual learner and reviewer effort, accessible fixture availability and independent academic review before readiness decisions. Do not increase scope just to meet counts.
 
@@ -98,9 +98,9 @@ Whether incremental SEF5/SEF9 work fits the existing pacing, how an independent 
 
 ## 10. Decision
 
-- **Decision:** Pending
-- **Decision date:** pending
-- **Decision-maker:** OEE steward
-- **Rationale:** Pending public review
-- **Conditions:** Preserve all predecessor obligations and specialist boundaries; separate reviewed implementation after recorded acceptance. Full regression validation, independent review and actual workload evidence remain separate.
+- **Decision:** Accepted for bounded implementation
+- **Decision date:** 2026-12-01
+- **Decision-maker:** OEE steward, under [recorded delegated authority](https://github.com/0xbuffdev/open-engineering-education/pull/308#issuecomment-7316548153)
+- **Rationale:** Strengthen existing quality criteria and establish distinct software lifecycle/configuration competence without duplicating capstone transfer.
+- **Conditions:** Exact predecessor/reference reconciliation, separate reviewed implementation and full applicable hosted validation; independent review and actual learner/reviewer effort remain outstanding. No release, repin, status promotion or audit closure.
 - **Implementation pull request:** pending

@@ -92,17 +92,25 @@ class SEF9ProfessionalTests(unittest.TestCase):
                 r"(?m)^(  - (?:Work|Criteria|Evidence): .+?) In addition, .+$",
                 r"\1", retained[index],
             )
+        retained[6] = retained[6].replace(
+            "SEF9-AS12** (required integrated feature delivery, lifecycle and independent ownership defense)",
+            "SEF9-AS7** (required integrated feature delivery and independent ownership defense)", 1,
+        ).replace(", SEF9-O24\n", "\n", 1)
+        retained[6] = re.sub(
+            r"(?m)^(  - (?:Work|Criteria|Evidence): .+?) In addition, .+$",
+            r"\1", retained[6],
+        )
         self.assertEqual([checksum(x) for x in retained], list(PRIOR_ASSESSMENTS))
-        for i, block in zip((9, 11, 10, 4, 5, 6, 7), blocks[:7], strict=True):
+        for i, block in zip((9, 11, 10, 4, 5, 6, 12), blocks[:7], strict=True):
             self.assertTrue(block.startswith(f"- **SEF9-AS{i}**"))
 
-    def test_twenty_three_outcomes_and_eight_assessments_are_fully_mapped(self):
+    def test_twenty_four_outcomes_and_eight_assessments_are_fully_mapped(self):
         _, learning, _, completion = sections()
         ids = re.findall(r"(?m)^- \*\*(SEF9-O\d+):\*\*", learning)
-        self.assertEqual(ids, [f"SEF9-O{i}" for i in range(1, 24)])
+        self.assertEqual(ids, [f"SEF9-O{i}" for i in range(1, 25)])
         blocks = assessment_blocks(completion)
         claimed = set()
-        for i, block in zip((9, 11, 10, 4, 5, 6, 7, 8), blocks, strict=True):
+        for i, block in zip((9, 11, 10, 4, 5, 6, 12, 8), blocks, strict=True):
             self.assertTrue(block.startswith(f"- **SEF9-AS{i}**"))
             for section in ("Outcomes", "Work", "Criteria", "Evidence"):
                 self.assertRegex(block, rf"(?m)^  - {section}: \S")

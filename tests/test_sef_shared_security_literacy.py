@@ -16,7 +16,7 @@ OLD_BLOCKS = (
     "44846c7d", "cfab5249", "4c1a2a57", "c6cdc83c",
     "450a473a", "de6d4cb3", "26e47dad", "66ab59a4",
 )
-IDS = (9, 11, 10, 4, 5, 6, 7, 8)
+IDS = (9, 11, 10, 4, 5, 6, 12, 8)
 
 
 def checksum(value):
@@ -71,8 +71,16 @@ class SharedSecurityLiteracyTests(unittest.TestCase):
                 r"(?m)^(  - (?:Work|Criteria|Evidence): .+?) In addition, .+$",
                 r"\1", retained[index],
             )
+        retained[6] = retained[6].replace(
+            "SEF9-AS12** (required integrated feature delivery, lifecycle and independent ownership defense)",
+            "SEF9-AS7** (required integrated feature delivery and independent ownership defense)", 1,
+        ).replace(", SEF9-O24\n", "\n", 1)
+        retained[6] = re.sub(
+            r"(?m)^(  - (?:Work|Criteria|Evidence): .+?) In addition, .+$",
+            r"\1", retained[6],
+        )
         retained[7] = retained[7].replace(
-            "SEF9-AS9, SEF9-AS11, SEF9-AS10 and SEF9-AS4–SEF9-AS7.",
+            "SEF9-AS9, SEF9-AS11, SEF9-AS10, SEF9-AS4–SEF9-AS6 and SEF9-AS12.",
             "SEF9-AS1–AS7.",
         )
         self.assertEqual(tuple(map(checksum, retained)), OLD_BLOCKS)
