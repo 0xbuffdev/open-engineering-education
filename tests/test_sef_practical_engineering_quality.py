@@ -86,6 +86,16 @@ class PracticalEngineeringQualityTests(unittest.TestCase):
         for n in (2, 9):
             m = re.search(rf"(?ms)^### Module {n} — .*?(?=^### Module |\Z)", modules)
             self.assertIn("- SEF9-O24\n", m.group(0))
+        blocks[0] = blocks[0].replace(
+            "SEF9-AS13** (required requirements, acceptance, threat model, process and revisable delivery plan)",
+            "SEF9-AS9** (required requirements, acceptance, threat model and traceable delivery plan)", 1,
+        ).replace(", SEF9-O25\n", "\n", 1)
+        blocks[7] = blocks[7].replace(
+            "SEF9-AS14** (required non-AI professional ethics, licensing, privacy, accessibility and resource reasoning)",
+            "SEF9-AS8** (required non-AI professional ethics, licensing, privacy and accessible communication)", 1,
+        ).replace(", SEF9-O26\n", "\n", 1).replace("used in SEF9-AS13,", "used in SEF9-AS9,", 1)
+        for index in (0, 7):
+            blocks[index] = re.sub(r"(?m) RFC 0013 addition: .+$", "", blocks[index])
         blocks[6] = blocks[6].replace(
             "SEF9-AS12** (required integrated feature delivery, lifecycle and independent ownership defense)",
             "SEF9-AS7** (required integrated feature delivery and independent ownership defense)", 1,
