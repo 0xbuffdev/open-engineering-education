@@ -1,6 +1,6 @@
 # RFC 0016 — Common data modeling and management literacy in SEF
 
-- **Status:** `draft`
+- **Status:** `accepted`
 - **Author:** 0xBUFF (proposal prepared for steward review)
 - **Created:** 2026-12-01
 - **Last updated:** 2026-12-01
@@ -96,9 +96,9 @@ Can actual beginners identify the domain constraints and compare representations
 
 ## 10. Decision
 
-- **Decision:** Pending
-- **Decision date:** pending
-- **Decision-maker:** OEE steward
-- **Rationale:** Pending recorded decision
+- **Decision:** Accepted for bounded implementation
+- **Decision date:** 2026-12-01
+- **Decision-maker:** OEE steward, under [recorded delegated authority](https://github.com/0xbuffdev/open-engineering-education/pull/316#issuecomment-7317984360)
+- **Rationale:** Observable concrete data modeling belongs in the existing SEF2 domain investigation; preserve prior technical obligations, stewardship and specialist database depth.
 - **Conditions:** Separate recorded public decision and reviewed implementation; no release, repin or readiness promotion
 - **Implementation pull request:** pending

@@ -35,16 +35,16 @@ class SEF2AbstractionTests(unittest.TestCase):
         learning = source.split("\n## Learning outcomes\n", 1)[1].split(
             "\n## Modules\n", 1)[0]
         outcomes = re.findall(r"(?m)^- \*\*(SEF2-O\d+):\*\*", learning)
-        self.assertEqual(outcomes, [f"SEF2-O{i}" for i in range(1, 15)])
+        self.assertEqual(outcomes, [f"SEF2-O{i}" for i in range(1, 16)])
         completion = source.split("\n## Completion requirements\n", 1)[1]
         ids = re.findall(r"(?m)^- \*\*(SEF2-AS\d+)\*\* \(required ", completion)
-        self.assertEqual(ids, ["SEF2-AS1", "SEF2-AS2", "SEF2-AS7", "SEF2-AS4", "SEF2-AS5", "SEF2-AS8"])
+        self.assertEqual(ids, ["SEF2-AS1", "SEF2-AS2", "SEF2-AS7", "SEF2-AS4", "SEF2-AS9", "SEF2-AS8"])
         new = completion.split("- **SEF2-AS8**", 1)[1].split(
             "\n### Completion decision", 1)[0]
         self.assertRegex(new, r"(?m)^  - Outcomes: .*SEF2-O11, SEF2-O12, SEF2-O14$")
         for field in ("Work", "Criteria", "Evidence"):
             self.assertRegex(new, rf"(?m)^  - {field}: \S")
-        self.assertIn("existing SEF2-AS5 task manager", new)
+        self.assertIn("existing SEF2-AS9 task manager", new)
         self.assertIn("without an unnecessary inheritance hierarchy", new)
 
     def test_classes_type_annotations_and_runtime_validation_are_teachable(self):
