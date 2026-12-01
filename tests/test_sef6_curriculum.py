@@ -36,20 +36,20 @@ class SEF6CurriculumTests(unittest.TestCase):
         self.assertEqual(current, 11)
         self.assertIn("(OEE v0.2.0)", completed.stdout)
 
-    def test_all_sixteen_outcomes_have_required_assessment_coverage(self):
+    def test_all_eighteen_outcomes_have_required_assessment_coverage(self):
         course = COURSE.read_text(encoding="utf-8")
         learning = course.split("\n## Learning outcomes\n", 1)[1].split(
             "\n## Modules\n", 1
         )[0]
         outcomes = set(re.findall(r"(?m)^- \*\*(SEF6-O\d+):\*\*", learning))
-        self.assertEqual(outcomes, {f"SEF6-O{i}" for i in range(1, 17)})
+        self.assertEqual(outcomes, {f"SEF6-O{i}" for i in range(1, 19)})
         completion = course.split("\n## Completion requirements\n", 1)[1]
         blocks = re.split(
             r"(?=^- \*\*SEF6-AS\d+\*\* \(required )", completion, flags=re.M,
         )[1:]
         self.assertEqual(len(blocks), 7)
         covered = set()
-        for index, block in enumerate(blocks, start=1):
+        for index, block in zip((1, 8, 3, 4, 5, 6, 7), blocks, strict=True):
             self.assertTrue(block.startswith(f"- **SEF6-AS{index}**"))
             for field in ("Outcomes", "Work", "Criteria", "Evidence"):
                 self.assertRegex(block, rf"(?m)^  - {field}: \S")
