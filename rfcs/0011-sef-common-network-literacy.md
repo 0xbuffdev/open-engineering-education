@@ -90,4 +90,4 @@ Whether the added preparation and small fixture fit SEF7's cumulative provisiona
 - **Decision-maker:** OEE steward, under [recorded delegated authority](https://github.com/0xbuffdev/open-engineering-education/pull/306#issuecomment-7316161652)
 - **Rationale:** Establish shared networking literacy in existing SEF7 while preserving TCP, concurrency, machine-memory and specialist obligations.
 - **Conditions:** Separate reviewed implementation, exact predecessor/reference preservation and full current-curriculum and applicable hosted checks before merge. Independent review and actual learner/reviewer workload remain outstanding; no release, repin, promotion or audit closure authorized.
-- **Implementation pull request:** pending
+- **Implementation pull request:** [PR #307](https://github.com/0xbuffdev/open-engineering-education/pull/307), merged at `4c3a1d82ec6d01942a1271ab4f77a11ab276b5c8`. Current-curriculum, SEF integrity, inventory, Markdown, links, publication boundaries and DCO passed on the PR head; three Toolkit/consumer workflows were queued at inspection. Independent academic and learner validation remain outstanding.
