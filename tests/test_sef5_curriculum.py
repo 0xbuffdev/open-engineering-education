@@ -49,7 +49,7 @@ class SEF5CurriculumTests(unittest.TestCase):
         )[1:]
         self.assertEqual(len(blocks), 7)
         covered = set()
-        for index, block in enumerate(blocks, start=1):
+        for index, block in zip((1, 8, 3, 4, 5, 6, 9), blocks, strict=True):
             self.assertTrue(block.startswith(f"- **SEF5-AS{index}**"))
             for field in ("Outcomes", "Work", "Criteria", "Evidence"):
                 self.assertRegex(block, rf"(?m)^  - {field}: \S")

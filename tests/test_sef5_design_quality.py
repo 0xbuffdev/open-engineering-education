@@ -49,7 +49,7 @@ class SEF5DesignQualityTests(unittest.TestCase):
         ids = re.findall(
             r"(?m)^- \*\*(SEF5-AS\d+)\*\* \(required ", completion
         )
-        self.assertEqual(ids, [f"SEF5-AS{i}" for i in range(1, 8)])
+        self.assertEqual(ids, [f"SEF5-AS{i}" for i in (1, 8, 3, 4, 5, 6, 9)])
         blocks = re.split(
             r"(?=^- \*\*SEF5-AS\d+\*\* \(required )",
             completion, flags=re.M,
@@ -63,7 +63,7 @@ class SEF5DesignQualityTests(unittest.TestCase):
                 self.assertRegex(block, rf"(?m)^  - {field}: \S")
         self.assertEqual(coverage, set(outcomes))
         new = blocks[-1]
-        self.assertTrue(new.startswith("- **SEF5-AS7**"))
+        self.assertTrue(new.startswith("- **SEF5-AS9**"))
         self.assertTrue(
             {"SEF5-O13", "SEF5-O14", "SEF5-O15"}.issubset(
                 set(re.findall(r"SEF5-O\d+", new.split("\n  - Work:", 1)[0]))
