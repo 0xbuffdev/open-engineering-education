@@ -1,6 +1,6 @@
 # RFC 0010 — Shared concurrency literacy in SEF
 
-- **Status:** `draft`
+- **Status:** `accepted`
 - **Author:** 0xBUFF (proposal prepared for steward review)
 - **Created:** 2026-12-01
 - **Last updated:** 2026-12-01
@@ -82,7 +82,7 @@ Inspect predecessor outcomes and the complete assessment text; verify preparatio
 
 A preliminary isolated technical probe was actually compiled using Debian GCC 14.2.0 with `cc -std=c11 -Wall -Wextra -Wpedantic -Werror -pthread` and run under a five-second timeout: two workers loaded the same atomic counter before either stored, producing 1 instead of the independently expected 2; mutex protection produced 2 and both workers joined. This single synthetic probe is neither a complete acceptance test nor learner evidence. The proposed multiple-input, failure-path and reviewer checks remain outstanding.
 
-Run the complete current-curriculum, SEF integrity, inventory, Markdown, link, DCO and applicable Toolkit/consumer checks before merging implementation. Require independent academic review and actual learner/reviewer workload evidence for readiness decisions; record estimates separately from observed time. No implementation or learner validation has occurred under this RFC.
+Run the complete current-curriculum, SEF integrity, inventory, Markdown, link, DCO and applicable Toolkit/consumer checks before merging implementation. Require independent academic review and actual learner/reviewer workload evidence for readiness decisions; record estimates separately from observed time. Implementation requires a separate reviewed PR; no learner validation is claimed. A subsequent local GCC 14.2.0 probe using the same flags and timeout tested increments 1 and 3: faulty results 1 and 3 versus independently expected 2 and 6, repaired results 2 and 6; all workers joined and barrier/mutex destruction succeeded. Failure injection and independent learner/reviewer evidence remain outstanding.
 
 ## 9. Open questions
 
@@ -90,9 +90,9 @@ Whether the extra coordination investigation fits the existing SEF7 pacing, whet
 
 ## 10. Decision
 
-- **Decision:** Pending
-- **Decision date:** pending
-- **Decision-maker:** OEE steward
-- **Rationale:** Pending public review
-- **Conditions:** Preserve predecessor obligations, scope, counts and historical evidence; separate implementation after recorded acceptance. Independent review, workload/access evidence and full regression validation remain separate.
+- **Decision:** Accepted for bounded implementation
+- **Decision date:** 2026-12-01
+- **Decision-maker:** OEE steward, under [recorded delegated authority](https://github.com/0xbuffdev/open-engineering-education/pull/304#issuecomment-7315839214)
+- **Rationale:** Establish observable shared-state synchronization and progress reasoning in existing SEF7 coordination work while preserving specialist depth and every predecessor obligation.
+- **Conditions:** Preserve scope, counts, prerequisites and historical evidence; require separate reviewed implementation and full current-curriculum and applicable hosted checks. Independent review and actual learner/reviewer workload remain outstanding. No release, repin, status promotion or audit closure authorized.
 - **Implementation pull request:** pending
