@@ -23,8 +23,8 @@ Learners who have satisfied the published course assessments can:
 - Solve discrete mathematical problems using algebra, logic, relations, counting, proof, recurrences and graphs, then apply that reasoning to unfamiliar computing questions; construct finite recognizers and interpret elementary grammar derivations and parse trees.
 - Implement and evaluate data structures and algorithms with correctness and termination arguments, qualified time/space costs and independently determined test expectations; distinguish decidability from tractability and reason about elementary complexity classes and reductions.
 - Work with Git, modular interfaces, maintainable designs, automated tests, failure diagnosis and reproducible checks. Review and document engineering changes for other people.
-- Apply C11 representation, conversion and object-lifetime rules, including pointer boundaries, allocation failures, undefined behavior, bounded parsing and owned data structures.
-- Use the Linux shell and foundational Unix interfaces for controlled files, processes, descriptors, signals, directories, pipes and loopback networking, while respecting Bash, C11, POSIX and Linux-specific boundaries.
+- Apply C11 representation, conversion and object-lifetime rules, including pointer boundaries, allocation failures, undefined behavior, bounded parsing and owned data structures; explain native call traces, memory hierarchy and locality.
+- Use the Linux shell and foundational Unix interfaces for controlled files, processes, descriptors, signals, directories, pipes and loopback networking, while respecting Bash, C11, POSIX and Linux-specific boundaries; distinguish virtual addressing, private process state and process protection.
 - Use functions, vectors, matrices, probability, statistics, calculus and elementary numerical optimization to investigate programs with justified assumptions and uncertainty.
 - Deliver and defend a useful software project with traceable evidence, ethical and licensing decisions, privacy and accessibility safeguards, accurate AI-use disclosure where relevant, independent review and an unassisted technical challenge.
 
@@ -82,7 +82,7 @@ The catalog gives one prerequisite-valid order. Different branches may proceed c
 
 The listed durations are provisional estimates, generally based on 10–15 focused hours a week. Added together, the courses total **115–143 course-weeks**, approximately **1,150–2,145 focused hours** at those weekly workloads. These sums are **not an elapsed-time requirement**, a guaranteed graduation date or a fixed passing threshold. Parallel courses can shorten calendar time, while preparation, debugging, accessibility needs and review may increase individual study time.
 
-The current courses publish **151 learning outcomes and 68 required summative assessments**. These are source counts, not design targets or a requirement to submit 68 separate applications. A previously evaluated artifact may be reused where it genuinely demonstrates later published criteria. Actual assessed competence determines progress; planning estimates require calibration with real learner experience.
+The current courses publish **154 learning outcomes and 68 required summative assessments**. These are source counts, not design targets or a requirement to submit 68 separate applications. A previously evaluated artifact may be reused where it genuinely demonstrates later published criteria. Actual assessed competence determines progress; planning estimates require calibration with real learner experience.
 
 ## Course format and readiness
 
