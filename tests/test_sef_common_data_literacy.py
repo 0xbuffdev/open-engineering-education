@@ -50,8 +50,10 @@ class CommonDataLiteracyTests(unittest.TestCase):
         section = modules.split("### Module 9 — ", 1)[1].split("### Module 10 — ", 1)[0]
         self.assertIn("- SEF2-O15\n", section)
         self.assertLess(section.index("**Define the user's command contract**"),
-                        section.index("**Entities, relationships and data integrity**"))
-        self.assertLess(section.index("**Entities, relationships and data integrity**"),
+                        section.index("**Entity identity and relationship representations**"))
+        self.assertLess(section.index("**Entity identity and relationship representations**"),
+                        section.index("**Relationship integrity and invalid operations**"))
+        self.assertLess(section.index("**Relationship integrity and invalid operations**"),
                         section.index("**Separate CLI, domain and persistence responsibilities**"))
         blocks = [m.group(0).rstrip() for m in re.finditer(
             r"(?m)^- \*\*SEF2-AS\d+\*\* \(required [^\n]+\n(?:  - .+\n?)+", source
