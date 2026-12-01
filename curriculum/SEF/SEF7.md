@@ -22,11 +22,11 @@ The course distinguishes **ISO C11**, **POSIX application interfaces**, Linux im
 
 **Standards and safety limits:** `close` interrupted by a signal has platform- and POSIX-edition-sensitive semantics, including a known Linux/POSIX.1-2024 divergence. The Linux implementation can release a descriptor before returning some errors; blindly retrying `close(fd)` may close a newly reused descriptor. Learners must record actual target behavior and must not claim a universal retry rule. Similarly, a prior check that a PID belongs to an owned child is not proof against every possible PID reuse or process-lifetime race. Use controlled children, bounded waits and clear ownership while stating the remaining limitations.
 
-The instruction now follows the distinct competencies of descriptor and byte-stream ownership; bounded child processes and signals; filesystem identity and directory traversal; two-child pipe EOF; blocking framed TCP; nonblocking readiness and deadlines; and one integrated Unix utility. Generic resource and evidence principles are introduced once and then applied at each interface's new failure boundary, not repeated as standalone topic surveys. The **same seven required summative assessments** measure all 15 outcomes and may reuse verified components, fixtures and explanations. No fixed module or lesson count defines proficiency. No per-module graded quota, duplicate capstone, mandatory tracer, Rust requirement, paid product, external host or proprietary grader is added.
+The instruction now follows the distinct competencies of descriptor and byte-stream ownership; bounded child processes and signals; filesystem identity and directory traversal; two-child pipe EOF and bounded shared-state coordination; blocking framed TCP; nonblocking readiness and deadlines; and one integrated Unix utility. Generic resource and evidence principles are introduced once and then applied at each interface's new failure boundary, not repeated as standalone topic surveys. The **same seven required summative assessments** measure all 16 outcomes and may reuse verified components, fixtures and explanations. No fixed module or lesson count defines proficiency. No per-module graded quota, duplicate capstone, mandatory tracer, Rust requirement, paid product, external host or proprietary grader is added.
 
-**Provisional duration:** 12–16 weeks at 10–15 focused hours per week (about 120–240 focused hours before individual remediation). The old seven-week estimate compressed descriptor/process lifetimes, filesystem identity hazards, and two distinct stages of TCP reliability. RFC 0008 adds an estimated 3–5 hours of study and practice and 1–2 hours of evidence preparation within the existing child investigation. These estimates are **not** validated learner-time evidence, and course status remains `draft`.
+**Provisional duration:** 12–16 weeks at 10–15 focused hours per week (about 120–240 focused hours before individual remediation). The old seven-week estimate compressed descriptor/process lifetimes, filesystem identity hazards, and two distinct stages of TCP reliability. RFC 0008 adds an estimated 3–5 hours of study and practice and 1–2 hours of evidence preparation within the existing child investigation. RFC 0010 adds a provisional 4–6 hours of study and practice and 1–2 hours of evidence preparation within the existing coordination investigation; reviewer effort is estimated at 30–60 minutes. These increments do not establish that the current pacing is sufficient. These estimates are **not** validated learner-time evidence, and course status remains `draft`.
 
-**SEF/SYS scope:** SEF7 assesses C/POSIX descriptors, processes, local IPC, signals, file identity and single-peer loopback TCP. [SYS2](../SYS/SYS2.md) adds Rust resource ownership and C/Rust interface reasoning; [SYS10](../SYS/SYS10.md) studies kernel mechanisms; [SYS3](../SYS/SYS3.md) and [SYS4](../SYS/SYS4.md) develop concurrency and multi-client networking. **No SEF7 outcome or assessment is transferred** to SYS. Learners complete SEF7 under its own criteria.
+**SEF/SYS scope:** SEF7 assesses C/POSIX descriptors, processes, local IPC, signals, file identity, bounded shared-state synchronization and single-peer loopback TCP. [SYS2](../SYS/SYS2.md) adds Rust resource ownership and C/Rust interface reasoning; [SYS10](../SYS/SYS10.md) studies kernel mechanisms; [SYS3](../SYS/SYS3.md) and [SYS4](../SYS/SYS4.md) develop specialist concurrency (including atomic ordering and measured contention) and multi-client networking. **No SEF7 outcome or assessment is transferred** to SYS. Learners complete SEF7 under its own criteria.
 
 Optional public references include the [Linux `close(2)` manual](https://man7.org/linux/man-pages/man2/close.2.html), [POSIX.1-2024 online standard](https://pubs.opengroup.org/onlinepubs/9799919799/), and [Linux signal-safety guidance](https://man7.org/linux/man-pages/man7/signal-safety.7.html). They are free cross-checks, not hidden mandatory course materials.
 
@@ -47,6 +47,7 @@ Optional public references include the [Linux `close(2)` manual](https://man7.or
 - **SEF7-O13:** Build a self-contained C mini Unix utility combining fixture metadata, controlled processes and bounded loopback network operations.
 - **SEF7-O14:** Defend resource and design choices using reproducible build/test evidence and independent review, without asserting unsupported OS guarantees.
 - **SEF7-O15:** Explain and demonstrate the distinction between a process-relative virtual address, the backing memory or mapping, and process protection; predict parent/child private-state behavior across fork and successful exec without assuming numerical pointer equality implies shared physical storage.
+- **SEF7-O16:** Distinguish concurrency, parallel execution, process isolation, shared thread state and cooperative asynchronous work; predict a bounded shared-state ordering failure, implement and verify a synchronization repair protecting an explicit invariant, and reason about deadlock, starvation and the limits of observed progress.
 
 ## Modules
 
@@ -130,7 +131,7 @@ Optional public references include the [Linux `close(2)` manual](https://man7.or
 
 *Optional practice:* Inspect a file and an opened descriptor after a symlink-path replacement, then explain why their identities need not match.
 
-### Module 4 — Pipe Inheritance, EOF and Two-Child IPC
+### Module 4 — Pipe Inheritance, EOF and Bounded Coordination
 
 #### Outcomes
 
@@ -140,6 +141,7 @@ Optional public references include the [Linux `close(2)` manual](https://man7.or
 - SEF7-O7
 - SEF7-O11
 - SEF7-O12
+- SEF7-O16
 
 #### Lessons
 
@@ -151,6 +153,11 @@ Optional public references include the [Linux `close(2)` manual](https://man7.or
 6. **SIGPIPE, EPIPE and early consumer exit** — Use an explicit broken-pipe signal policy, report actual failures and avoid accidentally terminating the coordinator.
 7. **Injected writer-leak failure** — Retain one extra pipe write descriptor in a fault fixture, observe a bounded missing-EOF failure and correct the exact closure invariant.
 8. **Independent IPC acceptance matrix** — Verify normal bytes, empty production, early consumer close, unavailable child and cleanup against separately predicted output, error and status results.
+
+9. **Concurrency, isolation and shared state** — Contrast separate processes and message passing with threads sharing memory, distinguish overlapping work from parallel execution and cooperative asynchronous waiting, and select a bounded local model.
+10. **Interleavings and compound invariants** — Trace two workers loading and storing a shared value; distinguish a logical lost update using atomic operations from conflicting non-atomic C accesses, which can cause undefined behavior.
+11. **Mutex scope, worker ownership and verification** — Protect the whole update in a separate C11/POSIX thread fixture, check thread creation/join and synchronization resource cleanup, and compare independently predicted with actual state in faulty and repaired cases under a finite harness. Document local thread support and compilation options such as `-pthread`; keep the earlier fork/exec fixture single-threaded.
+12. **Deadlock, starvation and bounded progress** — Trace a two-lock wait-for cycle and a separate starvation schedule, justify consistent acquisition order and identify assumptions; distinguish mutual exclusion from nonblocking readiness and finite observation from a general progress guarantee.
 
 *Optional practice:* Annotate every writer copy remaining after a two-child fork and predict which one prevents a reader from seeing EOF.
 
@@ -241,14 +248,14 @@ Optional public references include the [Linux `close(2)` manual](https://man7.or
 
 ### Existing assessment evidence by instructional stage
 
-This table is a **teaching/evidence crosswalk**, not a new grading contract. RFC 0008 preserves predecessor Work, Criteria, Evidence and review conditions and adds bounded address-space reasoning to AS8; the same tested helper may satisfy more than one assessed requirement.
+This table is a **teaching/evidence crosswalk**, not a new grading contract. RFC 0008 preserves predecessor Work, Criteria, Evidence and review conditions and adds bounded address-space reasoning to AS8; RFC 0010 preserves the AS4 pipeline obligations and adds bounded coordination evidence to AS9 after Module 4 preparation; the same tested helper may satisfy more than one assessed requirement.
 
 | Assessment | Instructional stages | Already required evidence |
 | --- | --- | --- |
 | `SEF7-AS1` | Module 1 | Descriptor offsets and flags, partial I/O, EINTR, accurate return/error and ownership contracts |
 | `SEF7-AS8` | Module 2 | Controlled fork/exec/error pipe, private-state and mapping evidence, signals, waitpid and bounded child cleanup |
 | `SEF7-AS3` | Module 3 | stat/lstat/fstat, link/permission claims and race-aware bounded directory inspection |
-| `SEF7-AS4` | Modules 2 and 4 | Two-child pipe/dup2, EOF from actual writer closure, SIGPIPE/EPIPE and byte/status evidence |
+| `SEF7-AS9` | Modules 2 and 4 | Two-child pipe/dup2, EOF from actual writer closure, SIGPIPE/EPIPE, byte/status evidence and bounded shared-state repair/progress reasoning |
 | `SEF7-AS5` | Module 5 | Blocking loopback TCP, four-octet frames, truncation and independent payload oracles |
 | `SEF7-AS6` | Modules 5–6 | Nonblocking poll state, EAGAIN/EINTR, finite monotonic deadline and cleanup |
 | `SEF7-AS7` | Module 7, reusing previous evidence | One C Unix utility, actual failure and resource ownership, independent review and technical defense |
@@ -281,11 +288,11 @@ Review decisions depend on demonstrated behavior, explicit failure handling, ins
   - Criteria: Metadata agrees with independently checked fixture values, link targets are not followed against policy, and declared ordering is deterministic rather than inferred from readdir. No stale pathname inspection is claimed to authenticate a later open; any opened-object and no-follow checks are documented. The program reports missing and unsupported cases truthfully and releases directory handles without touching objects outside the owned fixture root.
   - Evidence: C source, fixture inventory and independent metadata oracle, stat/lstat/fstat observations, path-change and failure transcripts, order/link policy, actual permissions and ownership/cleanup records.
 
-- **SEF7-AS4** (required two-process pipes and eof)
-  - Outcomes: SEF7-O1, SEF7-O2, SEF7-O3, SEF7-O7, SEF7-O11, SEF7-O12
-  - Work: Implement a two-child pipeline with pipe, fork, dup2, exec and waitpid. Pass a finite known byte fixture from a producer to a consumer that counts or transforms the stream. Diagram all inherited pipe ends and close unused ends promptly. Test normal data, an empty producer, absent child executable and early consumer exit. In a bounded faulty copy, retain an extra write end and observe delayed EOF; then repair it. Handle SIGPIPE/EPIPE and child failure reporting without unexpectedly terminating the coordinator.
-  - Criteria: Expected output matches an independent byte oracle; EOF arrives after all write ends are closed, not simply when the producer finishes. No child or descriptor remains unaccounted for, both child statuses are checked, and broken-pipe or missing-executable outcomes cannot masquerade as success. A finite harness aborts the deliberately faulty wait and never signals unrelated processes.
-  - Evidence: Source, descriptor/ownership table, known payload and oracle, statuses and timeout observations for each failure case, reproduced EOF defect and corrected regression.
+- **SEF7-AS9** (required two-process pipes, eof and bounded coordination)
+  - Outcomes: SEF7-O1, SEF7-O2, SEF7-O3, SEF7-O7, SEF7-O11, SEF7-O12, SEF7-O16
+  - Work: Implement a two-child pipeline with pipe, fork, dup2, exec and waitpid. Pass a finite known byte fixture from a producer to a consumer that counts or transforms the stream. Diagram all inherited pipe ends and close unused ends promptly. Test normal data, an empty producer, absent child executable and early consumer exit. In a bounded faulty copy, retain an extra write end and observe delayed EOF; then repair it. Handle SIGPIPE/EPIPE and child failure reporting without unexpectedly terminating the coordinator. In addition, in a separate local C11/POSIX executable after the single-threaded process work, use two actual threads to expose a lost update of a bounded shared counter or equivalent invariant with controlled defined behavior (for example, separate atomic loads/stores and a barrier between load and store). Predict the result independently; do not execute conflicting unsynchronized non-atomic access or rely on sleep to force a race. Repair the complete compound update using a mutex or justified equivalent, moving any faulty scheduling gate outside the repaired critical section. Test two bounded input cases, check thread creation/join and synchronization cleanup, and use a finite enclosing harness. Interpret a two-lock wait-for cycle and a separate starvation schedule; justify a consistent acquisition order and state remaining scheduling/fairness assumptions.
+  - Criteria: Expected output matches an independent byte oracle; EOF arrives after all write ends are closed, not simply when the producer finishes. No child or descriptor remains unaccounted for, both child statuses are checked, and broken-pipe or missing-executable outcomes cannot masquerade as success. A finite harness aborts the deliberately faulty wait and never signals unrelated processes. In addition, the faulty interleaving violates the independently specified invariant and the actual repaired worker runs satisfy it for both cases. Synchronization protects the complete update, not merely individual accesses; all created workers and synchronization resources are accounted for on successful runs, and failures are reported or bounded by the harness. The learner distinguishes a logical race from a C data race, process isolation from shared thread state, concurrent execution from parallelism and asynchronous/nonblocking waiting from mutual exclusion. Wait-for and starvation reasoning identifies different progress failures and the limits of observed results; finite tests do not prove universal thread safety or starvation freedom.
+  - Evidence: Source, descriptor/ownership table, known payload and oracle, statuses and timeout observations for each failure case, reproduced EOF defect and corrected regression. In addition, retain the compact fixture and repair diff, independently calculated expected state and two input cases, before/after outputs, worker creation/join and cleanup records, timeout/failure policy, compilation options and actual thread support, and the wait-for cycle, lock-order and starvation reasoning within the existing evidence package.
 
 - **SEF7-AS5** (required blocking loopback tcp and framing)
   - Outcomes: SEF7-O1, SEF7-O8, SEF7-O10, SEF7-O11, SEF7-O12
@@ -307,14 +314,16 @@ Review decisions depend on demonstrated behavior, explicit failure handling, ins
 
 ### Completion decision
 
-All **seven required assessments** must satisfy their criteria and together demonstrate SEF7-O1 through SEF7-O15. The final utility may reuse previously verified source and evidence; the learner is not required to complete an additional checkpoint-and-lab pair in each module or build a second standalone project. Optional lesson exercises are formative.
+All **seven required assessments** must satisfy their criteria and together demonstrate SEF7-O1 through SEF7-O16. The final utility may reuse previously verified source and evidence; the learner is not required to complete an additional checkpoint-and-lab pair in each module or build a second standalone project. Optional lesson exercises are formative.
 
-Reviewers retain inspectable decisions, source revisions and evidence for each claimed outcome. Any uncorrected failure in descriptor ownership, child reaping, signal safety, directory identity, message framing or bounded retries blocks the relevant assessment. A learner must not be asked to use privileged accounts, unrelated processes or external hosts. The course remains `draft`; validation of this document does not establish `tested` or `verified` readiness under [Status Labels](../../spec/status-labels.md).
+Reviewers retain inspectable decisions, source revisions and evidence for each claimed outcome. Any uncorrected failure in descriptor ownership, child reaping, signal safety, directory identity, message framing or bounded retries blocks the relevant assessment. An unresolved shared-state invariant or unaccounted worker/synchronization resource blocks AS9. A learner must not be asked to use privileged accounts, unrelated processes or external hosts. The course remains `draft`; validation of this document does not establish `tested` or `verified` readiness under [Status Labels](../../spec/status-labels.md).
 
 ### Current disciplinary boundary
 
-SEF7's fifteen outcomes and seven summative evaluations are mandatory. Their Work, Criteria and Evidence specify the assessed C/POSIX foundation. Advanced Rust, kernel and network work cannot supply missing SEF7 evidence. Assessment records identify the source revision, outcomes, expected and observed results, and reviewer decision. The course remains `draft` pending learner and independent review evidence.
+SEF7's sixteen outcomes and seven summative evaluations are mandatory. Their Work, Criteria and Evidence specify the assessed C/POSIX foundation. Advanced Rust, kernel and network work cannot supply missing SEF7 evidence. Assessment records identify the source revision, outcomes, expected and observed results, and reviewer decision. The course remains `draft` pending learner and independent review evidence.
 
 ### Historical evidence compatibility
 
 [RFC 0008](../../rfcs/0008-sef-machine-memory-literacy.md) preserves the fourteen outcome statements and seven assessment obligations at [the immediate predecessor revision](https://github.com/0xbuffdev/open-engineering-education/blob/fa7f96de919ec84473057b5b2fdb01815c72fa87/curriculum/SEF/SEF7.md), adds O15 and replaces `SEF7-AS2` with `SEF7-AS8`. All other assessment IDs and requirements remain unchanged. Earlier assessment decisions remain pinned to their original revision and do not automatically establish O15.
+
+[RFC 0010](../../rfcs/0010-sef-shared-concurrency-literacy.md) preserves the fifteen outcome statements and seven assessment obligations at [the immediate predecessor revision](https://github.com/0xbuffdev/open-engineering-education/blob/ad77faab6ef9dbdf9371be9b9da8508ea129883a/curriculum/SEF/SEF7.md), adds O16 and replaces `SEF7-AS4` with `SEF7-AS9`. Other assessment IDs and obligations are unchanged. Earlier assessment decisions remain revision-scoped and do not automatically establish O16.
