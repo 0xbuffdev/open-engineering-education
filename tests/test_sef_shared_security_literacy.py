@@ -16,7 +16,7 @@ OLD_BLOCKS = (
     "44846c7d", "cfab5249", "4c1a2a57", "c6cdc83c",
     "450a473a", "de6d4cb3", "26e47dad", "66ab59a4",
 )
-IDS = (9, 11, 10, 4, 5, 6, 12, 8)
+IDS = (13, 11, 10, 4, 5, 6, 12, 14)
 
 
 def checksum(value):
@@ -56,6 +56,12 @@ class SharedSecurityLiteracyTests(unittest.TestCase):
         )
         self.assertEqual(list(blocks), [f"SEF9-AS{i}" for i in IDS])
         retained = list(blocks.values())
+        retained[0] = retained[0].replace(", SEF9-O25\n", "\n", 1)
+        retained[7] = retained[7].replace(
+            "SEF9-AS14** (required non-AI professional ethics, licensing, privacy, accessibility and resource reasoning)",
+            "SEF9-AS8** (required non-AI professional ethics, licensing, privacy and accessible communication)", 1,
+        ).replace(", SEF9-O26\n", "\n", 1).replace("used in SEF9-AS13,", "used in SEF9-AS9,", 1)
+        retained[7] = re.sub(r"(?m) RFC 0013 addition: .+$", "", retained[7])
         headers = (
             "required requirements, acceptance and traceable delivery plan",
             "required decision records, alternatives and supersession",
@@ -88,7 +94,7 @@ class SharedSecurityLiteracyTests(unittest.TestCase):
     def test_security_outcomes_have_preparation_and_noninterchangeable_evidence(self):
         source, learning, modules, blocks = parts()
         for outcome, module, assessment, terms in (
-            ("SEF9-O21", 1, "SEF9-AS9", (
+            ("SEF9-O21", 1, "SEF9-AS13", (
                 "actor/asset/trust-boundary", "unauthorized disclosure",
                 "residual-risk owner", "falsifiable security requirement",
             )),
