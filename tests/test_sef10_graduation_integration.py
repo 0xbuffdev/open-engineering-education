@@ -93,7 +93,7 @@ class SEF10GraduationIntegrationTests(unittest.TestCase):
         blocks = assessment_blocks(completion)
         self.assertEqual(len(blocks), 4)
         covered: set[str] = set()
-        for i, block in enumerate(blocks, start=1):
+        for i, block in zip((1, 2, 3, 5), blocks, strict=True):
             self.assertTrue(block.startswith(f"- **SEF10-AS{i}**"))
             for name in ("Outcomes", "Work", "Criteria", "Evidence"):
                 self.assertRegex(block, rf"(?m)^  - {name}: \S")

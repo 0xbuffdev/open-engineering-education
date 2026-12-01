@@ -1,6 +1,6 @@
 # RFC 0018 — Common human-centered engineering literacy in SEF
 
-- **Status:** `draft`
+- **Status:** `accepted`
 - **Author:** 0xBUFF (proposal prepared for steward review)
 - **Created:** 2026-12-01
 - **Last updated:** 2026-12-01
@@ -88,9 +88,9 @@ Can learners distinguish functional, reviewer and participant evidence without s
 
 ## 10. Decision
 
-- **Decision:** Pending
-- **Decision date:** pending
-- **Decision-maker:** OEE steward
-- **Rationale:** pending
+- **Decision:** Accepted for bounded implementation
+- **Decision date:** 2026-12-01
+- **Decision-maker:** OEE steward, under [recorded delegated authority](https://github.com/0xbuffdev/open-engineering-education/pull/321#issuecomment-7321405101)
+- **Rationale:** Existing requirements and accessible handoff do not explicitly assess task-level barrier/mitigation and recovery reasoning; integrate one bounded evaluation and relevant capstone transfer without specialist duplication.
 - **Conditions:** separate reviewed implementation after recorded acceptance; independent review and measured learner feasibility remain outstanding
 - **Implementation pull request:** pending

@@ -62,6 +62,9 @@ class SharedSecurityLiteracyTests(unittest.TestCase):
             "SEF9-AS10** (required focused peer code review, authorization and regression repair)", 1,
         ).replace(", SEF9-O28\n", "\n", 1)
         retained[2] = re.sub(r"(?m) RFC 0017 addition: .+$", "", retained[2])
+        # Recover the RFC 0018 predecessor before older checksum comparisons.
+        retained[7] = re.sub(r"(?m) RFC 0018 addition: .+$", "", retained[7])
+        retained[7] = retained[7].replace("SEF9-AS17**", "SEF9-AS14**", 1).replace(", SEF9-O29\n", "\n", 1)
         retained[7] = retained[7].replace("SEF9-AS16,", "SEF9-AS10,", 1)
         retained[3] = retained[3].replace(
             "SEF9-AS15** (required common AI literacy, constrained assistant proposal and human verification)",

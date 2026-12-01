@@ -34,7 +34,7 @@ class ProfessionalProcessResourceTests(unittest.TestCase):
         for i, outcome, assessment, terms in (
             (0, "SEF9-O25", "SEF9-AS13", ("two credible delivery processes", "Before implementation",
              "actual focused effort", "revise the forecast", "actual acceptance/release authority")),
-            (7, "SEF9-O26", "SEF9-AS14", ("equivalent useful workload", "actual indicator",
+            (7, "SEF9-O26", "SEF9-AS17", ("equivalent useful workload", "actual indicator",
              "conversion assumptions", "alone are not energy or emissions", "carbon-intensity")),
         ):
             self.assertTrue(blocks[i].startswith(f"- **{assessment}**"))
@@ -51,6 +51,9 @@ class ProfessionalProcessResourceTests(unittest.TestCase):
             "SEF9-AS10** (required focused peer code review, authorization and regression repair)", 1,
         ).replace(", SEF9-O28\n", "\n", 1)
         blocks[2] = re.sub(r"(?m) RFC 0017 addition: .+$", "", blocks[2])
+        # Recover the RFC 0018 predecessor before older checksum comparisons.
+        blocks[7] = re.sub(r"(?m) RFC 0018 addition: .+$", "", blocks[7])
+        blocks[7] = blocks[7].replace("SEF9-AS17**", "SEF9-AS14**", 1).replace(", SEF9-O29\n", "\n", 1)
         blocks[7] = blocks[7].replace("SEF9-AS16,", "SEF9-AS10,", 1)
         blocks[3] = blocks[3].replace(
             "SEF9-AS15** (required common AI literacy, constrained assistant proposal and human verification)",
