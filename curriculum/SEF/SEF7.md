@@ -14,7 +14,7 @@
 
 SEF3 already establishes safe shell invocation, process-environment inheritance, command lookup, Bash versus POSIX-sh portability and known GNU-tool dependencies. SEF6 also establishes ISO C11 memory/object lifetime, checked allocation, bounded parsing, manually owned container libraries and reproducible toolchain diagnostics before SEF7 begins. This course instead examines **C and POSIX system interfaces** (file descriptors, fork/exec, directory identity, signals, sockets) with explicit resource ownership; it does not replace the earlier command-line portability assessments. Actual shell behavior is not conflated with the C ABI or operating-system syscall semantics.
 
-Understand how a C program requests Unix operating-system services and handles their failure. Start with file descriptors and partial I/O, then investigate process creation and termination, filesystem identity, signals, pipes, and framed TCP streams. Finish by building a small, reproducible Unix utility that combines these interfaces with explicit resource ownership.
+Understand how a C program requests Unix operating-system services and handles their failure. Start with file descriptors and partial I/O, then investigate process creation, private address spaces and termination, filesystem identity, signals, pipes, and framed TCP streams. Finish by building a small, reproducible Unix utility that combines these interfaces with explicit resource ownership.
 
 The reference environment is a **nonprivileged local Linux environment**, C11-capable compiler, and available POSIX interfaces. Document actual tool and OS versions, compilation flags and feature-test macros; a typical compiler invocation is `cc -std=c11 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic`. Use a learner-owned temporary tree, controlled child processes, and `127.0.0.1` loopback only. No root account, external network service, production files, real unrelated processes, paid service, or proprietary grader is needed. A correct in-program interface trace is an acceptable alternative when optional kernel tracing software such as `strace` is unavailable; label the evidence accurately.
 
@@ -22,9 +22,9 @@ The course distinguishes **ISO C11**, **POSIX application interfaces**, Linux im
 
 **Standards and safety limits:** `close` interrupted by a signal has platform- and POSIX-edition-sensitive semantics, including a known Linux/POSIX.1-2024 divergence. The Linux implementation can release a descriptor before returning some errors; blindly retrying `close(fd)` may close a newly reused descriptor. Learners must record actual target behavior and must not claim a universal retry rule. Similarly, a prior check that a PID belongs to an owned child is not proof against every possible PID reuse or process-lifetime race. Use controlled children, bounded waits and clear ownership while stating the remaining limitations.
 
-The instruction now follows the distinct competencies of descriptor and byte-stream ownership; bounded child processes and signals; filesystem identity and directory traversal; two-child pipe EOF; blocking framed TCP; nonblocking readiness and deadlines; and one integrated Unix utility. Generic resource and evidence principles are introduced once and then applied at each interface's new failure boundary, not repeated as standalone topic surveys. The **same seven required summative assessments** measure all 14 outcomes and may reuse verified components, fixtures and explanations. No fixed module or lesson count defines proficiency. No per-module graded quota, duplicate capstone, mandatory tracer, Rust requirement, paid product, external host or proprietary grader is added.
+The instruction now follows the distinct competencies of descriptor and byte-stream ownership; bounded child processes and signals; filesystem identity and directory traversal; two-child pipe EOF; blocking framed TCP; nonblocking readiness and deadlines; and one integrated Unix utility. Generic resource and evidence principles are introduced once and then applied at each interface's new failure boundary, not repeated as standalone topic surveys. The **same seven required summative assessments** measure all 15 outcomes and may reuse verified components, fixtures and explanations. No fixed module or lesson count defines proficiency. No per-module graded quota, duplicate capstone, mandatory tracer, Rust requirement, paid product, external host or proprietary grader is added.
 
-**Provisional duration:** 12–16 weeks at 10–15 focused hours per week (about 120–240 focused hours before individual remediation). The old seven-week estimate compressed descriptor/process lifetimes, filesystem identity hazards, and two distinct stages of TCP reliability. This estimate is **not** validated learner-time evidence, and course status remains `draft`.
+**Provisional duration:** 12–16 weeks at 10–15 focused hours per week (about 120–240 focused hours before individual remediation). The old seven-week estimate compressed descriptor/process lifetimes, filesystem identity hazards, and two distinct stages of TCP reliability. RFC 0008 adds an estimated 3–5 hours of study and practice and 1–2 hours of evidence preparation within the existing child investigation. These estimates are **not** validated learner-time evidence, and course status remains `draft`.
 
 **SEF/SYS scope:** SEF7 assesses C/POSIX descriptors, processes, local IPC, signals, file identity and single-peer loopback TCP. [SYS2](../SYS/SYS2.md) adds Rust resource ownership and C/Rust interface reasoning; [SYS10](../SYS/SYS10.md) studies kernel mechanisms; [SYS3](../SYS/SYS3.md) and [SYS4](../SYS/SYS4.md) develop concurrency and multi-client networking. **No SEF7 outcome or assessment is transferred** to SYS. Learners complete SEF7 under its own criteria.
 
@@ -46,6 +46,7 @@ Optional public references include the [Linux `close(2)` manual](https://man7.or
 - **SEF7-O12:** Test normal, boundary, malformed, interrupted and injected-fault behavior with independent expected results and a repaired regression.
 - **SEF7-O13:** Build a self-contained C mini Unix utility combining fixture metadata, controlled processes and bounded loopback network operations.
 - **SEF7-O14:** Defend resource and design choices using reproducible build/test evidence and independent review, without asserting unsupported OS guarantees.
+- **SEF7-O15:** Explain and demonstrate the distinction between a process-relative virtual address, the backing memory or mapping, and process protection; predict parent/child private-state behavior across fork and successful exec without assuming numerical pointer equality implies shared physical storage.
 
 ## Modules
 
@@ -85,19 +86,22 @@ Optional public references include the [Linux `close(2)` manual](https://man7.or
 - SEF7-O10
 - SEF7-O11
 - SEF7-O12
+- SEF7-O15
 
 #### Lessons
 
 1. **Child process and inherited resources** — Trace copied memory state, the environment and duplicated descriptor references after fork; do not mistake a new process for a new underlying open-file description.
-2. **Bounded fork and exec setup** — Launch only fixed local child fixtures from a single-threaded process, handle fork failure and avoid executing untrusted shell input.
-3. **Exec failure versus normal exit 127** — Use a close-on-exec error pipe to distinguish exec failure from a genuine program deliberately exiting with code 127.
-4. **Wait status and reaping** — Use waitpid and WIFEXITED/WEXITSTATUS/WIFSIGNALED to distinguish success, nonzero exit and signal termination, and prevent zombie children.
-5. **Signal disposition and sigaction** — Install a controlled handler and explain masks, signal order and interrupted calls without relying on deterministic scheduling or delivery order.
-6. **Async-signal-safe handler limitations** — Set a volatile sig_atomic_t flag in a handler and move logging, allocation, resource release and child coordination to safe normal flow.
-7. **Verified owned-child signalling** — Target only a child this test started, and explain why a stored PID alone is not a general capability against concurrent PID reuse.
-8. **Interrupted waits and finite shutdown** — Handle EINTR while preserving finite wait deadlines; reap or terminate only owned children and identify which cleanup conditions can fail.
-9. **Multithreaded-fork caveat and bounded environment** — Describe why arbitrary library calls in the child of a multithreaded parent are risky, without making multithreaded process supervision a new SEF prerequisite.
-10. **Independent lifecycle fault matrix** — Compare intended output and child status for success, missing exec target, exit 127, controlled signal termination and timeout, then repair one lifecycle error.
+2. **Virtual addresses and protection** — Interpret a supplied pair of process-relative mappings, distinguishing virtual address, backing frame, permissions and unmapped access. Explain why identical address numbers across processes do not prove shared storage.
+3. **Private state across fork and exec** — Predict a child's modification of an ordinary private variable and the unchanged parent value. Contrast private and explicitly shared mappings, copy-on-write as a possible implementation, and successful exec replacing the process image without creating a new PID.
+4. **Bounded fork and exec setup** — Launch only fixed local child fixtures from a single-threaded process, handle fork failure and avoid executing untrusted shell input.
+5. **Exec failure versus normal exit 127** — Use a close-on-exec error pipe to distinguish exec failure from a genuine program deliberately exiting with code 127.
+6. **Wait status and reaping** — Use waitpid and WIFEXITED/WEXITSTATUS/WIFSIGNALED to distinguish success, nonzero exit and signal termination, and prevent zombie children.
+7. **Signal disposition and sigaction** — Install a controlled handler and explain masks, signal order and interrupted calls without relying on deterministic scheduling or delivery order.
+8. **Async-signal-safe handler limitations** — Set a volatile sig_atomic_t flag in a handler and move logging, allocation, resource release and child coordination to safe normal flow.
+9. **Verified owned-child signalling** — Target only a child this test started, and explain why a stored PID alone is not a general capability against concurrent PID reuse.
+10. **Interrupted waits and finite shutdown** — Handle EINTR while preserving finite wait deadlines; reap or terminate only owned children and identify which cleanup conditions can fail.
+11. **Multithreaded-fork caveat and bounded environment** — Describe why arbitrary library calls in the child of a multithreaded parent are risky, without making multithreaded process supervision a new SEF prerequisite.
+12. **Independent lifecycle fault matrix** — Compare intended output and child status for success, missing exec target, exit 127, controlled signal termination and timeout, then repair one lifecycle error.
 
 *Optional practice:* Compare a deliberately missing executable with a child returning 127 and explain how the error pipe disambiguates the outcomes.
 
@@ -237,12 +241,12 @@ Optional public references include the [Linux `close(2)` manual](https://man7.or
 
 ### Existing assessment evidence by instructional stage
 
-This table is a **teaching/evidence crosswalk**, not a new grading contract. The original Work, Criteria, Evidence and review conditions below remain unchanged, and the same tested helper may satisfy more than one existing assessed requirement.
+This table is a **teaching/evidence crosswalk**, not a new grading contract. RFC 0008 preserves predecessor Work, Criteria, Evidence and review conditions and adds bounded address-space reasoning to AS8; the same tested helper may satisfy more than one assessed requirement.
 
 | Assessment | Instructional stages | Already required evidence |
 | --- | --- | --- |
 | `SEF7-AS1` | Module 1 | Descriptor offsets and flags, partial I/O, EINTR, accurate return/error and ownership contracts |
-| `SEF7-AS2` | Module 2 | Controlled fork/exec/error pipe, signals, waitpid and bounded child cleanup |
+| `SEF7-AS8` | Module 2 | Controlled fork/exec/error pipe, private-state and mapping evidence, signals, waitpid and bounded child cleanup |
 | `SEF7-AS3` | Module 3 | stat/lstat/fstat, link/permission claims and race-aware bounded directory inspection |
 | `SEF7-AS4` | Modules 2 and 4 | Two-child pipe/dup2, EOF from actual writer closure, SIGPIPE/EPIPE and byte/status evidence |
 | `SEF7-AS5` | Module 5 | Blocking loopback TCP, four-octet frames, truncation and independent payload oracles |
@@ -265,11 +269,11 @@ Review decisions depend on demonstrated behavior, explicit failure handling, ins
   - Criteria: Predicted offsets and descriptor identities agree with observed state; dup does not create an independent offset, and close-on-exec is treated as a per-descriptor property. Byte output matches the independent oracle; loops advance after positive transfers, retry appropriate EINTR cases, distinguish EOF from nonblocking EAGAIN, and close owned resources on every demonstrated path. The learner does not blindly retry close after EINTR where a descriptor number might have been reused.
   - Evidence: Source and exact build/test commands, ownership and offset diagrams, fixture bytes and expected/actual output, flags/status logs, short-transfer/EINTR fault records and cleanup checks.
 
-- **SEF7-AS2** (required child execution, signals and reaping)
-  - Outcomes: SEF7-O3, SEF7-O4, SEF7-O10, SEF7-O11, SEF7-O12
-  - Work: Write a C launcher for fixed local child fixtures using fork, exec and waitpid without invoking a shell to interpret untrusted strings. Use a close-on-exec error pipe to distinguish a failed exec from an actual program deliberately exiting 127. Test success, nonzero exit, nonexistent executable and a child terminated by a signal sent only to a verified owned PID. Use sigaction with a volatile sig_atomic_t flag for minimal handler work; implement bounded mainline cleanup, EINTR-aware waiting and reaping.
-  - Criteria: Fork and exec failures, WIFEXITED/WEXITSTATUS and WIFSIGNALED outcomes are classified correctly; exit code 127 alone is not treated as proof of exec failure. The handler performs no unsupported async-signal-unsafe operations, and all owned children and descriptors are accounted for on success, failure, early exit and timeout. The procedure neither signals unrelated PIDs nor assumes deterministic signal delivery order.
-  - Evidence: Launcher and fixture source, child/status matrix, error-pipe and close-on-exec demonstration, handler and wait logs, bounded failure cases, corrected lifecycle defect and cleanup verification.
+- **SEF7-AS8** (required child execution, address spaces, signals and reaping)
+  - Outcomes: SEF7-O3, SEF7-O4, SEF7-O10, SEF7-O11, SEF7-O12, SEF7-O15
+  - Work: Write a C launcher for fixed local child fixtures using fork, exec and waitpid without invoking a shell to interpret untrusted strings. Use a close-on-exec error pipe to distinguish a failed exec from an actual program deliberately exiting 127. Test success, nonzero exit, nonexistent executable and a child terminated by a signal sent only to a verified owned PID. Use sigaction with a volatile sig_atomic_t flag for minimal handler work; implement bounded mainline cleanup, EINTR-aware waiting and reaping. In addition, extend the controlled single-threaded child fixture with an initialized ordinary private variable; predict parent and child values before fork, modify the child's value, report it through an owned pipe or other bounded channel, reap the child and verify unchanged parent state. Interpret a supplied pair of process-relative mappings using the same virtual address with different backing frames or permissions; distinguish private state, explicit shared mapping and invalid/unmapped access. Explain successful exec's replacement of the process image without attempting invalid memory access.
+  - Criteria: Fork and exec failures, WIFEXITED/WEXITSTATUS and WIFSIGNALED outcomes are classified correctly; exit code 127 alone is not treated as proof of exec failure. The handler performs no unsupported async-signal-unsafe operations, and all owned children and descriptors are accounted for on success, failure, early exit and timeout. The procedure neither signals unrelated PIDs nor assumes deterministic signal delivery order. In addition, independent predictions match observed parent/child values. Private memory semantics are distinguished from shared descriptors and eager physical copying; identical pointer representations do not establish physical identity. Mapping and permission cases respect their declared assumptions. Process identity is distinguished from its program image, with limits on claims about physical frames, page faults and kernel internals. All prior launcher, error-pipe, signal, cleanup and wait criteria remain binding.
+  - Evidence: Launcher and fixture source, child/status matrix, error-pipe and close-on-exec demonstration, handler and wait logs, bounded failure cases, corrected lifecycle defect and cleanup verification. In addition, minimal extension of the existing child investigation, predicted and observed values, bounded cleanup and reproducible commands, mapping/protection diagram or accessible equivalent, and source/implementation limitation notes.
 
 - **SEF7-AS3** (required directory identity, links and permissions)
   - Outcomes: SEF7-O5, SEF7-O6, SEF7-O10, SEF7-O11, SEF7-O12
@@ -303,10 +307,14 @@ Review decisions depend on demonstrated behavior, explicit failure handling, ins
 
 ### Completion decision
 
-All **seven required assessments** must satisfy their criteria and together demonstrate SEF7-O1 through SEF7-O14. The final utility may reuse previously verified source and evidence; the learner is not required to complete an additional checkpoint-and-lab pair in each module or build a second standalone project. Optional lesson exercises are formative.
+All **seven required assessments** must satisfy their criteria and together demonstrate SEF7-O1 through SEF7-O15. The final utility may reuse previously verified source and evidence; the learner is not required to complete an additional checkpoint-and-lab pair in each module or build a second standalone project. Optional lesson exercises are formative.
 
 Reviewers retain inspectable decisions, source revisions and evidence for each claimed outcome. Any uncorrected failure in descriptor ownership, child reaping, signal safety, directory identity, message framing or bounded retries blocks the relevant assessment. A learner must not be asked to use privileged accounts, unrelated processes or external hosts. The course remains `draft`; validation of this document does not establish `tested` or `verified` readiness under [Status Labels](../../spec/status-labels.md).
 
 ### Current disciplinary boundary
 
-SEF7's fourteen outcomes and seven summative evaluations remain mandatory. Their Work, Criteria and Evidence specify the assessed C/POSIX foundation. Advanced Rust, kernel and network work cannot supply missing SEF7 evidence. Assessment records identify the source revision, outcomes, expected and observed results, and reviewer decision. The course remains `draft` pending learner and independent review evidence.
+SEF7's fifteen outcomes and seven summative evaluations are mandatory. Their Work, Criteria and Evidence specify the assessed C/POSIX foundation. Advanced Rust, kernel and network work cannot supply missing SEF7 evidence. Assessment records identify the source revision, outcomes, expected and observed results, and reviewer decision. The course remains `draft` pending learner and independent review evidence.
+
+### Historical evidence compatibility
+
+[RFC 0008](../../rfcs/0008-sef-machine-memory-literacy.md) preserves the fourteen outcome statements and seven assessment obligations at [the immediate predecessor revision](https://github.com/0xbuffdev/open-engineering-education/blob/fa7f96de919ec84473057b5b2fdb01815c72fa87/curriculum/SEF/SEF7.md), adds O15 and replaces `SEF7-AS2` with `SEF7-AS8`. All other assessment IDs and requirements remain unchanged. Earlier assessment decisions remain pinned to their original revision and do not automatically establish O15.

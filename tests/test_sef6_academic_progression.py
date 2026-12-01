@@ -71,16 +71,26 @@ class SEF6AcademicProgressionTests(unittest.TestCase):
                 )
                 self.assertEqual(result.returncode, 0, result.stderr or result.stdout)
 
-    def test_existing_sixteen_outcomes_and_seven_assessment_contracts_unchanged(self):
+    def test_existing_sixteen_outcomes_and_seven_assessment_obligations_preserved(self):
         _, outcomes, _, completion = parts()
         ids = re.findall(r"(?m)^- \*\*(SEF6-O\d+):\*\*", outcomes)
-        self.assertEqual(ids, [f"SEF6-O{i}" for i in range(1, 17)])
-        self.assertEqual(fnv1a(outcomes.rstrip()), OLD_OUTCOMES)
+        self.assertEqual(ids, [f"SEF6-O{i}" for i in range(1, 19)])
+        self.assertEqual(fnv1a(outcomes.split("- **SEF6-O17:**", 1)[0].rstrip()), OLD_OUTCOMES)
         blocks = required_assessment_blocks(completion)
         self.assertEqual(len(blocks), 7)
-        self.assertEqual([fnv1a(block) for block in blocks], list(OLD_ASSESSMENTS))
+        retained = list(blocks)
+        retained[1] = retained[1].replace(
+            "- **SEF6-AS8** (required multi-file program, native calls and memory access trace)",
+            "- **SEF6-AS2** (required multi-file program and defined pointer trace)", 1,
+        ).replace(", SEF6-O17, SEF6-O18\n", "\n", 1)
+        retained[1] = re.sub(
+            r"(?m)^(  - (?:Work|Criteria|Evidence): .+?) In addition, .+$",
+            r"\1", retained[1],
+        )
+        retained[6] = retained[6].replace("SEF6-AS1, AS8, AS3–AS6", "SEF6-AS1–AS6")
+        self.assertEqual([fnv1a(block) for block in retained], list(OLD_ASSESSMENTS))
         claimed = set()
-        for i, block in enumerate(blocks, start=1):
+        for i, block in zip((1, 8, 3, 4, 5, 6, 7), blocks, strict=True):
             self.assertTrue(block.startswith(f"- **SEF6-AS{i}**"))
             for field in ("Outcomes", "Work", "Criteria", "Evidence"):
                 self.assertRegex(block, rf"(?m)^  - {field}: \S")
@@ -169,7 +179,7 @@ class SEF6AcademicProgressionTests(unittest.TestCase):
         table = completion.split(
             "### Teaching sequence and existing assessment alignment", 1
         )[1].split("### Assessment environment and review", 1)[0]
-        for number in range(1, 8):
+        for number in (1, 8, 3, 4, 5, 6, 7):
             self.assertIn(
                 "| " + chr(96) + f"SEF6-AS{number}" + chr(96) + " |", table
             )
@@ -194,7 +204,7 @@ class SEF6AcademicProgressionTests(unittest.TestCase):
         for phrase in (
             "no sanitizer or debugger is assumed available",
             "No change is made to SEF3/SEF4/SEF5 prerequisite codes",
-            "No independent new outcome or additional assessment has been introduced.",
+            "No additional standalone assessment is introduced",
         ):
             self.assertIn(phrase.lower(), source.lower())
         self.assertIn("A free offline source/build path is required", completion)

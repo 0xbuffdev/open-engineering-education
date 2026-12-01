@@ -1,6 +1,6 @@
 # RFC 0008 — Foundational machine execution and memory literacy in SEF
 
-- **Status:** `draft`
+- **Status:** `accepted`
 - **Author:** 0xBUFF (proposal prepared for steward review)
 - **Created:** 2026-12-01
 - **Last updated:** 2026-12-01
@@ -118,9 +118,9 @@ Whether the bounded traces fit existing novice workload and review effort, and w
 
 ## 10. Decision
 
-- **Decision:** Pending
-- **Decision date:** pending
-- **Decision-maker:** OEE steward
-- **Rationale:** pending
-- **Conditions:** pending
-- **Implementation pull request:** pending
+- **Decision:** Accepted for bounded implementation
+- **Decision date:** 2026-12-01
+- **Decision-maker:** OEE steward, recorded under delegated authority in [PR #299](https://github.com/0xbuffdev/open-engineering-education/pull/299#issuecomment-7314680017)
+- **Rationale:** Establish common machine and address-space reasoning in the existing C and Unix investigations without expanding the beginner machine or duplicating SYS specialist work.
+- **Conditions:** Preserve all predecessor obligations, prerequisites, course/module/assessment counts, historical evidence and draft labels; require full regression validation, independent review and measured learner effort. No release or readiness promotion is authorized.
+- **Implementation pull request:** pending reviewed merge.

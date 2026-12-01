@@ -40,15 +40,15 @@ class SEF7AcademicBoundaryTests(unittest.TestCase):
                 )
                 self.assertEqual(result.returncode, 0, result.stderr or result.stdout)
 
-    def test_all_fourteen_outcomes_have_required_assessment_evidence(self):
+    def test_all_fifteen_outcomes_have_required_assessment_evidence(self):
         _, definitions, _, completion = sections()
         known = set(re.findall(r"(?m)^- \*\*(SEF7-O\d+):\*\*", definitions))
-        self.assertEqual(known, {f"SEF7-O{i}" for i in range(1, 15)})
+        self.assertEqual(known, {f"SEF7-O{i}" for i in range(1, 16)})
         markers = list(re.finditer(
             r"(?m)^- \*\*(SEF7-AS\d+)\*\* \(required ", completion
         ))
         self.assertEqual([m.group(1) for m in markers],
-                         [f"SEF7-AS{i}" for i in range(1, 8)])
+                         [f"SEF7-AS{i}" for i in (1, 8, 3, 4, 5, 6, 7)])
         covered = set()
         end = completion.index("### Completion decision")
         for i, marker in enumerate(markers):
