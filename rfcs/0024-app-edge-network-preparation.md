@@ -1,6 +1,6 @@
 # RFC 0024 — Network preparation and evolving delivery techniques in APP14
 
-- **Status:** `draft`
+- **Status:** `accepted`
 - **Author:** 0xBUFF (proposal prepared for steward review)
 - **Created:** 2026-12-02
 - **Last updated:** 2026-12-02
@@ -310,9 +310,9 @@ other emerging networking technologies remain separate decisions.
 
 ## 10. Decision
 
-- **Decision:** Pending
-- **Decision date:** `pending`
-- **Decision-maker:** OEE steward
-- **Rationale:** Pending
-- **Conditions:** Pending
-- **Implementation pull request:** `pending`
+- **Decision:** Accepted ([recorded steward decision](https://github.com/0xbuffdev/open-engineering-education/pull/339#issuecomment-7341385120))
+- **Decision date:** 2026-12-02
+- **Decision-maker:** OEE steward, through delegated authority
+- **Rationale:** Establish bounded network-policy preparation and evolving-technique evaluation within the existing APP14 elective without importing specialist prerequisites or weakening actual gateway evidence.
+- **Conditions:** Preserve existing outcomes, assessments, elective prerequisites and free local access; independent academic and learner/reviewer feasibility remain separate. No release, repin or status promotion.
+- **Implementation pull request:** Submitted separately; merge evidence pending.

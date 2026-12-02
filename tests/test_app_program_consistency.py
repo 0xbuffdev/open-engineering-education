@@ -155,6 +155,9 @@ class APPProgramConsistencyTests(unittest.TestCase):
                     ["APP16-AS1", "APP16-AS2", "APP16-AS3", "APP16-AS4",
                      "APP16-AS8", "APP16-AS6", "APP16-AS7"]
                     if code == "APP16" else
+                    ["APP14-AS1", "APP14-AS2", "APP14-AS3", "APP14-AS4",
+                     "APP14-AS5", "APP14-AS8", "APP14-AS7"]
+                    if code == "APP14" else
                     [f"{code}-AS{i}" for i in range(1, len(required) + 1)]
                 )
                 self.assertEqual([aid for aid, _ in required], expected)
@@ -178,6 +181,105 @@ class APPProgramConsistencyTests(unittest.TestCase):
                     self.assertTrue(ids.issubset(known), aid)
                     measured.update(ids)
                 self.assertEqual(measured, known)
+
+    def test_app14_network_preparation_contract(self):
+        source = read(APP / "APP14.md")
+        blocks = dict(assessments(source, "APP14"))
+        self.assertEqual(list(blocks), [
+            "APP14-AS1", "APP14-AS2", "APP14-AS3", "APP14-AS4",
+            "APP14-AS5", "APP14-AS8", "APP14-AS7",
+        ])
+        self.assertEqual(source.count("APP14-AS6"), 1)
+        self.assertIn("historical APP14-AS6 with APP14-AS8", source)
+        self.assertNotIn("AS1–AS6", source)
+        self.assertIn(
+            "APP14-AS1–AS5 and APP14-AS8", blocks["APP14-AS7"]
+        )
+        self.assertIn("no SYS/SEC enrollment or credential is required", source)
+        self.assertIn("not a separate entrance exam or assessment", source)
+        self.assertEqual(len(re.findall(r"(?m)^### Module \d+ — ", source)), 13)
+        module_text = source.split("## Modules", 1)[1].split(
+            "## Completion requirements", 1
+        )[0]
+        self.assertEqual(len(re.findall(r"(?m)^\d+\. ", module_text)), 95)
+        for number, title in (
+            (3, "5. **Forwarding, segmentation and application trust**"),
+            (12, "6. **Compare programmable networks, transport and edge placement**"),
+        ):
+            module = module_text.split(f"### Module {number} — ", 1)[1].split(
+                f"### Module {number + 1} — ", 1
+            )[0]
+            self.assertIn("- APP14-O18", module.split("#### Lessons")[0])
+            self.assertIn(title, module)
+        self.assertEqual(
+            prerequisite_codes(metadata(source, "Prerequisites")),
+            ["APP3", "APP7"],
+        )
+        self.assertEqual(metadata(source, "Classification"), f"{TICK}elective{TICK}")
+        block = blocks["APP14-AS8"]
+        self.assertEqual(
+            re.findall(r"APP14-O\d+", re.search(
+                r"(?m)^  - \*\*Outcomes:\*\* (.+)$", block
+            ).group(1)),
+            ["APP14-O1", "APP14-O9", "APP14-O10", "APP14-O13",
+             "APP14-O14", "APP14-O15", "APP14-O18"],
+        )
+        required = {
+            "Work": (
+                "actual** task-complete local gateway/cache/request/byte/resource measurements",
+                "hypothetical traffic, region, privacy, vendor lock-in",
+                "prior APP1 address/routing/transport evidence",
+                "at least two logical zones", "overlapping prefixes",
+                "allowed/denied flow matrix", "longest-prefix selection",
+                "return path assumptions", "rerun the relevant cases",
+                "deterministic executable packet-path model",
+                "actual network enforcement from model observations",
+                "forbidden direct-origin and cross-zone flows",
+                "missing route or overly broad rule",
+                "actual local AS1/AS3/AS5 protocol framing",
+                "TLS trust termination", "gateway/origin failure evidence",
+                "a proxy 403 does not establish a packet drop",
+                "static forwarding configuration", "SDN-style programmable data-plane",
+                "desired policy separately from forwarding rules",
+                "stale/partial rule application", "loss of controller availability",
+                "rule precedence and safe recovery",
+                "not OpenFlow or production SDN implementation",
+                "HTTP/2 over TCP versus HTTP/3 over QUIC",
+                "local gateway versus CDN/edge placement",
+                "protocol negotiation and interoperability",
+                "actual AS4 measurements", "documented or modeled, not measured",
+                "plausible changed constraint",
+                "No additional global CDN, HTTP/3 deployment",
+            ),
+            "Criteria": (
+                "not fabricated measured POP latency or legal compliance",
+                "preserves origin-held object authorization",
+                "independently predicts and verifies",
+                "distinguishes forwarding from gateway authorization",
+                "control-plane fault", "inspectable before/after behavior",
+                "cannot be replaced by a model",
+                "latency, reliability, isolation and interoperability",
+                "unexecuted alternatives", "simpler static configuration",
+                "No model, diagram or local HTTP trace",
+                "All preceding AS6 economic",
+            ),
+            "Evidence": (
+                "Topology and alternatives matrix", "budget assumptions",
+                "prior preparation evidence references",
+                "route/subnet/policy matrix",
+                "independent expected path outcomes",
+                "versioned executable model or local configuration",
+                "changed-policy before/after regression",
+                "control/data-plane distinction",
+                "real AS1/AS3/AS4/AS5 observations",
+                "evidence-provenance labels", "No additional summative submission",
+            ),
+        }
+        for name, phrases in required.items():
+            clause = re.search(rf"(?m)^  - \*\*{name}:\*\* (.+)$", block).group(1)
+            for phrase in phrases:
+                with self.subTest(clause=name, phrase=phrase):
+                    self.assertIn(phrase, clause)
 
     def test_app16_bounded_autoscaling_contract(self):
         source = read(APP / "APP16.md")
