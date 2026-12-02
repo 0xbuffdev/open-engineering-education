@@ -678,8 +678,32 @@ class APPProgramConsistencyTests(unittest.TestCase):
                     r"legacy (?:seven|eight|nine|checkpoint|course|format)",
                 )
         self.assertNotIn("migration target", self.catalog)
-        self.assertIn("**174–228 course-weeks**", self.catalog)
-        self.assertIn("**1740–3420 focused course-hours**", self.catalog)
+
+    def test_core_workload_summary_uses_course_specific_estimates(self):
+        weeks_low = weeks_high = hours_low = hours_high = 0
+        for entry in self.entries:
+            if entry.classification != "core":
+                continue
+            source = read(APP / f"{entry.code}.md")
+            duration = re.fullmatch(r"(\d+)–(\d+) weeks", entry.duration)
+            workload = re.match(
+                r"(\d+)–(\d+) focused hours/week",
+                metadata(source, "Expected workload"),
+            )
+            self.assertIsNotNone(duration, entry.code)
+            self.assertIsNotNone(workload, entry.code)
+            low, high = map(int, duration.groups())
+            weekly_low, weekly_high = map(int, workload.groups())
+            self.assertLessEqual(low, high)
+            self.assertLessEqual(weekly_low, weekly_high)
+            weeks_low += low
+            weeks_high += high
+            hours_low += low * weekly_low
+            hours_high += high * weekly_high
+        self.assertIn(f"**{weeks_low}–{weeks_high} course-weeks**", self.catalog)
+        self.assertIn(
+            f"**{hours_low}–{hours_high} focused course-hours**", self.catalog
+        )
 
 
 if __name__ == "__main__":

@@ -315,4 +315,4 @@ other emerging networking technologies remain separate decisions.
 - **Decision-maker:** OEE steward, through delegated authority
 - **Rationale:** Establish bounded network-policy preparation and evolving-technique evaluation within the existing APP14 elective without importing specialist prerequisites or weakening actual gateway evidence.
 - **Conditions:** Preserve existing outcomes, assessments, elective prerequisites and free local access; independent academic and learner/reviewer feasibility remain separate. No release, repin or status promotion.
-- **Implementation pull request:** Submitted separately; merge evidence pending.
+- **Implementation pull request:** [#340](https://github.com/0xbuffdev/open-engineering-education/pull/340), merged at `05ae1b199351bf9d9b96e6ca3c3c22177fd93ccd`. Applicable hosted and independent learner validation remain separate.

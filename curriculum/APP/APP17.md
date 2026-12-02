@@ -25,8 +25,8 @@ visible pixels. This course develops the complementary authoring capability:
 how to express semantic content in HTML and engineer its presentation in CSS.
 It does **not** teach JavaScript or TypeScript programming, interactive
 browser application logic, React application engineering, or backend
-services. Those capabilities belong to separate courses or planned
-course revisions; they are not prerequisites for APP17. It is not
+services. Those capabilities belong to APP18–APP21, APP2 and APP3;
+none is a prerequisite for APP17. It is not
 a second Internet/protocol course.
 
 Learners need only a plain text editor, a current standards-capable browser
