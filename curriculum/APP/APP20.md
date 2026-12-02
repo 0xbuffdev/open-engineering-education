@@ -381,7 +381,7 @@ summative assessment below explicitly includes their evidence.
 
 1. **Native Semantics across Composition and Portals** — Verify native controls, label names, dialog/overlay keyboard behavior and focus return through React component/portal replacement instead of re-teaching APP17 label syntax.
 
-2. **Pending, Error and Route-Change Announcements** — Test real dynamic status and error descriptions with visible and keyboard observations, and disclose what assistive-technology behavior was actually tested rather than inferred.
+2. **Pending, Error and Route-Change Announcements** — Apply APP2's observation approach to React state changes. For example, follow one pending-to-error-to-retry journey across a rerender or route transition, comparing visible status, focus and accessible names before and after repair. When assistive technology is available, record the actual announcement and tool/version; otherwise describe the inspection used and what remains unobserved.
 
 3. **Rendered Strings, HTML Sinks and User-Controlled URLs** — Prove React escapes text and why dangerouslySetInnerHTML, injected attributes or unvalidated href/src still require context-appropriate review; do not generalize text escaping to arbitrary DOM/script/URL contexts.
 

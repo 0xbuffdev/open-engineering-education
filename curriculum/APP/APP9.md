@@ -162,7 +162,7 @@ The seven modules below are **cumulative project stages**, not another course se
 
 2. **Authorization and data-integrity attacks** — Attempt invalid, cross-tenant, cross-role, replayed and concurrent actions through direct client and HTTP paths; inspect both response and authoritative database state.
 
-3. **Dynamic accessibility and privacy-state observation** — Test keyboard/focus, relevant zoom/reflow, status announcements and usable error recovery under genuine React state changes. Inspect sensitive DOM, client cache and sanitized logs; distinguish actual assistive-tech checks from untested contexts without claiming WCAG certification.
+3. **Dynamic accessibility and privacy-state observation** — Test keyboard/focus, relevant zoom/reflow, status announcements and usable error recovery under genuine React state changes. Reuse APP2/APP20's observation approach on the capstone's own task, distinguishing actual assistive-technology use from equivalent inspection and untested contexts. Where relevant, consider constrained connectivity or device conditions in the existing task checks. Inspect sensitive DOM, client cache and sanitized logs; do not claim WCAG certification.
 
 4. **Deterministic execution and fault controls** — Use declared fixtures, seeds, controlled time, process and network faults, isolated databases and teardown to make failure claims reproducible.
 
