@@ -362,9 +362,9 @@ other module activities are formative.
 
 5. **Localization, Long Text, Bidirectionality and Motion** — Use suitable Intl number/date formatting in a real workflow, stress long and RTL strings without corrupting data meaning, and respect reduced-motion/contrast preferences with understandable non-animated state changes.
 
-6. **A Scoped WCAG and Assistive-Technology Audit** — Select relevant WCAG 2.2 AA checks and WAI-ARIA patterns, compare automated warnings, keyboard inspection and feasible actual screen-reader observations; label untested assistive technologies and never infer site-wide conformance.
+6. **A Scoped WCAG and Assistive-Technology Audit** — Select relevant WCAG 2.2 AA checks and WAI-ARIA patterns. Compare automated warnings, keyboard inspection and, where feasible, actual screen-reader observations. A useful observation log identifies the browser, operating system, assistive tool/version when used, task, expected and observed behavior, and any repair/recheck. Where actual assistive use is unavailable, describe the equivalent inspection and its limits; do not label it screen-reader testing or infer site-wide conformance.
 
-7. **Repeatable Usability Task, Guidance and Provenance** — Have a supplied synthetic/consenting participant or clearly labeled reviewer attempt a defined task and failure recovery; record observed comprehension and input-mode difficulties, improve one message or transition and limit claims to the evidence actually collected.
+7. **Repeatable Usability Task, Guidance and Provenance** — Use a supplied synthetic scenario, a consenting participant or a clearly labeled reviewer walkthrough to evaluate the same defined task and failure recovery. For example, compare a confusing validation message and its repair under keyboard input or a relevant constrained-device or low-connectivity scenario. Record actual observed behavior separately from predicted user comprehension; a synthetic persona is not a participant. Improve one message or transition and limit claims to the evidence collected.
 
 *Optional practice — accessibility defect triage:* Repair a focus trap, missing error announcement or inaccessible async status and show the before/after behavior in the same environment.
 

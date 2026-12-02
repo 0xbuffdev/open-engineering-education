@@ -109,4 +109,4 @@ Actual incremental learner effort, availability of suitable free alternatives an
 - **Decision-maker:** OEE steward, through delegated authority
 - **Rationale:** Integrate a bounded capability-selection and exit decision into APP8's existing evidence without duplicating APP9 or expanding the core.
 - **Conditions:** Preserve existing actual assessment obligations, historical evidence and independent verification requirements. No release, repin or readiness promotion.
-- **Implementation pull request:** Submitted separately; merge evidence pending.
+- **Implementation pull request:** [PR #327](https://github.com/0xbuffdev/open-engineering-education/pull/327), merged at `bfe0e03cbb33b5a4fb3637ecdf40d600fcf6823a`. Independent review and measured learner feasibility remain separate.

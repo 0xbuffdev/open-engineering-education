@@ -195,7 +195,7 @@ or course-conformance claim follows merely from publication.
 2. **Keyboard Reachability and Focus** — Follow actual tab/activation paths; identify traps, invisible or fully obscured focus and inappropriate source/visual order.
 3. **Names, Roles and Relationships** — Compare actual heading, table, landmark, image and form semantics using DOM/accessibility-tree inspection, not just a visual screenshot.
 4. **Contrast, Reflow and Preferences** — Evaluate applicable 4.5:1 ordinary text, 3:1 large text and 3:1 meaningful non-text contrast; check constrained reflow and user preference states.
-5. **Adversarial Repairs and Test Limits** — Reproduce label, keyboard/focus and content/contrast failures, repair and re-observe; distinguish automated hints and browser observations from real assistive-technology user testing.
+5. **Adversarial Repairs and Test Limits** — Reproduce label, keyboard/focus and content/contrast failures, repair them and repeat the same task. Distinguish automated warnings, keyboard observations and accessibility-tree inspection from actual assistive-technology behavior. For example, an accessible name in the tree does not establish what a screen reader announces or whether a person can complete the task.
 
 ### Module 9 — Resource-Aware Assets and Maintainable Static Delivery
 
