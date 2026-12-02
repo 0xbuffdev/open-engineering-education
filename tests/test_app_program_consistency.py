@@ -146,6 +146,9 @@ class APPProgramConsistencyTests(unittest.TestCase):
                     ["APP4-AS7", "APP4-AS2", "APP4-AS3", "APP4-AS4",
                      "APP4-AS5", "APP4-AS6"]
                     if code == "APP4" else
+                    ["APP20-AS1", "APP20-AS2", "APP20-AS3", "APP20-AS4",
+                     "APP20-AS7", "APP20-AS6"]
+                    if code == "APP20" else
                     [f"{code}-AS{i}" for i in range(1, len(required) + 1)]
                 )
                 self.assertEqual([aid for aid, _ in required], expected)
@@ -214,6 +217,78 @@ class APPProgramConsistencyTests(unittest.TestCase):
                 "independent expected-result/invariant table", "actual SQL evidence",
                 "contrasting trace", "label every unexecuted alternative",
                 "No separate summative submission",
+            ),
+        }
+        for name, phrases in required.items():
+            clause = re.search(rf"(?m)^  - {name}: (.+)$", block).group(1)
+            for phrase in phrases:
+                with self.subTest(clause=name, phrase=phrase):
+                    self.assertIn(phrase, clause)
+
+    def test_app20_rendering_architecture_contract(self):
+        source = read(APP / "APP20.md")
+        blocks = dict(assessments(source, "APP20"))
+        self.assertEqual(list(blocks), [
+            "APP20-AS1", "APP20-AS2", "APP20-AS3", "APP20-AS4",
+            "APP20-AS7", "APP20-AS6",
+        ])
+        self.assertEqual(source.count("APP20-AS5"), 1)
+        self.assertIn("historical APP20-AS5 with APP20-AS7", source)
+        self.assertNotIn("AS1–AS5", source)
+        self.assertIn("APP20-AS1–AS4 or APP20-AS7 decision", blocks["APP20-AS6"])
+        self.assertEqual(len(re.findall(r"(?m)^### Module \d+ — ", source)), 13)
+        module_text = source.split("## Modules", 1)[1].split(
+            "## Completion requirements", 1
+        )[0]
+        self.assertEqual(len(re.findall(r"(?m)^\d+\. ", module_text)), 76)
+        for number in (1, 12):
+            module = source.split(f"### Module {number} — ", 1)[1].split(
+                f"### Module {number + 1} — ", 1
+            )[0]
+            self.assertIn("- APP20-O17", module.split("#### Lessons")[0])
+        self.assertEqual(
+            prerequisite_codes(metadata(source, "Prerequisites")), ["APP2"]
+        )
+        self.assertEqual(metadata(source, "Classification"), f"{TICK}core{TICK}")
+        self.assertEqual(metadata(read(APP / "APP10.md"), "Classification"),
+                         f"{TICK}elective{TICK}")
+        block = blocks["APP20-AS7"]
+        self.assertEqual(
+            re.findall(r"APP20-O\d+", re.search(
+                r"(?m)^  - Outcomes: (.+)$", block
+            ).group(1)),
+            ["APP20-O3", "APP20-O4", "APP20-O6", "APP20-O7",
+             "APP20-O8", "APP20-O10", "APP20-O13", "APP20-O14",
+             "APP20-O15", "APP20-O17"],
+        )
+        required = {
+            "Work": (
+                "one user-visible measured bottleneck", "React Profiler",
+                "Rerun functional, stale-data, keyboard/focus and error-path tests",
+                "independent expected content", "build-time generated static HTML",
+                "client-rendered shell", "request-time generated React HTML",
+                "compatible hydratable HTML API", "initial HTTP HTML before scripts",
+                "transferred HTML/JavaScript bytes", "verified usable interaction",
+                "at least three comparable runs per variant", "script disabled or delayed",
+                "deliberate server/client initial-data mismatch", "restore matching state",
+                "keyboard navigation and focus", "must not be shared via a public cache",
+                "no APP21/APP3 prerequisite",
+            ),
+            "Criteria": (
+                "render count alone is not a pass",
+                "same independently specified task and data",
+                "visible content from usable interaction",
+                "observed mismatch and correction", "script failure or delayed activation",
+                "actual reproducible local artifacts", "authorization and private data",
+                "A justified client-only choice can pass",
+                "Do not infer production latency",
+            ),
+            "Evidence": (
+                "profiling environment and repeated trace summary",
+                "independent expected results", "initial response and network evidence",
+                "repeated measurements with environment and variation",
+                "mismatch before/after evidence", "cache/privacy/freshness reasoning",
+                "unexecuted alternatives", "No additional summative submission",
             ),
         }
         for name, phrases in required.items():

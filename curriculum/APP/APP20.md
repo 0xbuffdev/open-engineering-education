@@ -83,9 +83,11 @@ proof of user experience or security.
 backend APIs; APP5 integrates frontend/backend/data and identity;
 APP6 and APP7 deepen quality, operations and release engineering;
 APP10 (elective) covers advanced browser performance. APP20 teaches
-relevant client-rendering versus SSR/hydration/server component
-trade-offs conceptually but does not demand a production SSR
-framework or a distributed backend.
+client-rendering versus SSR/hydration/server component trade-offs
+and assesses a small local comparative delivery experiment. The
+client-only reference application remains the primary implementation;
+this experiment does not establish production SSR proficiency or
+require a production SSR framework or distributed backend.
 
 The duration/workload are estimates, not an achieved readiness
 status. Modules progress from worked mechanisms, through bounded
@@ -111,6 +113,7 @@ summative assessment below explicitly includes their evidence.
 - **APP20-O14:** Design deterministic unit/component/integration and suitable local browser tests that establish externally visible behavior, error paths, async cleanup and accessibility; distinguish development-only effects from production behavior.
 - **APP20-O15:** Investigate measured React performance, profiling render causes, stable identity and memoization trade-offs, avoiding premature optimization or relying on unverified React/compiler version behavior; explain conceptual client versus server rendering and hydration boundaries.
 - **APP20-O16:** Deliver, reproduce, evolve and defend a cohesive TypeScript React browser application in response to a bounded user task and unfamiliar change, with trustworthy runtime validation, tests, accessibility evidence, failure investigation and technical trade-off reasoning.
+- **APP20-O17:** Compare build-time static, client-side and request-time server rendering for the same bounded user task; investigate hydration, initial content and usable interaction under controlled local conditions, assess freshness, caching, accessibility, privacy, failure and operating trade-offs, and justify a delivery choice using observed evidence and explicitly bounded assumptions.
 
 ## Modules
 
@@ -120,6 +123,7 @@ summative assessment below explicitly includes their evidence.
 
 - APP20-O1
 - APP20-O2
+- APP20-O17
 
 #### Lessons
 
@@ -129,7 +133,7 @@ summative assessment below explicitly includes their evidence.
 
 3. **A Root, Real Build and Safe Local Fixture** — Mount a typed root in a known DOM element, reproduce a missing-root or mismatched-renderer defect and inspect real browser output from a local served build rather than relying on type checking alone.
 
-4. **Library versus Full-Stack Framework Responsibility** — Compare the chosen small client-only application with SSR, hydration, pre-rendering and framework-integrated approaches conceptually; justify the present boundary without requiring APP21, APP3, a hosted framework or deprecated Create React App.
+4. **Library versus Full-Stack Framework Responsibility** — Distinguish HTML generation time, delivery/cache policy and client activation: compare static HTML with native navigation, a client-rendered shell, and build-time or request-time React HTML with hydration. Distinguish React Server Components from SSR and hydration; justify the client-only reference boundary without requiring APP21, APP3, a hosted framework or deprecated Create React App.
 
 *Optional practice — Setup Failure:* Diagnose incompatible renderer/dependency versions, failed JSX compilation or wrong browser import assumptions, then reproduce from a clean copy.
 
@@ -405,6 +409,7 @@ summative assessment below explicitly includes their evidence.
 - APP20-O13
 - APP20-O14
 - APP20-O15
+- APP20-O17
 
 #### Lessons
 
@@ -418,7 +423,7 @@ summative assessment below explicitly includes their evidence.
 
 5. **Memoization, React Compiler and Measured Alternatives** — Compare memo/useMemo/useCallback, context splitting and simpler workload reduction only for an observed bottleneck; React Compiler 1.0+ may automatically memoize in configured builds, so verify **whether it actually ran** rather than claiming manual memoization is always necessary.
 
-6. **Before/After Correctness, Accessibility and Trade-off Defense** — Inspect variation and test whether the improvement preserves data, focus, navigation and failure recovery. Explain conceptual CSR/SSR/hydration/RSC ownership without requiring full-stack implementation.
+6. **Before/After Correctness, Accessibility and Trade-off Defense** — Inspect variation and test whether the improvement preserves data, focus, navigation and failure recovery. Explain CSR/SSR/hydration/RSC ownership. Work through one local view served as static, client-rendered and request-time HTML, using the same browser/build conditions; distinguish visible content from usable interaction, compare transfer and repeated timings, and diagnose a hydration mismatch or script delay. Use the small AS7 fixture, not a separate full-stack application or specialist performance laboratory.
 
 *Optional practice — Performance Repair:* Fix a measured unnecessary render or expensive operation and defend the change with trace, correctness and accessibility evidence.
 
@@ -445,11 +450,11 @@ summative assessment below explicitly includes their evidence.
 
 #### Lessons
 
-1. **One Task, Source and Accepted Evidence** — Choose a bounded synthetic multi-view React browser task and integrate the **same evolving project** evaluated in APP20-AS1–AS5; publish acceptance/error/privacy criteria and reference previous accepted evidence rather than build six unrelated apps.
+1. **One Task, Source and Accepted Evidence** — Choose a bounded synthetic multi-view React browser task and integrate the **same evolving project** evaluated in APP20-AS1–AS4 and APP20-AS7; publish acceptance/error/privacy criteria and reference previous accepted evidence rather than build six unrelated apps.
 
 2. **Compose State, Effects, Forms, Data and Navigation** — Complete coherent typed component identity, form recovery, properly synchronized external resources, validated async transport, user-safe caching and real route/focus behavior under an explicitly pinned compatible React/browser/toolchain.
 
-3. **Security, Boundary and Performance Regression** — Verify genuine render error versus async/event failure handling, supported Suspense fallback, safe untrusted content/identity changes, accessibility and repeatable measured optimization; link previously accepted AS1–AS5 results where still valid.
+3. **Security, Boundary and Performance Regression** — Verify genuine render error versus async/event failure handling, supported Suspense fallback, safe untrusted content/identity changes, accessibility and repeatable measured optimization; link previously accepted AS1–AS4 and AS7 results where still valid.
 
 4. **Unfamiliar Feature, Broken Assumption and Repair** — Address one new bounded React-specific feature or defect involving keys, state reset, render/effect cleanup, async navigation or a bad input; reproduce, correct and independently retest earlier contracts.
 
@@ -457,10 +462,10 @@ summative assessment below explicitly includes their evidence.
 
 ## Completion requirements
 
-All **sixteen APP20 learning outcomes** require authentic evidence
+All **seventeen APP20 learning outcomes** require authentic evidence
 through **six independently decidable summative assessments**.
-APP20-AS1–AS5 inspect different rendering, state, synchronization,
-network/navigation, boundary and performance competencies using
+APP20-AS1–AS4 and APP20-AS7 inspect different rendering, state, synchronization,
+network/navigation, boundary, performance and delivery competencies using
 **one evolving local React project**; APP20-AS6 integrates their
 accepted results with an unfamiliar bounded change and defense.
 A reviewer may **reference already evaluated evidence** instead
@@ -474,7 +479,7 @@ optional preparation, not hidden completion gates.
 | `APP20-AS2` — State, Forms, Hooks and Effect Lifecycle | APP20-O3, APP20-O4, APP20-O5, APP20-O6, APP20-O7, APP20-O8, APP20-O13, APP20-O14 | Feature source, transition table, accessibility observations, deterministic normal/error tests, Strict Mode subscription/teardown logs, before/after defect evidence and a short state/effect ownership explanation |
 | `APP20-AS3` — React Data, Navigation and Race Recovery | APP20-O6, APP20-O8, APP20-O9, APP20-O10, APP20-O12, APP20-O13, APP20-O14 | Route and request contracts, synthetic fixture/adapter and response matrix, verified component integration tests with controlled promise order, focus/history observations, negative identity-cache tests, and a documented recovery/abort policy |
 | `APP20-AS4` — Boundaries, Accessibility and Security Failure Audit | APP20-O2, APP20-O5, APP20-O7, APP20-O10, APP20-O11, APP20-O12, APP20-O13, APP20-O14 | Failure scenario matrix, rendered fallback/async regression tests, accessibility/keyboard-focus evidence and environment, safe rendering/privacy negative cases, a repaired defect history and explicitly bounded conformance observations |
-| `APP20-AS5` — React Feature Architecture and Performance Decision | APP20-O3, APP20-O4, APP20-O6, APP20-O7, APP20-O8, APP20-O10, APP20-O13, APP20-O14, APP20-O15 | Before/after component/feature diagram, code diff and transition/contract tests, profiling environment and repeated trace summary, measured trade-offs, post-change keyboard/recovery checks and an architectural reflection |
+| `APP20-AS7` — React Feature Architecture, Performance and Rendering Architecture Decision | APP20-O3, APP20-O4, APP20-O6, APP20-O7, APP20-O8, APP20-O10, APP20-O13, APP20-O14, APP20-O15, APP20-O17 | Before/after component/feature diagram, code diff and transition/contract tests, profiling environment and repeated trace summary, measured trade-offs, post-change keyboard/recovery checks and an architectural reflection, local three-variant comparison, interaction/mismatch evidence and delivery decision |
 | `APP20-AS6` — Integrated React Application and Independent Engineering Defense | APP20-O1, APP20-O2, APP20-O3, APP20-O4, APP20-O5, APP20-O6, APP20-O7, APP20-O8, APP20-O9, APP20-O10, APP20-O11, APP20-O12, APP20-O13, APP20-O14, APP20-O15, APP20-O16 | Version-controlled source, dependency/version/lockfile and offline fixture instructions, acceptance and state/route matrices, independent component/integration/browser tests, security/focus/a11y failure evidence, profiler measurements, clean-reproduction and change log, and a written/recorded/otherwise accessible technical defense |
 
 ### Shared execution, review and safety boundaries
@@ -569,23 +574,23 @@ optional preparation, not hidden completion gates.
   - Criteria: Test evidence distinguishes **render/error-boundary, independent event/async failure and true Suspense fallback** with appropriate reset/recovery. The overlay/route is keyboard-operable with meaningful accessible name/status and intentional focus; applicable WCAG 2.2 reflow near 320 CSS px, separate 200% text resize and Focus Not Obscured are checked at realistic dynamic states. Unsafe HTML/URL contexts are prevented, identity-scoped data does not leak, and automated/keyboard/actual screen-reader observations are clearly differentiated without unsupported site-wide conformance claims.
   - Evidence: Failure scenario matrix, rendered fallback/async regression tests, accessibility/keyboard-focus evidence and environment, safe rendering/privacy negative cases, a repaired defect history and explicitly bounded conformance observations.
 
-- **APP20-AS5** (required React feature architecture and performance decision)
-  - Outcomes: APP20-O3, APP20-O4, APP20-O6, APP20-O7, APP20-O8, APP20-O10, APP20-O13, APP20-O14, APP20-O15
-  - Work: Restructure **the evolving app** around justified component/reducer/context, custom Hook and ref ownership, compare a simpler baseline against a genuine change and test independent consumers. Identify **one user-visible measured bottleneck** under a recorded React/React DOM/browser/device/build/fixture; investigate a specific render or interaction cause with React Profiler or equivalent trace and repeated observations. Compare a proportionate fix with unnecessary memo/useMemo/useCallback, context splitting or compiler-assisted optimization. If React Compiler is used, demonstrate actual configured output; otherwise state that it is absent. Rerun functional, stale-data, keyboard/focus and error-path tests. Defend the client-rendering versus SSR/hydration/RSC responsibilities without implementing a production server framework.
-  - Criteria: Reusable boundaries improve or justifiably preserve change/test cost without hiding invalid shared state, Effects or uncontrolled refs. Measurements identify an actual user-visible problem, comparable environment and variance; render count alone is not a pass. The learner discloses the **real compiler setting and observed effect**, not an assumed React release optimization; manual memoization is optional when no measurement warrants it. The optimization preserves function, identity, async and accessible user paths, and the broader client/server rendering alternatives are explained correctly.
-  - Evidence: Before/after component/feature diagram, code diff and transition/contract tests, profiling environment and repeated trace summary, measured trade-offs, post-change keyboard/recovery checks and an architectural reflection.
+- **APP20-AS7** (required React feature architecture and performance and rendering architecture decision)
+  - Outcomes: APP20-O3, APP20-O4, APP20-O6, APP20-O7, APP20-O8, APP20-O10, APP20-O13, APP20-O14, APP20-O15, APP20-O17
+  - Work: Restructure **the evolving app** around justified component/reducer/context, custom Hook and ref ownership, compare a simpler baseline against a genuine change and test independent consumers. Identify **one user-visible measured bottleneck** under a recorded React/React DOM/browser/device/build/fixture; investigate a specific render or interaction cause with React Profiler or equivalent trace and repeated observations. Compare a proportionate fix with unnecessary memo/useMemo/useCallback, context splitting or compiler-assisted optimization. If React Compiler is used, demonstrate actual configured output; otherwise state that it is absent. Rerun functional, stale-data, keyboard/focus and error-path tests. Defend the client-rendering versus SSR/hydration/RSC responsibilities without implementing a production server framework. Reuse one public synthetic view from the evolving app with identical initial data, semantic content, native navigation and one small React-dependent action. Specify independent expected content, navigation, action result and failure behavior before comparing three reproducible variants using the pinned local React/build/browser toolchain and a small supplied or learner-authored fixture: build-time generated static HTML with matching hydration for the React action; a client-rendered shell; and request-time generated React HTML with matching hydration, not merely a served prebuilt file. Inspect a native-link-only/no-script baseline; use a compatible hydratable HTML API for hydrated variants. Compare initial HTTP HTML before scripts, transferred HTML/JavaScript bytes, and time to visible task content and verified usable interaction under the same declared browser, build, fixture and cold-cache/network settings; record at least three comparable runs per variant, variation and limits. Verify the action against the independent expected result, not an arbitrary timer or event alone. Repeat a relevant case with script disabled or delayed; introduce a deliberate server/client initial-data mismatch, diagnose it, restore matching state and verify the action. Check semantic content, keyboard navigation and focus; label unsupported actions explicitly. For the public view and a hypothetical identity-scoped/freshness requirement, explain stale build output, request-time generation, authoritative data and authorization, and why private HTML or serialized state must not be shared via a public cache. Compare network/CPU assumptions, client bundle cost, request-time work, cache invalidation, failure recovery and maintenance. Defend a delivery choice. A minimal request-time adapter may use existing developer tooling; no APP21/APP3 prerequisite, new server framework, production service, paid account or new app is required. Streaming, partial hydration, RSC, edge rendering and framework-specific optimization are optional documented alternatives.
+  - Criteria: Reusable boundaries improve or justifiably preserve change/test cost without hiding invalid shared state, Effects or uncontrolled refs. Measurements identify an actual user-visible problem, comparable environment and variance; render count alone is not a pass. The learner discloses the **real compiler setting and observed effect**, not an assumed React release optimization; manual memoization is optional when no measurement warrants it. The optimization preserves function, identity, async and accessible user paths, and the broader client/server rendering alternatives are explained correctly. All three variants represent the same independently specified task and data. Distinguish generation time from hydration and visible content from usable interaction; identify the observed mismatch and correction and verify script failure or delayed activation. Use actual reproducible local artifacts and observations, not generic framework claims. Account for cache/freshness, authorization and private data, accessibility, failure and operating assumptions. A justified client-only choice can pass. Do not infer production latency, SEO, server capacity or global performance from local samples. All preceding measured optimization, correctness, accessibility and recovery obligations remain mandatory.
+  - Evidence: Before/after component/feature diagram, code diff and transition/contract tests, profiling environment and repeated trace summary, measured trade-offs, post-change keyboard/recovery checks and an architectural reflection. Extend the same architectural reflection with the fixture/source or reproducible commands, independent expected results, initial response and network evidence, repeated measurements with environment and variation, task/keyboard observations, mismatch before/after evidence, cache/privacy/freshness reasoning and justified choice. Link original profiler and regression evidence rather than copy it. Distinguish observed behavior, documented guarantees, hypotheses and unexecuted alternatives. No additional summative submission.
 
 - **APP20-AS6** (required integrated React application and independent engineering defense)
   - Outcomes: APP20-O1, APP20-O2, APP20-O3, APP20-O4, APP20-O5, APP20-O6, APP20-O7, APP20-O8, APP20-O9, APP20-O10, APP20-O11, APP20-O12, APP20-O13, APP20-O14, APP20-O15, APP20-O16
-  - Work: Complete **the single cumulative React app** already judged through APP20-AS1–AS5. Integrate the accepted component, state, Effect/ref, form, data/route, error/Suspense, security, accessibility and performance behavior using source/fixtures and **references to previously accepted evidence**. Accept an unfamiliar but bounded changed identity, keyboard/focus, route, key/state, effect cleanup or async failure requirement, reproduce a defect and independently repair it without regressing earlier contracts. Verify a free local clean-checkout build, run and tests, then defend React-specific ownership and limits without adding a backend, paid framework or cloud requirement.
-  - Criteria: A reviewer can reproduce the local app and observed behavior using documented compatible free tooling and synthetic fixtures, including real browser navigation, errors, correctly owned external resources and accessible user actions. The unknown change is repaired with explicit before/after evidence and no regression to previously accepted invariants. **AS6 integration cannot excuse a missing or failed APP20-AS1–AS5 decision.** Unsafe data exposure, inaccessible required action or unrepeatable build/flow blocks completion. The learner explains React guarantees versus DOM/TypeScript/APP3 server responsibilities and observed version/measurement limits.
-  - Evidence: One versioned source/fixture bundle, recorded React/React DOM/TypeScript and build/test compatibility, local clean-start instructions, **an outcomes-to-prior-accepted-AS1–AS5 evidence index** instead of copied logs, unfamiliar-change source/regression trace, only necessary new integrated checks, explicit untested risks and a reviewable written, recorded or accessible technical defense.
+  - Work: Complete **the single cumulative React app** already judged through APP20-AS1–AS4 and APP20-AS7. Integrate the accepted component, state, Effect/ref, form, data/route, error/Suspense, security, accessibility and performance behavior using source/fixtures and **references to previously accepted evidence**. Accept an unfamiliar but bounded changed identity, keyboard/focus, route, key/state, effect cleanup or async failure requirement, reproduce a defect and independently repair it without regressing earlier contracts. Verify a free local clean-checkout build, run and tests, then defend React-specific ownership and limits without adding a backend, paid framework or cloud requirement.
+  - Criteria: A reviewer can reproduce the local app and observed behavior using documented compatible free tooling and synthetic fixtures, including real browser navigation, errors, correctly owned external resources and accessible user actions. The unknown change is repaired with explicit before/after evidence and no regression to previously accepted invariants. **AS6 integration cannot excuse a missing or failed APP20-AS1–AS4 or APP20-AS7 decision.** Unsafe data exposure, inaccessible required action or unrepeatable build/flow blocks completion. The learner explains React guarantees versus DOM/TypeScript/APP3 server responsibilities and observed version/measurement limits.
+  - Evidence: One versioned source/fixture bundle, recorded React/React DOM/TypeScript and build/test compatibility, local clean-start instructions, **an outcomes-to-prior-accepted-AS1–AS4-and-AS7 evidence index** instead of copied logs, unfamiliar-change source/regression trace, only necessary new integrated checks, explicit untested risks and a reviewable written, recorded or accessible technical defense.
 
 ### Completion decision, status and revision safety
 
 Completion requires an inspectable acceptable review decision
-on `APP20-AS1` through `APP20-AS6` that jointly demonstrates
-`APP20-O1` through `APP20-O16`. Reused artifacts must be
+on `APP20-AS1` through `APP20-AS4`, `APP20-AS7` and
+`APP20-AS6` that jointly demonstrates `APP20-O1` through `APP20-O17`. Reused artifacts must be
 evaluated under the *new* integrated change/failure criteria.
 A working happy-path SPA, generated component code, a
 type-check log or a single accessibility/performance
@@ -609,6 +614,14 @@ assessment contracts. This reassessment neither changes
 those course outcomes nor automatically upgrades
 historical learner completions, which remain tied to
 their actual evaluated course/specification revisions.
+
+[RFC 0021](../../rfcs/0021-app-rendering-architecture-selection.md) replaces
+historical APP20-AS5 with APP20-AS7, retaining every original assessment
+obligation and adding O17 and comparative delivery evidence. Historical
+reviews remain revision-bound; governed equivalence must establish the
+new competency. AS6 references the accepted AS7 evidence without repeating
+the experiment. The estimated additional learner effort is 2–4 focused
+hours plus 15–30 minutes of reviewer time; these estimates are unmeasured.
 
 ### Public non-mandatory study references
 
