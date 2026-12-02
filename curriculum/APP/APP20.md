@@ -13,23 +13,9 @@
 
 ## Overview
 
-Engineer maintainable, accessible and testable browser applications
-with **React and TypeScript**, after learning the underlying Web,
-JavaScript and framework-neutral DOM mechanisms. Build an accurate
-mental model of function components, JSX, props, render/commit,
-reconciliation, identity, state snapshots, Hooks and synchronization.
-Apply those mechanisms to forms, shared state, routing, validated
-async data, error and loading boundaries, accessibility, security,
-testing, profiling and a coherent application-level technical defense.
+Build maintainable, accessible and testable browser applications with React and TypeScript, drawing on prior Web, JavaScript and framework-neutral DOM knowledge. Study function components, JSX, props, render and commit, reconciliation, identity, state snapshots, Hooks and synchronization. Apply these mechanisms to forms, shared state, routing, validated asynchronous data, error and loading boundaries, accessibility, security, testing and profiling. Finish with an application-level technical defense.
 
-**APP2 is the direct prerequisite.** Its prerequisite closure
-already includes APP17 and APP19, with APP1 and APP18 earlier in
-those paths. APP2 owns browser DOM/event/fetch/history behavior,
-user-task requirements, accessibility/usability foundations and
-browser security. APP19 owns TypeScript's type system, and APP18
-owns JavaScript language plus basic Node/npm developer tooling.
-APP20 applies those skills to **React-specific application design**
-rather than teaching them all again.
+APP2 is the direct prerequisite. Its prerequisites already include APP17 and APP19, with APP1 and APP18 earlier in those paths. APP2 teaches browser DOM, event, Fetch and History behavior, user-task requirements, accessibility, usability and browser security. APP19 teaches TypeScript's type system; APP18 teaches JavaScript and basic Node/npm tooling. APP20 applies those skills to React-specific application design.
 
 The reference technologies are open-source **React**, its browser
 renderer **React DOM**, TypeScript and a compatible local build/test

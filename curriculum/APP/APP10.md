@@ -13,7 +13,7 @@
 
 ## Overview
 
-**Measure, explain and responsibly improve real frontend performance** across loading, browser rendering, input responsiveness, React state and render/commit behavior, caching, long sessions, memory retention and visual stability. Advance an already correct, accessible React application through trace-based investigations and reproducible experiments, not optimization folklore or unqualified benchmark scores. This is an **optional** APP specialization and is **not required for APP9 or Application Engineering graduation**.
+Measure, explain and improve the performance of an already correct, accessible React application. Investigate loading, browser rendering, input responsiveness, React state and render/commit behavior, caching, long sessions, memory retention and visual stability through reproducible experiments and traces. Support improvements with evidence rather than optimization folklore or unqualified benchmark scores. APP10 is an optional specialization; neither APP9 nor graduation requires it.
 
 **Direct prerequisites: APP20 and APP6.** APP20 owns core React state/render/commit, Hooks, Suspense, routing, testing and accessibility. APP6 owns controlled measurements, risk-based quality, reproducible CI and regression investigation. APP2 and APP17/18/19 are inherited through those dependencies. APP10 deepens browser/React-specific loading, responsiveness, memory and performance governance; it does **not** re-teach basic HTML/CSS, beginner browser APIs, foundational React, general backend testing or APP8's system-wide database/scaling architecture. APP7 deployments, cloud accounts and APP8 capacity studies are **not** required for this elective.
 

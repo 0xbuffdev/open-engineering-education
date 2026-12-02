@@ -13,17 +13,7 @@
 
 ## Overview
 
-Engineer durable relational data from first principles, **before**
-building a backend framework service. Begin with domain requirements,
-entities, keys, functional dependencies, relational modeling and
-SQL semantics. Progress through normalized schemas, integrity
-constraints, advanced reporting, execution plans, measured index
-selection, transaction isolation and concurrency, versioned migrations,
-least-privilege data access, tenant separation and independently
-verified backup recovery. Finish by building and defending a small,
-reproducible data component against explicit invariants and failure
-scenarios. Compare alternative storage representations for the same
-domain without replacing the required relational implementation.
+Design durable relational data before building a backend framework service. Start with domain requirements, entities, keys, functional dependencies and SQL semantics. Develop normalized schemas and enforce integrity; then investigate advanced reporting, execution plans, measured index selection, isolation and concurrency. Practice versioned migrations, least-privilege access, tenant separation and independently verified backup recovery. Build and defend a small reproducible data component against explicit invariants and failure scenarios. Compare alternative storage representations of the same domain while retaining the required relational implementation.
 
 [SEF10](../SEF/SEF10.md) supplies programming, mathematical
 reasoning, basic tooling and engineering practices. APP4 is an
@@ -60,16 +50,7 @@ setup, but security assessments must run against a genuinely
 restricted non-owner test role. Never ask learners to change a
 shared or production database or disclose credentials.
 
-**Precision matters.** Relational theory explains logical
-constraints, while particular systems implement transactions,
-optimizers, index access and isolation differently. PostgreSQL
-`READ UNCOMMITTED` behaves as `READ COMMITTED`, and PostgreSQL
-`REPEATABLE READ` prevents phantom reads even though the SQL
-standard permits them at that level. Its table owners and
-privileged bypass roles can evade row-level policies unless
-appropriately constrained. Logical backups do not necessarily
-include all cluster-level roles or configuration. Learners must
-demonstrate these boundaries rather than memorize slogans.
+Relational theory describes logical constraints, but engines implement transactions, optimizers, index access and isolation differently. PostgreSQL `READ UNCOMMITTED` behaves as `READ COMMITTED`. Its `REPEATABLE READ` prevents phantom reads even though the SQL standard permits them at that level. Table owners and privileged bypass roles can evade row-level policies unless appropriately constrained. Logical backups may omit cluster-level roles or configuration. Demonstrate these boundaries in actual exercises.
 
 The 12–16-week duration is a provisional estimate from the
 breadth of design, SQL investigation, concurrent-session

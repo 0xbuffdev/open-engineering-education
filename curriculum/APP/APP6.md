@@ -13,19 +13,7 @@
 
 ## Overview
 
-Improve the quality, security, maintainability and
-operational trustworthiness of an existing, integrated
-full-stack application through **risk-based evidence**
-rather than tool checklists. Start from the cross-layer
-React/Fastify/PostgreSQL product and authenticated,
-cache/job/file workflows in [APP5](APP5.md). Design
-proportionate verification, deterministic failure
-investigations, least-privilege continuous integration,
-reproducible dependency/build inputs, practical
-software supply-chain review, privacy-aware
-observability, user-centered service-level indicators,
-incident analysis, performance experiments and
-documented reliability improvements.
+Use risk-based evidence to improve the quality, security, maintainability and operational trustworthiness of the integrated application from [APP5](APP5.md). Begin with its React/Fastify/PostgreSQL product and authenticated cache, job and file workflows. Develop proportionate verification and deterministic failure investigations, least-privilege CI, reproducible dependency and build inputs, and software supply-chain review. Establish privacy-aware observability and user-centered service-level indicators. Use incident analysis and performance experiments to make and document reliability improvements.
 
 **APP5 is the sole direct prerequisite.** Its transitive
 closure already contains APP20, APP3, TypeScript,
@@ -111,15 +99,7 @@ causal system conditions and corrective actions,
 not proof that a real organization experienced
 the synthetic incident.
 
-The proposed duration and workload are planning
-estimates, not empirically established readiness.
-Progression moves from risk and layered evidence to
-deterministic tests, safe CI/build trust, measured signals,
-incident/performance repair and independent defense.
-The seven public assessments remain the **only
-summative completion decisions**; optional module
-practice does not create hidden gates. Fewer editorial
-lessons do not establish less learner work or tested status.
+Duration and workload are provisional estimates; they do not establish educational readiness. Progress from risk and layered evidence to deterministic tests, safe CI and build inputs, measured signals, incident and performance repair, and independent defense. Only the seven public assessments establish summative completion decisions. Optional practice creates no additional gate, and fewer editorial lessons do not establish less learner work or tested status.
 
 ## Learning outcomes
 

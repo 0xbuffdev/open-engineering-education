@@ -13,21 +13,9 @@
 
 ## Overview
 
-Develop a precise working model of JavaScript as a general-purpose
-programming language and use it to build maintainable, testable programs.
-Beginning with SEF programming competence (primarily Python), learn
-the ECMAScript execution model, values and conversions, control flow,
-functions, lexical scope, closures, object/prototype behavior,
-collections, modules, explicit data contracts, errors, promises,
-asynchronous scheduling, debugging and program design.
+Learn JavaScript as a general-purpose programming language and use it to write maintainable, testable programs. Build on SEF programming competence (primarily Python) to study ECMAScript's execution model, values and conversions, control flow, functions, lexical scope and closures. Work with objects and prototypes, collections, modules, explicit data contracts, errors, promises and asynchronous scheduling. Practice debugging and program design throughout.
 
-Learn the tools required to reproduce JavaScript programs from a clean
-checkout using a supported local Node.js runtime, ES modules,
-`package.json`, package scripts and an appropriate dependency
-strategy. Node is the **local execution and development-tooling
-host**, not an assumption that JavaScript equals Node. Compare
-language-defined behaviors with host-provided operations and explain
-which results are portable.
+Reproduce JavaScript programs from a clean checkout using a supported local Node.js runtime, ES modules, `package.json`, package scripts and an appropriate dependency strategy. Node provides the local execution and development environment. Compare language-defined behavior with host-provided operations and explain which results are portable.
 
 This course is **not** a browser DOM, HTML/CSS, React, TypeScript,
 Node HTTP-service, or backend-framework implementation course.

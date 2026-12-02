@@ -20,14 +20,7 @@ how the browser chooses CSS declarations, computes styles, lays out content,
 and resolves responsive and user-preference constraints. Finish by delivering
 and defending a complete, maintainable **static** information interface.
 
-APP1 already introduced how the network and browser turn resources into
-visible pixels. This course develops the complementary authoring capability:
-how to express semantic content in HTML and engineer its presentation in CSS.
-It does **not** teach JavaScript or TypeScript programming, interactive
-browser application logic, React application engineering, or backend
-services. Those capabilities belong to APP18–APP21, APP2 and APP3;
-none is a prerequisite for APP17. It is not
-a second Internet/protocol course.
+APP1 introduced how the network and browser turn resources into visible pixels. Here you express semantic content in HTML and engineer its presentation in CSS. JavaScript, TypeScript, interactive browser logic, React and backend services belong to APP18–APP21, APP2 and APP3; none is a prerequisite for APP17. Internet and protocol mechanisms remain the subject of APP1.
 
 Learners need only a plain text editor, a current standards-capable browser
 with developer tools, a terminal and local file/static-serving capabilities.
@@ -38,10 +31,7 @@ proprietary accessibility service, API key, analytics account or commercial
 resource is required. If a learner uses a different free local server,
 the assessment does not depend on Python specifically.
 
-**Native forms are demonstrated locally; they do not implement data
-persistence, server-side validation or authentication.** Use fictional
-data and nontransmitting fixtures. No real third-party submission,
-personal information, or public deployment is required.
+Demonstrate native forms locally with fictional data and nontransmitting fixtures. These forms do not implement persistence, server-side validation or authentication. No real third-party submission, personal information or public deployment is required.
 
 The 10–12-week duration is a **draft estimate** at 9–12 focused hours
 per week, including deliberate practice, debugging, revision and

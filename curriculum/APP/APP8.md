@@ -13,15 +13,7 @@
 
 ## Overview
 
-**Evolve an existing deployed application architecture only when a
-measured growth, data, correctness, latency, availability or cost
-constraint justifies change.** Profile realistic workload and queueing,
-localize the dominant bottleneck, select admission control or work
-partitioning, evaluate caching and database-consistency policies,
-contain dependency cascades and execute a deliberately reversible
-architecture improvement. Preserve tenant/security boundaries and
-user-visible correctness while comparing performance, complexity
-and total operating cost.
+Change an existing deployed application architecture when a measured growth, data, correctness, latency, availability or cost constraint justifies it. Profile realistic workloads and queues to locate the dominant bottleneck. Evaluate admission control, work partitioning, caching and database consistency policies; contain cascading dependency failures and implement a deliberately reversible improvement. Compare performance, complexity and total operating cost while preserving tenant and security boundaries and user-visible correctness.
 
 The **direct prerequisites are APP5, APP6 and APP7**, as specified by
 the reviewed APP program architecture. APP5 provides the credible
@@ -35,18 +27,7 @@ releases and independent backup/restore. APP8 **does not re-teach**
 these foundations: it builds and defends *architecture-level* decisions
 driven by changed workload and failure constraints.
 
-**A more distributed design is not inherently a better design.**
-Begin with the known-good modular-monolith baseline. Compare removing
-unnecessary work, query/index improvements, pool sizing, rate and
-concurrency limits, local batching, bounded workers, caching,
-vertical capacity and horizontal service replicas **before** proposing
-a service split, message broker or database partitioning. Increased
-service count brings failure domains, consistency coordination, API
-compatibility, tracing, operational cost and security work.
-APP11 (elective) and SYS may deepen distributed protocols and
-multi-service internals, but **no APP8 graduate must build Kafka,
-Kubernetes, a distributed sharded database or a paid service**
-to satisfy the core.
+Start with the known-good modular monolith. Compare removing unnecessary work, improving queries and indexes, sizing pools, limiting rates and concurrency, local batching, bounded workers, caching, vertical capacity and horizontal service replicas before proposing a service split, message broker or database partitioning. More services introduce additional failure domains, consistency coordination, API compatibility, tracing, operating cost and security work. APP11 (elective) and SYS can deepen distributed protocols and multi-service internals; Kafka, Kubernetes, a distributed sharded database and paid services are not APP8 core requirements.
 
 **Evidence requires an appropriate workload and honest model.**
 Use a repeatable bounded local scenario with tenant/user mix,
