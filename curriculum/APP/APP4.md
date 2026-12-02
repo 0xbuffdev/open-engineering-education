@@ -22,7 +22,8 @@ selection, transaction isolation and concurrency, versioned migrations,
 least-privilege data access, tenant separation and independently
 verified backup recovery. Finish by building and defending a small,
 reproducible data component against explicit invariants and failure
-scenarios.
+scenarios. Compare alternative storage representations for the same
+domain without replacing the required relational implementation.
 
 [SEF10](../SEF/SEF10.md) supplies programming, mathematical
 reasoning, basic tooling and engineering practices. APP4 is an
@@ -94,6 +95,8 @@ graduation obligations.
 - **APP4-O11:** Publish a small, independently testable data-access contract using SQL scripts or a minimal local adapter, with explicit transactions, parameter handling, expected results and error classification, without requiring a Web framework.
 - **APP4-O12:** Deliver, reproduce, improve and defend a cohesive relational data component against published requirements, including a previously unseen bounded change or fault and evidence-backed engineering trade-offs.
 
+- **APP4-O13:** Compare relational, document, key-value, graph and time-series representations of a bounded application workload; predict relevant read and update behavior against independently specified domain constraints, identify consistency, authorization, failure/recovery and operating trade-offs, and justify a storage-model choice while distinguishing implemented evidence from unexecuted alternatives.
+
 ## Modules
 
 ### Module 1 — Relational Purpose, Local SQL and Domain Questions
@@ -122,6 +125,7 @@ graduation obligations.
 - APP4-O1
 - APP4-O2
 - APP4-O5
+- APP4-O13
 
 #### Lessons
 
@@ -134,6 +138,8 @@ graduation obligations.
 4. **Normalization, Lossless Change and Denormalization** — Diagnose insert/update/delete anomalies, derive a justified 1NF–3NF decomposition and a bounded BCNF exception, and check meaningful lossless joins and dependency-enforcement trade-offs rather than treating higher forms as a score.
 
 5. **Missingness, Lifecycle and Domain Meaning** — Explain nullable/optional relationships with a data dictionary of units, field meaning, ownership and lifecycle, and test PostgreSQL NULL effects on uniqueness, predicates and referential links against actual domain rules.
+
+6. **Choose a data model from the workload** — Represent the same small domain as relations, documents, key-value entries, nodes/edges and timestamped events or measurements. Compare identity, relationship/query shape, update boundaries, constraint enforcement, duplication, consistency and recovery using independently predicted results. Distinguish a logical representation from an engine's actual guarantees; explain when a relational design remains sufficient and when another model might help. No alternative server installation or separate application is required.
 
 *Optional practice — Schema Review:* Compare two designs against a counterexample dataset and demonstrate which one preserves stated identities and modification invariants.
 
@@ -360,7 +366,7 @@ graduation obligations.
 
 #### Lessons
 
-1. **One Domain, Schema and Accepted Evidence** — Choose a bounded two-tenant domain and meaningful data invariants, publish a coherent model and reuse one evolving schema, SQL source and previously reviewed APP4-AS1–AS5 evidence rather than require six unrelated databases.
+1. **One Domain, Schema and Accepted Evidence** — Choose a bounded two-tenant domain and meaningful data invariants, publish a coherent model and reuse one evolving schema, SQL source and previously reviewed APP4-AS7 and APP4-AS2–AS5 evidence rather than require six unrelated databases.
 
 2. **Queries, Reports and Measured Access Paths** — Integrate independently expected operational/analytical results and one honest index decision with data-integrity tests; refer to already accepted evidence where it evaluates the same capability.
 
@@ -372,9 +378,9 @@ graduation obligations.
 
 ## Completion requirements
 
-**All twelve APP4 outcomes** must be demonstrated by **six distinct
+**All thirteen APP4 outcomes** must be demonstrated by **six distinct
 summative decisions**, usually on **one evolving local database**.
-APP4-AS1–AS5 each assess a different competence; APP4-AS6
+APP4-AS7 and APP4-AS2–AS5 each assess a different competence; APP4-AS6
 integrates and challenges the accepted results with an unfamiliar
 bounded change and independent defense. Previously accepted
 source/test evidence may be referenced rather than duplicated.
@@ -384,7 +390,7 @@ hidden completion conditions.
 
 | Required assessment | Required outcome coverage | Principal evidence |
 | --- | --- | --- |
-| `APP4-AS1` — Relational Model, Functional Dependencies and Integrity Design | APP4-O1, APP4-O2, APP4-O3, APP4-O5 | Requirements and domain diagram, data dictionary, functional dependency notes, SQL DDL and fixtures, normalization rationale, query scripts, positive/negative test results and a concise mismatch/correction log |
+| `APP4-AS7` — Relational Model, Integrity Design and Comparative Storage Selection | APP4-O1, APP4-O2, APP4-O3, APP4-O5, APP4-O13 | Requirements and domain diagram, data dictionary, functional dependency notes, SQL DDL and fixtures, normalization rationale, query scripts, positive/negative test results and a concise mismatch/correction log; five-model comparison, shared workload and independent oracle, contrasting trace and justified selection with evidence limitations |
 | `APP4-AS2` — SQL Semantics and Analytical Report Audit | APP4-O3, APP4-O4 | Versioned SQL and synthetic fixture inputs, expected result tables produced independently, observed result comparison, corrected report and a written explanation of duplicates, NULLs and ordering |
 | `APP4-AS3` — Execution Plan and Index Trade-off Investigation | APP4-O3, APP4-O6 | Schema and synthetic workload generator, actual plans, repeatable run script/results, before/after integrity verification, a bounded hypothesis and trade-off report with limitations |
 | `APP4-AS4` — Transaction Anomaly and Safe Schema Evolution | APP4-O2, APP4-O5, APP4-O7, APP4-O8 | Versioned SQL migrations, two-session action/observation log, initial/final invariant checks, regression tests, old/new consumer compatibility fixtures, fail/retry or recovery evidence and a documented risk decision |
@@ -455,11 +461,11 @@ hidden completion conditions.
 
 ### Required summative assessments
 
-- **APP4-AS1** (required relational model, functional dependencies and integrity design)
-  - Outcomes: APP4-O1, APP4-O2, APP4-O3, APP4-O5
-  - Work: Given a fictional shared-inventory or lending product brief, derive entities, cardinalities, primary/foreign/candidate keys and documented functional dependencies. Create a normalized relational schema and synthetic fixtures, describe one permissible denormalization trade-off, then write bounded read/write SQL. Prove that invalid references, duplicate identities, incompatible quantities and wrong-type/null values are handled by explicit constraints or transactions as appropriate.
-  - Criteria: The model represents stated relationships without unintentional duplication or lost updates; key and normalization explanations follow actual requirements rather than sample-data coincidence. Required referential, uniqueness and check invariants are enforced; false assumptions about NULL uniqueness or aggregate results are corrected. The learner distinguishes what a constraint enforces from cross-row or external state that it cannot ensure on its own. Valid and invalid insert/update cases have independently specified expected results.
-  - Evidence: Requirements and domain diagram, data dictionary, functional dependency notes, SQL DDL and fixtures, normalization rationale, query scripts, positive/negative test results and a concise mismatch/correction log.
+- **APP4-AS7** (required relational model, integrity design and comparative storage selection)
+  - Outcomes: APP4-O1, APP4-O2, APP4-O3, APP4-O5, APP4-O13
+  - Work: Given a fictional shared-inventory or lending product brief, derive entities, cardinalities, primary/foreign/candidate keys and documented functional dependencies. Create a normalized relational schema and synthetic fixtures, describe one permissible denormalization trade-off, then write bounded read/write SQL. Prove that invalid references, duplicate identities, incompatible quantities and wrong-type/null values are handled by explicit constraints or transactions as appropriate. Reuse the fictional shared-inventory or lending brief, existing synthetic records and relational implementation. Describe one bounded workload with an identity lookup, a relationship query, an authorized invariant-preserving update and a time-window question. Independently specify expected results and an invalid or conflicting update, including the expected preserved state. Provide a compact representation of the same facts for each of the five models: relational tables, documents, key-value entries, nodes/edges and timestamped facts. For each, show the access path or query shape needed for the workload (textual pseudocode is acceptable for alternatives), where the authoritative data and identities live, and how duplicate or invalid updates, constraints, consistency, authorization, failure and recovery would be handled or remain unsupported. Compare plausible read/write amplification, indexes or access paths, upkeep and recovery complexity with explicit assumptions. Use actual SQL results for the relational design; alternative representations may be manually traced or expressed in a supplied fixture. Justify one primary storage choice for this workload, including when a specialized derived representation could be useful and the limits of the evidence. No requirement to implement or deploy alternative engines; no cloud service.
+  - Criteria: The model represents stated relationships without unintentional duplication or lost updates; key and normalization explanations follow actual requirements rather than sample-data coincidence. Required referential, uniqueness and check invariants are enforced; false assumptions about NULL uniqueness or aggregate results are corrected. The learner distinguishes what a constraint enforces from cross-row or external state that it cannot ensure on its own. Valid and invalid insert/update cases have independently specified expected results. All five representations preserve the relevant domain facts and stable identities or identify a concrete limitation; the comparison addresses the same independently specified workload and expected results, not a list of generic advantages. The learner identifies a meaningful trade-off for each and traces at least one valid read and the invalid/conflicting update against the chosen primary model and one contrasting model. Explain where constraints and authorization are enforced, what is authoritative, what could become stale or duplicated, and how failure/recovery and operating assumptions affect the decision. The relational implementation still satisfies the preceding relational criteria. Do not infer actual consistency, transaction, performance or recovery guarantees from diagrams, simulated traces or a model name; version-specific engine claims need inspectable sources or actual observations. A justified relational-only choice can pass.
+  - Evidence: Requirements and domain diagram, data dictionary, functional dependency notes, SQL DDL and fixtures, normalization rationale, query scripts, positive/negative test results and a concise mismatch/correction log. Extend the existing design record with a small five-model comparison, representation sketches or records, common workload and independent expected-result/invariant table, actual SQL evidence, contrasting trace, source/assumption and limitation notes, and justified selection. Link original schema and tests rather than duplicate them; label every unexecuted alternative. No separate summative submission.
 
 - **APP4-AS2** (required sql semantics and analytical report audit)
   - Outcomes: APP4-O3, APP4-O4
@@ -487,15 +493,15 @@ hidden completion conditions.
 
 - **APP4-AS6** (required integrated relational data component and engineering defense)
   - Outcomes: APP4-O1, APP4-O2, APP4-O3, APP4-O4, APP4-O5, APP4-O6, APP4-O7, APP4-O8, APP4-O9, APP4-O10, APP4-O11, APP4-O12
-  - Work: Complete **the same evolving local relational component** whose model, SQL/reporting, transaction, indexing, authorization, migration and recovery behavior was evaluated in APP4-AS1–AS5. Cite accepted prior evidence instead of resubmitting separate databases. Address a new bounded invariant, access attempt, query counterexample or schema-change failure, diagnose the cause, recheck regressions and independently reproduce the project using only SQL scripts/psql or a free local adapter; defend alternatives and limitations without requiring APP3 or public hosting.
-  - Criteria: A fresh reviewer can run documented local normal and adverse tests with no hidden cloud access or credential. Actual data/authorization/recovery evidence supports every stated claim, and the unfamiliar change preserves accepted invariants with a demonstrated regression repair. AS6 integration cannot substitute for missing AS1–AS5 evidence. Required tenant, integrity and restoration blockers must be corrected before passing; the defense explains real SQL, index/isolation and recovery trade-offs without unsupported production assurances.
-  - Evidence: One versioned source/fixture package, local clean-start instructions, a short outcome-to-accepted-AS1–AS5 evidence index, the new unfamiliar change and observed regression checks, material integration observations and a reviewable written, recorded or otherwise accessible defense. Existing full backup, plan, SQL oracle and transaction logs may be linked rather than duplicated.
+  - Work: Complete **the same evolving local relational component** whose model, SQL/reporting, transaction, indexing, authorization, migration and recovery behavior was evaluated in APP4-AS7 and APP4-AS2–AS5. Cite accepted prior evidence instead of resubmitting separate databases. Address a new bounded invariant, access attempt, query counterexample or schema-change failure, diagnose the cause, recheck regressions and independently reproduce the project using only SQL scripts/psql or a free local adapter; defend alternatives and limitations without requiring APP3 or public hosting.
+  - Criteria: A fresh reviewer can run documented local normal and adverse tests with no hidden cloud access or credential. Actual data/authorization/recovery evidence supports every stated claim, and the unfamiliar change preserves accepted invariants with a demonstrated regression repair. AS6 integration cannot substitute for missing AS7 or AS2–AS5 evidence. Required tenant, integrity and restoration blockers must be corrected before passing; the defense explains real SQL, index/isolation and recovery trade-offs without unsupported production assurances.
+  - Evidence: One versioned source/fixture package, local clean-start instructions, a short outcome-to-accepted-AS7 and AS2–AS5 evidence index, the new unfamiliar change and observed regression checks, material integration observations and a reviewable written, recorded or otherwise accessible defense. Existing full backup, plan, SQL oracle and transaction logs may be linked rather than duplicated.
 
 ### Completion decision, cross-program boundaries, and revision safety
 
 Completion requires an inspectable acceptable decision for
-`APP4-AS1` through `APP4-AS6` that collectively establishes
-`APP4-O1` through `APP4-O12`. Passing only happy-path queries,
+`APP4-AS7` and `APP4-AS2` through `APP4-AS6` that collectively
+establishes `APP4-O1` through `APP4-O13`. Passing only happy-path queries,
 submitting an untested model, or observing a successful backup
 exit status is not sufficient. A material violation of a
 published integrity, authorization, migration or recovery
@@ -510,6 +516,15 @@ because its source and structural validation pass.
 Follow [OEE Evidence Rules](../../spec/evidence-rules.md)
 for reproducibility, proportionality, privacy and truthful
 readiness claims.
+
+[RFC 0020](../../rfcs/0020-app-storage-model-selection.md) replaces
+historical APP4-AS1 with APP4-AS7. The successor retains the
+original relational assessment obligations and adds O13 and the
+comparative storage-model evidence. Historical decisions remain tied
+to their assessed revisions; governed equivalent evidence must
+establish the added competency. The estimated incremental learner
+effort is 2–4 focused hours plus 15–30 minutes of reviewer time;
+these estimates remain unmeasured.
 
 ### Public non-mandatory study references
 
