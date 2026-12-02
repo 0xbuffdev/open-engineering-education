@@ -1,6 +1,6 @@
 # RFC 0019 — Application capability selection and lifecycle decisions
 
-- **Status:** `draft`
+- **Status:** `accepted`
 - **Author:** 0xBUFF (proposal prepared for steward review)
 - **Created:** 2026-12-02
 - **Last updated:** 2026-12-02
@@ -104,9 +104,9 @@ Actual incremental learner effort, availability of suitable free alternatives an
 
 ## 10. Decision
 
-- **Decision:** Pending
-- **Decision date:** `pending`
-- **Decision-maker:** OEE steward
-- **Rationale:** Pending public review.
-- **Conditions:** Preserve existing actual assessment obligations, historical evidence and independent verification requirements.
-- **Implementation pull request:** `pending`
+- **Decision:** Accepted ([recorded steward decision](https://github.com/0xbuffdev/open-engineering-education/pull/326#issuecomment-7338573166))
+- **Decision date:** 2026-12-02
+- **Decision-maker:** OEE steward, through delegated authority
+- **Rationale:** Integrate a bounded capability-selection and exit decision into APP8's existing evidence without duplicating APP9 or expanding the core.
+- **Conditions:** Preserve existing actual assessment obligations, historical evidence and independent verification requirements. No release, repin or readiness promotion.
+- **Implementation pull request:** Submitted separately; merge evidence pending.
