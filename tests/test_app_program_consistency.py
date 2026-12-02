@@ -149,6 +149,9 @@ class APPProgramConsistencyTests(unittest.TestCase):
                     ["APP20-AS1", "APP20-AS2", "APP20-AS3", "APP20-AS4",
                      "APP20-AS7", "APP20-AS6"]
                     if code == "APP20" else
+                    ["APP2-AS1", "APP2-AS2", "APP2-AS3", "APP2-AS7",
+                     "APP2-AS5", "APP2-AS6"]
+                    if code == "APP2" else
                     [f"{code}-AS{i}" for i in range(1, len(required) + 1)]
                 )
                 self.assertEqual([aid for aid, _ in required], expected)
@@ -172,6 +175,78 @@ class APPProgramConsistencyTests(unittest.TestCase):
                     self.assertTrue(ids.issubset(known), aid)
                     measured.update(ids)
                 self.assertEqual(measured, known)
+
+    def test_app2_internationalization_contract(self):
+        source = read(APP / "APP2.md")
+        blocks = dict(assessments(source, "APP2"))
+        self.assertEqual(list(blocks), [
+            "APP2-AS1", "APP2-AS2", "APP2-AS3", "APP2-AS7",
+            "APP2-AS5", "APP2-AS6",
+        ])
+        self.assertEqual(source.count("APP2-AS4"), 1)
+        self.assertIn("historical APP2-AS4 with APP2-AS7", source)
+        self.assertNotIn("AS1–AS5", source)
+        self.assertIn("APP2-AS1–AS3, APP2-AS7 and APP2-AS5", blocks["APP2-AS6"])
+        self.assertEqual(len(re.findall(r"(?m)^### Module \d+ — ", source)), 12)
+        module_text = source.split("## Modules", 1)[1].split(
+            "## Completion requirements", 1
+        )[0]
+        self.assertEqual(len(re.findall(r"(?m)^\d+\. ", module_text)), 68)
+        module = source.split("### Module 11 — ", 1)[1].split(
+            "### Module 12 — ", 1
+        )[0]
+        self.assertIn("- APP2-O15", module.split("#### Lessons")[0])
+        self.assertIn("5. **Locale, messages and canonical domain values**", module)
+        self.assertIn("6. **Language, direction and inclusive presentation**", module)
+        self.assertIn("reduced-motion/contrast preferences", module)
+        self.assertEqual(
+            prerequisite_codes(metadata(source, "Prerequisites")),
+            ["APP17", "APP19"],
+        )
+        self.assertEqual(metadata(source, "Classification"), f"{TICK}core{TICK}")
+        block = blocks["APP2-AS7"]
+        self.assertEqual(
+            re.findall(r"APP2-O\d+", re.search(
+                r"(?m)^  - Outcomes: (.+)$", block
+            ).group(1)),
+            ["APP2-O1", "APP2-O2", "APP2-O5", "APP2-O9",
+             "APP2-O10", "APP2-O11", "APP2-O12", "APP2-O15"],
+        )
+        required = {
+            "Work": (
+                "reflow near 320 CSS pixels", "200% text resize",
+                "at least two supported locales", "one RTL locale",
+                "missing message keys or variants", "Intl.NumberFormat",
+                "Intl.DateTimeFormat", "Intl.PluralRules",
+                "calendar date and an instant", "Do not convert currencies",
+                "complete message templates", "safe typed placeholder substitution",
+                "0, 1, 2", "not general localized parsers",
+                "without changing domain values", "losing a draft",
+                "mixed-direction isolation", "keyboard operation and focus",
+                "Inject an actual defect", "resolved locales/options",
+                "do not claim native-speaker evaluation",
+            ),
+            "Criteria": (
+                "context-appropriate", "server authorization",
+                "reduced motion does not erase status information",
+                "same independently specified task",
+                "canonical values", "unsupported locale preferences",
+                "cannot introduce executable markup",
+                "observable before/after evidence", "runtime/locale-data version",
+                "All preceding accessibility, usability and browser security criteria",
+            ),
+            "Evidence": (
+                "DOM/security regression tests", "versioned catalog/fixture",
+                "independent task and invariant matrix", "number/date/plural observations",
+                "keyboard/focus/status traces", "resolved locale/options",
+                "translation-provenance", "No additional summative submission",
+            ),
+        }
+        for name, phrases in required.items():
+            clause = re.search(rf"(?m)^  - {name}: (.+)$", block).group(1)
+            for phrase in phrases:
+                with self.subTest(clause=name, phrase=phrase):
+                    self.assertIn(phrase, clause)
 
     def test_app4_comparative_storage_contract(self):
         source = read(APP / "APP4.md")
