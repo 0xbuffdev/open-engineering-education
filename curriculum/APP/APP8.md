@@ -526,7 +526,9 @@ separately judged evidence without repeated submissions.
 
 5. **Engineering, Availability and Support Burden** — Compare fault-domain isolation, idle/redundant capacity, deploy/recovery complexity, on-call/operating effort and additional code/tests—not just instance bills.
 
-6. **Sensitivity Table, Pareto Trade-Off and Decision** — Vary arrival skew, data growth, burst, failure and pricing assumptions; compare both designs' task success/p95/errors/privacy/maintenance and identify where a simpler solution dominates.
+6. **Build, adopt or combine: capability selection and exit** — Compare an internally implemented capability with a reusable library, component or supplier option against the same workload and interface. Account for acquisition, integration, maintenance and transition effort over a stated horizon; identify data and access boundaries, ownership, licensing/support evidence, failure response and a realistic replacement or retirement condition. Distinguish actual observations from sourced facts and estimates. Apply the existing cost-sensitivity and migration concepts, not a separate procurement project.
+
+7. **Sensitivity Table, Pareto Trade-Off and Decision** — Vary arrival skew, data growth, burst, failure and pricing assumptions; compare both designs' task success/p95/errors/privacy/maintenance and identify where a simpler solution dominates.
 
 *Optional practice — complexity rejection:* Argue against an unjustified shared message broker or microservice based on measured scale, privacy and operational overhead.
 
@@ -553,11 +555,11 @@ separately judged evidence without repeated submissions.
 
 #### Lessons
 
-1. **One Existing Product, Constraint and Prior Judgments** — Use the same APP7-deployed APP5 system assessed through APP8-AS1–AS6; identify independently accepted workload, capacity, security, consistency and cost decisions by reference instead of collecting a fifteenth checklist of full implementations.
+1. **One Existing Product, Constraint and Prior Judgments** — Use the same APP7-deployed APP5 system assessed through APP8-AS1–AS5 and APP8-AS8; identify independently accepted workload, capacity, security, consistency and cost decisions by reference instead of collecting a fifteenth checklist of full implementations.
 
 2. **Competing Options, Evidence and One Coherent Change** — Connect verified bottleneck, measured alternatives, local admission, cache/read-path, durable-worker and failure choices into a defensible minimal improvement; do not implement an unrelated scaling feature solely to demonstrate breadth.
 
-3. **Adverse User/Data/Privacy and Recovery Recheck** — Reproduce the real selected change under a bounded mixed-tenant load and one failure, verify true committed PostgreSQL results, stale state and unauthorized access denial, and reuse accepted AS1–AS6 tests where unaffected.
+3. **Adverse User/Data/Privacy and Recovery Recheck** — Reproduce the real selected change under a bounded mixed-tenant load and one failure, verify true committed PostgreSQL results, stale state and unauthorized access denial, and reuse accepted AS1–AS5 and AS8 tests where unaffected.
 
 4. **Unfamiliar Growth, Lag, Starvation or Failure Challenge** — Receive a new bounded workload/tenant distribution, stale read, permission change, retry storm or cost constraint, predict failure, independently reproduce it and correct the responsible design with targeted regression.
 
@@ -570,8 +572,8 @@ decidable summative assessments** on **one evolving APP7-deployed
 product**. AS1 observes valid workload/capacity; AS2 verifies actual
 bounded admission, fair queue/worker recovery; AS3 verifies scoped
 cache/DB consistency; AS4 limits genuine dependency cascades; AS5
-tests a justified architecture change and compatibility; AS6
-independently judges privacy, SLO/cost and alternatives; AS7
+tests a justified architecture change and compatibility; AS8
+independently judges privacy, SLO/cost and capability lifecycle alternatives; AS7
 integrates **previously accepted evidence by reference** and an
 unfamiliar bounded engineering challenge. Distinct mechanisms remain
 teachable and examinable; seven unrelated systems, paid services,
@@ -584,7 +586,7 @@ mandatory distributed clusters or hidden formative gates do not.
 | `APP8-AS3` — Cache, Data Lag and Concurrent Correctness | APP8-O4, APP8-O7, APP8-O8, APP8-O9, APP8-O15 | Source, workload and cache/adapter contracts, hit/miss and request-trace evidence, cache stampede comparison, PostgreSQL race/transaction observations, delayed-read/identity-switch tests, error/result matrices and residual consistency/cost claims |
 | `APP8-AS4` — Cascading Failure Containment and Truthful Degradation | APP8-O5, APP8-O6, APP8-O10, APP8-O11, APP8-O12, APP8-O15 | Dependency graph, fault-switch and load script, redacted traces and resource metrics, timeout/retry/bulkhead policy, matched normal/failure/recovery runs, denied/committed-state tests, recovery timeline and limitations |
 | `APP8-AS5` — Reversible Architectural Evolution and Consumer Compatibility | APP8-O1, APP8-O4, APP8-O8, APP8-O9, APP8-O12, APP8-O13, APP8-O14 | ADR/options with measured hypotheses, old/new component/sequence diagram, feature-selection or routing implementation, contract and DB compatibility tests, failure injection, staged rollout/rollback or forward-fix transcript, repeated measurements and limits |
-| `APP8-AS6` — Architecture Security, SLO and Cost Decision Review | APP8-O1, APP8-O3, APP8-O5, APP8-O8, APP8-O10, APP8-O11, APP8-O14, APP8-O15 | Risk/SLO and tenant-abuse matrix, before/after negative HTTP/DB/cache tests, resource and business-task observations, multi-option numerical costs and sensitivity, recorded architecture decision and unverified assumptions |
+| `APP8-AS8` — Architecture Security, SLO, Cost and Capability Lifecycle Decision Review | APP8-O1, APP8-O3, APP8-O5, APP8-O8, APP8-O10, APP8-O11, APP8-O14, APP8-O15 | Risk/SLO and tenant-abuse matrix, before/after negative HTTP/DB/cache tests, resource and business-task observations, multi-option numerical costs and sensitivity, recorded architecture decision and unverified assumptions, capability/options matrix, version/licensing/support provenance, ownership and lifecycle/exit assumptions, decision and revisit trigger |
 | `APP8-AS7` — Integrated Measured Production Architecture and Independent Defense | APP8-O1, APP8-O2, APP8-O3, APP8-O4, APP8-O5, APP8-O6, APP8-O7, APP8-O8, APP8-O9, APP8-O10, APP8-O11, APP8-O12, APP8-O13, APP8-O14, APP8-O15, APP8-O16 | Versioned application/environment/workload/source, traceable problem and evidence mapping, baseline and modified tail-latency/throughput/queue/error results, DB/cache/retry/authorization and restore-safe tests, ADR and old/new compatibility records, illustrative cost/sensitivity model, fresh reproduction and accessible written/recorded/live technical defense |
 
 ### Shared independence, measurement and safety boundaries
@@ -707,22 +709,22 @@ mandatory distributed clusters or hidden formative gates do not.
   - Criteria: The chosen design reduces an observed constraint or produces a defensible rejection of extra complexity; a prototype without compatible behavior and independent tests does not pass. The migration records effective state/traffic boundaries, old/new client and data compatibility, staged acceptance, cost/change risk and how rollback interacts with committed writes or external side effects. The learner tests real protected work and denies cross-tenant access before and after a switched change. Changed latency/resource conclusions use comparable workloads and acknowledge measurement uncertainty.
   - Evidence: ADR/options with measured hypotheses, old/new component/sequence diagram, feature-selection or routing implementation, contract and DB compatibility tests, failure injection, staged rollout/rollback or forward-fix transcript, repeated measurements and limits.
 
-- **APP8-AS6** (required architecture security, slo and cost decision review)
+- **APP8-AS8** (required architecture security, SLO, cost and capability lifecycle decision review)
   - Outcomes: APP8-O1, APP8-O3, APP8-O5, APP8-O8, APP8-O10, APP8-O11, APP8-O14, APP8-O15
-  - Work: Audit the evolving APP8 architecture under a user-centered SLO/error-budget scenario, a synthetic tenant traffic spike and a confidential-data read. Compare two possible capacity/resilience solutions using resource-hour, storage, data transfer, retry/background work and operational ownership assumptions. Inject an unfair tenant quota, unsafe cache fallback, stale permission or overly permissive replica read and show the server/database corrections. Explain how the chosen overload or redundancy policy affects actual user-task success, tail latency, security, monthly cost and maintenance burden without inventing cloud quotes.
-  - Criteria: Performance/reliability goals are defined with eligible events and a defensible window; a numerical budget or synthetic scenario is not presented as live uptime. Security/privacy tests cover tenant authorization and private data under stale/read/degraded paths. Calculations show units, sensitivity and uncertainty, plus at least one cheaper/simpler alternative; the decision acknowledges engineering upkeep, capacity headroom and provider responsibility. Added complexity is proportional to a measured need, not an unquestioned design preference.
-  - Evidence: Risk/SLO and tenant-abuse matrix, before/after negative HTTP/DB/cache tests, resource and business-task observations, multi-option numerical costs and sensitivity, recorded architecture decision and unverified assumptions.
+  - Work: Audit the evolving APP8 architecture under a user-centered SLO/error-budget scenario, a synthetic tenant traffic spike and a confidential-data read. Compare two possible capacity/resilience solutions using resource-hour, storage, data transfer, retry/background work and operational ownership assumptions. Inject an unfair tenant quota, unsafe cache fallback, stale permission or overly permissive replica read and show the server/database corrections. Explain how the chosen overload or redundancy policy affects actual user-task success, tail latency, security, monthly cost and maintenance burden without inventing cloud quotes. In the same APP5/7/8 product, choose one bounded capability relevant to the existing capacity, resilience or operating decision. Compare a feasible internal implementation with an existing reusable or externally supplied option under the same functional, security, reliability and operating constraints. A combined approach may be considered. Record inspectable sources for the alternative's version, support and licensing or service terms; state unknowns rather than invent commitments. Extend the existing cost model with a common horizon, acquisition/integration, upkeep and plausible switching or retirement effort, with units and a sensitivity case. Assign responsibility for upgrades, incidents, data and access control. Describe how a replacement or retirement would preserve authoritative state, compatible consumers and safe recovery, reusing AS5 evidence when relevant. Record a justified build/adopt/retain decision and a revisit trigger. Use actual observations from the current product and lawful documentation, a free local component or a clearly labeled supplied fixture for the alternative. No second implementation, paid account, actual purchase, supplier interview or enterprise environment is required.
+  - Criteria: Performance/reliability goals are defined with eligible events and a defensible window; a numerical budget or synthetic scenario is not presented as live uptime. Security/privacy tests cover tenant authorization and private data under stale/read/degraded paths. Calculations show units, sensitivity and uncertainty, plus at least one cheaper/simpler alternative; the decision acknowledges engineering upkeep, capacity headroom and provider responsibility. Added complexity is proportional to a measured need, not an unquestioned design preference. Both options address the same bounded capability and acceptance conditions; compare actual, documented and modeled evidence without conflating them. Costs and effort have consistent units, horizon, assumptions and a sensitivity case. Responsibilities and dependency limits are explicit, including who responds to failure and maintains security and data integrity. The proposed exit identifies affected interfaces/state, verification and safe rollback or forward-repair limits. A conclusion is justified by the comparison, including retention where warranted, not the cheapest initial price alone. Unsupported supplier guarantees, fabricated prices or unexecuted migrations presented as observed fail this added criterion.
+  - Evidence: Risk/SLO and tenant-abuse matrix, before/after negative HTTP/DB/cache tests, resource and business-task observations, multi-option numerical costs and sensitivity, recorded architecture decision and unverified assumptions. Extend the existing ADR and numerical cost/sensitivity artifact with the capability/options matrix, source/version and licensing/support provenance, ownership and lifecycle/exit assumptions, relevant existing tests, decision and revisit trigger. Mark unexecuted alternatives and unresolved constraints. No separate summative submission.
 
 - **APP8-AS7** (required integrated measured production architecture and independent defense)
   - Outcomes: APP8-O1, APP8-O2, APP8-O3, APP8-O4, APP8-O5, APP8-O6, APP8-O7, APP8-O8, APP8-O9, APP8-O10, APP8-O11, APP8-O12, APP8-O13, APP8-O14, APP8-O15, APP8-O16
-  - Work: Deliver an independently reproducible architectural evolution of one APP7-deployed APP5 full-stack product, using APP6 observability and local synthetic tenants. Provide representative workload design and measured saturation model; implement a bounded overload/queue or fairness improvement, coherent cache/data consistency controls and a demonstrated cascading-failure mitigation; stage one architecture boundary with old/new contract and recovery evidence; assess private access and cross-tenant correctness under stress, marginal financial/operating complexity and accessible degraded user states. Reuse qualifying AS1–AS6 artifacts, and respond to an unfamiliar bounded load, stale-data, dependency, security or cost constraint with independently defendable evidence.
+  - Work: Deliver an independently reproducible architectural evolution of one APP7-deployed APP5 full-stack product, using APP6 observability and local synthetic tenants. Provide representative workload design and measured saturation model; implement a bounded overload/queue or fairness improvement, coherent cache/data consistency controls and a demonstrated cascading-failure mitigation; stage one architecture boundary with old/new contract and recovery evidence; assess private access and cross-tenant correctness under stress, marginal financial/operating complexity and accessible degraded user states. Reuse qualifying AS1–AS5 and AS8 artifacts, and respond to an unfamiliar bounded load, stale-data, dependency, security or cost constraint with independently defendable evidence.
   - Criteria: A reviewer can reproduce tests with documented free local tools, pinned versions, synthetic data and authorized localhost traffic, inspect all measured normal/adverse outcomes and verify actual PostgreSQL invariants without required Redis, Kafka, sharded DB, Kubernetes or paid cloud. A claimed improvement is supported by repeatable comparable measurements, actual user-task and security evidence, bounded overload and retry, a compatibility-safe migration and acknowledged limitations. The learner demonstrates an unfamiliar corrective change and explains why the simplest design meeting the requirements was selected or why extra architectural complexity was justified.
   - Evidence: Versioned application/environment/workload/source, traceable problem and evidence mapping, baseline and modified tail-latency/throughput/queue/error results, DB/cache/retry/authorization and restore-safe tests, ADR and old/new compatibility records, illustrative cost/sensitivity model, fresh reproduction and accessible written/recorded/live technical defense.
 
 ### Completion decision, status and revision safety
 
 Completion requires an inspectable accepted decision
-for `APP8-AS1` through `APP8-AS7`, jointly
+for `APP8-AS1` through `APP8-AS5`, `APP8-AS8` and `APP8-AS7`, jointly
 covering `APP8-O1` through `APP8-O16`.
 A fast benchmark, image diagram, self-reported
 cloud experience, high cache hit ratio or green
@@ -759,6 +761,15 @@ only through deliberate revision review.
 Passing structural checks, tests or this
 local architecture exercise does not
 promote APP8 to `tested` or `verified`.
+
+[RFC 0019](../../rfcs/0019-app-capability-lifecycle-decisions.md) replaces
+historical APP8-AS6 with APP8-AS8. The successor retains the prior
+outcome mapping and assessment obligations and adds capability-selection
+and lifecycle evidence. Keep historical AS6 decisions tied to their
+original course revision; they do not automatically establish the new
+criterion. Use the existing governed equivalence route where applicable.
+The estimated additional focused learner effort is 2–4 hours, plus
+15–30 minutes of reviewer effort; neither estimate is measured.
 
 ### Public non-mandatory study references
 

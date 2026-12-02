@@ -139,10 +139,13 @@ class APPProgramConsistencyTests(unittest.TestCase):
                 self.assertEqual(taught, known)
                 required = assessments(source, code)
                 self.assertTrue(required)
-                self.assertEqual(
-                    [aid for aid, _ in required],
-                    [f"{code}-AS{i}" for i in range(1, len(required) + 1)],
+                expected = (
+                    ["APP8-AS1", "APP8-AS2", "APP8-AS3", "APP8-AS4",
+                     "APP8-AS5", "APP8-AS8", "APP8-AS7"]
+                    if code == "APP8" else
+                    [f"{code}-AS{i}" for i in range(1, len(required) + 1)]
                 )
+                self.assertEqual([aid for aid, _ in required], expected)
                 measured = set()
                 for aid, block in required:
                     for name in ("Outcomes", "Work", "Criteria", "Evidence"):
@@ -163,6 +166,67 @@ class APPProgramConsistencyTests(unittest.TestCase):
                     self.assertTrue(ids.issubset(known), aid)
                     measured.update(ids)
                 self.assertEqual(measured, known)
+
+    def test_app8_capability_lifecycle_contract(self):
+        source = read(APP / "APP8.md")
+        blocks = dict(assessments(source, "APP8"))
+        self.assertNotIn("APP8-AS6", blocks)
+        self.assertEqual(len(blocks), 7)
+        self.assertEqual(
+            re.findall(r"APP8-O\d+", re.search(
+                r"(?m)^  - Outcomes: (.+)$", blocks["APP8-AS8"]
+            ).group(1)),
+            ["APP8-O1", "APP8-O3", "APP8-O5", "APP8-O8",
+             "APP8-O10", "APP8-O11", "APP8-O14", "APP8-O15"],
+        )
+        self.assertEqual(source.count("APP8-AS6"), 1)
+        self.assertNotIn("AS1–AS6", source)
+        self.assertIn("historical APP8-AS6 with APP8-AS8", source)
+        self.assertIn("AS1–AS5 and AS8 artifacts", blocks["APP8-AS7"])
+        self.assertIn("run old/new API", blocks["APP8-AS5"])
+        module = source.split("### Module 14 — ", 1)[1].split(
+            "### Module 15 — ", 1
+        )[0]
+        self.assertLess(module.index("Engineering, Availability and Support Burden"),
+                        module.index("Build, adopt or combine"))
+        self.assertLess(module.index("Build, adopt or combine"),
+                        module.index("Sensitivity Table"))
+        self.assertEqual(len(re.findall(r"(?m)^\d+\. ", module)), 7)
+        self.assertIn("APP8-O14", module)
+
+    def test_app8_capability_lifecycle_evidence_is_required(self):
+        source = read(APP / "APP8.md")
+        block = dict(assessments(source, "APP8"))["APP8-AS8"]
+        required = {
+            "Work": (
+                "Compare a feasible internal implementation",
+                "existing reusable or externally supplied option",
+                "acquisition/integration", "switching or retirement effort",
+                "Assign responsibility for upgrades, incidents, data and access control",
+                "revisit trigger", "No second implementation, paid account",
+            ),
+            "Criteria": (
+                "Both options address the same bounded capability",
+                "actual, documented and modeled evidence",
+                "safe rollback or forward-repair limits",
+                "unexecuted migrations presented as observed",
+                "Security/privacy tests cover tenant authorization",
+            ),
+            "Evidence": (
+                "capability/options matrix", "source/version and licensing/support",
+                "ownership and lifecycle/exit assumptions",
+                "Mark unexecuted alternatives", "No separate summative submission",
+            ),
+        }
+        def missing(clause, phrases):
+            return [phrase for phrase in phrases if phrase not in clause]
+
+        for name, phrases in required.items():
+            clause = re.search(rf"(?m)^  - {name}: (.+)$", block).group(1)
+            self.assertEqual(missing(clause, phrases), [])
+            for phrase in phrases:
+                with self.subTest(clause=name, removed=phrase):
+                    self.assertIn(phrase, missing(clause.replace(phrase, ""), phrases))
 
     def test_capstone_entry_is_separate_from_graduation_evidence(self):
         required_core = {
