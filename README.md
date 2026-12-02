@@ -3,11 +3,13 @@
 
 # Open Engineering Education (OEE)
 
+[![Sponsor on GitHub](https://img.shields.io/badge/Sponsor-GitHub%20Sponsors-ea4aaa?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/0xbuffdev)
+
 Open Engineering Education (OEE) is a free, public specification and curriculum for learning software engineering through practical work. Every course explains what a learner should understand or build, how that work will be assessed, and what evidence they need to keep.
 
-You can use OEE on your own or teach it in a classroom or program. The requirements stay in the public curriculum, regardless of how the lessons are delivered.
+You can study OEE independently or teach it in a classroom or program. The public curriculum defines the same requirements in either setting.
 
-**Current specification:** `v0.2.0` (draft). The [signed curriculum release `2026.11.1`](https://github.com/0xbuffdev/open-engineering-education/releases/tag/curriculum-2026.11.1) and [OEE Toolkit `0.1.0`](https://github.com/0xbuffdev/open-engineering-education/releases/tag/toolkit-v0.1.0) are available for download. A signed release establishes the source and version; it does not mean courses have been tested with learners.
+**Current specification:** `v0.2.0` (draft). The [signed curriculum release `2026.11.1`](https://github.com/0xbuffdev/open-engineering-education/releases/tag/curriculum-2026.11.1) and [OEE Toolkit `0.1.0`](https://github.com/0xbuffdev/open-engineering-education/releases/tag/toolkit-v0.1.0) are available for download. A signed release establishes the source and version. Learner testing is a separate requirement.
 
 ## Find what you need
 
@@ -47,7 +49,7 @@ Each program catalog lists its courses, prerequisites, and study order. Read the
 
 Neither product is required to follow OEE. An implementation may provide teaching, feedback, or additional tools, but it cannot silently change the public completion requirements. Using an OEE-related product does not establish conformance.
 
-Learners keep their code, notes and assessment evidence in their own workspaces. Those files do not belong in this specification repository.
+Keep your code, notes and assessment evidence in your own workspace, outside this specification repository.
 
 ## Repository structure
 
@@ -78,3 +80,7 @@ OEE does not independently certify learners, accredit programs, or guarantee emp
 Read [Contributing](CONTRIBUTING.md), the [Code of Conduct](CODE_OF_CONDUCT.md), and the [DCO policy](DCO.md) before opening a pull request. Corrections to technical content, learning outcomes, assessments, and documentation are welcome.
 
 The specification and curriculum are licensed under [CC BY 4.0](LICENSE). Covered source code uses the [MIT license](LICENSE-MIT). See [NOTICE](NOTICE), [Toolkit licensing](tooling/LICENSING.md), and [trademark guidance](TRADEMARKS.md) for the applicable boundaries.
+
+## Support OEE
+
+OEE's specification and curriculum are free to use. If you find them useful, you can help fund curriculum research, assessment development, accessibility improvements and ongoing maintenance through [GitHub Sponsors](https://github.com/sponsors/0xbuffdev). Sponsorship is voluntary and is not required to study or contribute.
