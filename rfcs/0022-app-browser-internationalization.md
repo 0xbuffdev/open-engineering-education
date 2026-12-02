@@ -1,6 +1,6 @@
 # RFC 0022 — Framework-neutral browser internationalization in APP2
 
-- **Status:** `draft`
+- **Status:** `accepted`
 - **Author:** 0xBUFF (proposal prepared for steward review)
 - **Created:** 2026-12-02
 - **Last updated:** 2026-12-02
@@ -271,9 +271,9 @@ policy, advanced input and collation are not automatically core scope.
 
 ## 10. Decision
 
-- **Decision:** Pending
-- **Decision date:** `pending`
-- **Decision-maker:** OEE steward
-- **Rationale:** Pending
-- **Conditions:** Pending
-- **Implementation pull request:** `pending`
+- **Decision:** Accepted ([recorded steward decision](https://github.com/0xbuffdev/open-engineering-education/pull/335#issuecomment-7340062939))
+- **Decision date:** 2026-12-02
+- **Decision-maker:** OEE steward, through delegated authority
+- **Rationale:** Establish bounded internationalization through a real local workflow while retaining framework-neutral foundations and the original accessibility/security audit.
+- **Conditions:** Preserve existing outcomes, assessment obligations, core prerequisites and elective boundaries; independent learner/reviewer review remains separate. No release, repin or status promotion.
+- **Implementation pull request:** Submitted separately; merge evidence pending.
