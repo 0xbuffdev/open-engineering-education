@@ -13,16 +13,7 @@
 
 ## Overview
 
-Engineer interactive browser applications **without first depending
-on a UI framework**. Begin with user tasks and acceptance criteria,
-then make semantic, responsive documents interactive through
-browser DOM and event APIs. Model typed state and validation,
-handle asynchronous data and network failures, preserve user
-intent across transitions and navigation, protect browser trust
-boundaries, evaluate accessible interaction and usability,
-and diagnose a measured performance or lifecycle defect.
-Finish with a reproducible, tested application and an
-independent engineering defense.
+Build interactive browser applications using standard browser APIs, before studying a UI framework. Define user tasks and acceptance criteria, then add interaction to semantic, responsive documents through the DOM and event APIs. Model typed state and validation. Handle asynchronous data, failures and navigation without losing user intent. Evaluate accessibility, usability and browser trust boundaries, investigate a measured performance or lifecycle defect, and finish by reproducing, testing and independently defending the application.
 
 This is the **browser interaction** course, not a second
 course in HTML/CSS, JavaScript or the TypeScript language.
@@ -38,15 +29,7 @@ locale selection, presentation and accessible interaction; it does
 not require professional translation, international market compliance
 or a full localization platform.
 
-**Framework-neutral is a real assessment boundary.**
-Use TypeScript and standard browser DOM/Fetch/History APIs,
-not React component lifecycles, framework routers,
-framework-specific state management or server rendering.
-Those belong to [APP20](APP20.md) — React Application Engineering. Likewise, designing a
-production API, implementing authorization on a server,
-building Node HTTP infrastructure, database engineering,
-distributed caching and infrastructure deployment belong
-to APP3, APP21, APP4, APP8 or other specialized courses.
+The assessed application uses TypeScript and the browser's DOM, Fetch and History APIs. React component lifecycles, framework routers, framework-specific state management and server rendering belong to [APP20](APP20.md), React Application Engineering. Production APIs, server authorization, Node HTTP infrastructure, databases, distributed caching and deployment belong to APP3, APP21, APP4, APP8 or other specialist courses.
 
 A locally served static document and compiled browser JavaScript
 are sufficient for the core project. Use a supplied local

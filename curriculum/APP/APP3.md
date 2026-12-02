@@ -13,17 +13,7 @@
 
 ## Overview
 
-Build secure, independently testable, maintainable **framework-based
-backend services** from a credible requirements and API contract.
-Apply TypeScript, Node's runtime and relational data engineering
-as established by prerequisite courses: define route/framework
-lifecycles, validate and serialize untrusted data, preserve domain
-invariants across adapters and PostgreSQL transactions, establish
-real local authentication and **server-side per-object, per-action,
-per-property and per-tenant authorization**, handle concurrency
-and duplicate requests, integrate bounded asynchronous/dependency
-work, publish versioned consumer contracts, diagnose failures,
-and defend an integrated typed service.
+Build a secure, maintainable framework-based backend service against a credible requirements and API contract. Apply TypeScript, Node and relational data engineering to route lifecycles, validation and serialization. Preserve domain invariants across adapters and PostgreSQL transactions. Verify real local authentication and server-side authorization for each relevant object, action, property and tenant. Handle concurrent and duplicate requests, bounded asynchronous work and dependency failures. Publish versioned consumer contracts, diagnose faults and independently defend the integrated service.
 
 This core course retains its established direct prerequisites
 **APP19, APP21 and APP4**, and assesses the distinctive
@@ -63,20 +53,9 @@ free local HTTP clients and synthetic account/session fixtures
 are enough. Avoid touching shared databases or testing any
 third-party account without permission.
 
-**Actual security properties matter.** Authentication must
-verify a supported credential/session mechanism; a header
-called `user-id` or client-provided `tenant-id` is not an
-authenticated principal. Authorization must be enforced on
-the server for every relevant action, object and property.
-A database RLS policy may add defense in depth but does not
-excuse missing application checks. TypeScript signatures,
-response schemas, CORS, UI hiding and locally passing tests
-do not automatically prove security. Test expired/revoked
-sessions, cross-tenant reads/writes, mass assignment,
-ownership changes, oversized requests and failure paths.
-Local loopback/HTTP testing cannot stand in for production
-HTTPS, CSRF, session storage, secret management and
-multi-instance infrastructure review.
+Verify authentication through a supported credential or session mechanism. Neither a header called `user-id` nor a client-provided `tenant-id` establishes an authenticated principal. Enforce server authorization for every relevant action, object and property. Database RLS can provide defense in depth, but application checks remain necessary. TypeScript signatures, response schemas, CORS, UI hiding and locally passing tests do not establish security on their own.
+
+Test expired or revoked sessions, cross-tenant reads and writes, mass assignment, ownership changes, oversized requests and failure paths. Local loopback/HTTP testing cannot substitute for production HTTPS, CSRF, session storage, secret management or multi-instance infrastructure review.
 
 **Correctness across failure boundaries matters.**
 A database transaction is not atomic with a remote API

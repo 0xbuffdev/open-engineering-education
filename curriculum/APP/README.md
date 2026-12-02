@@ -4,7 +4,7 @@
 
 ## Overview
 
-Application Engineering follows Software Engineering Foundations. Learners trace how the Web works, author accessible documents, and develop JavaScript, TypeScript, browser, Node and database skills. They then integrate frontend and backend services, test their behavior, deploy a real application, investigate failures and defend engineering decisions. Work from one course may become the starting point for another, provided each course's own outcomes are assessed.
+Application Engineering builds on Software Engineering Foundations. You begin by tracing how the Web works, writing accessible documents and learning JavaScript, TypeScript, browser APIs, Node and databases. Later, you integrate the frontend and backend, test the application, deploy it and investigate failures. You can carry work from one course into the next, provided each course's own outcomes are assessed. Throughout the program, you learn to explain and defend your engineering decisions.
 
 ## Prerequisites
 
@@ -35,7 +35,7 @@ Electives provide optional specialization and are **not** prerequisites for the 
 
 ## Courses
 
-The catalog follows a prerequisite-valid study order. Core courses are required for graduation; electives are optional. Each status cell combines a course's classification with its educational readiness label. Durations are planning estimates that need calibration through learner work.
+The catalog lists courses in an order that respects prerequisites. Core courses are required for graduation. Electives are optional. The status column shows classification and educational readiness; durations are provisional until calibrated through learner work.
 
 | Course | Title | Duration | Prerequisites | Kind | Status |
 | --- | --- | --- | --- | --- | --- |
@@ -61,9 +61,9 @@ The catalog follows a prerequisite-valid study order. Core courses are required 
 | [APP15](APP15.md) | TypeScript–Rust Application Interoperability | 14–18 weeks | APP19, APP21, APP6 | `course` | **Elective · draft** |
 | [APP16](APP16.md) | Platform Engineering | 14–18 weeks | APP6, APP7 | `course` | **Elective · draft** |
 
-**Current totals:** 14 core courses (including APP9's project capstone) and 7 optional electives, all `draft`. The electives APP10–APP16 are not required for graduation.
+The program has 14 core courses, including the APP9 capstone project, and seven optional electives (APP10–APP16). All 21 publish OEE `v0.2.0` outcomes, ordered lessons and required assessments, and remain `draft`.
 
-**Current source:** All 21 APP courses publish OEE `v0.2.0` outcomes, ordered lessons and required assessments. Each remains `draft`. APP15 is an optional TypeScript–Rust specialization: it builds on APP19, APP21 and APP6 and expects Rust foundations from SYS2 or equivalent preparation, without requiring SYS enrollment. The catalog and course definitions specify current prerequisites and completion requirements.
+APP15, the TypeScript–Rust specialization, builds on APP19, APP21 and APP6. It expects Rust foundations from SYS2 or equivalent preparation; SYS enrollment is not required. Consult the catalog and course definitions for prerequisites and completion requirements.
 
 ```text
 SEF10 → APP1, APP18, APP4
@@ -94,7 +94,7 @@ The course order respects prerequisites. Independent branches may be studied con
 
 The published core durations add up to **174–228 course-weeks**. Multiplying each core course's duration bounds by its own expected weekly workload bounds and adding the results gives **1730–3200 focused course-hours** if every course is taken in full. The individual course estimates range from 9 to 15 focused hours per week. These totals are provisional estimates, not minimum attendance requirements or validated completion times. Independent branches can overlap; actual effort depends on practice, setup, debugging, assessment and revision. Electives are excluded.
 
-Workload must be calibrated against actual study, experimentation, debugging and summative work, not by counting lessons. Reusing a verified implementation across APP5–APP9 is permitted where later outcomes are independently demonstrated; APP9 remains one independently defended graduation product, not a requirement to resubmit each earlier lab. Outcome evidence, not elapsed weeks or lesson checkboxes, determines completion. Estimates remain provisional until genuine learner evidence supports calibration.
+Calibrate workload using actual study, experiments, debugging and summative work. Lesson counts alone cannot establish the effort involved. You may reuse a verified implementation across APP5–APP9 if you independently demonstrate the later outcomes. APP9 requires one independently defended graduation product without resubmitting each earlier lab. Completion depends on outcome evidence rather than elapsed weeks or checked-off lessons. Estimates remain provisional until learner evidence supports calibration.
 
 ## Optional specializations
 

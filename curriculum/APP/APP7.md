@@ -13,14 +13,7 @@
 
 ## Overview
 
-Take an authenticated, tested full-stack application into an **actually
-running, observable, secure and recoverable deployed environment**.
-Build inspectable immutable application artifacts, supervise processes,
-isolate services and persistent data, expose verified local HTTPS,
-apply declarative infrastructure, promote an approved artifact through
-delivery controls, manage stateful rolling releases, restore a real
-database from an independently verified backup, respond to deployment
-incidents and make responsible cost/security trade-offs.
+Deploy an authenticated, tested full-stack application in a running, observable, secure and recoverable environment. Build inspectable immutable artifacts, supervise processes, isolate services and persistent data, and expose verified local HTTPS. Apply declarative infrastructure and promote an approved artifact through delivery controls. Manage stateful rolling releases, restore a real database from an independently verified backup, investigate deployment incidents and evaluate cost and security trade-offs.
 
 **Direct prerequisites:** [APP5](APP5.md) and [APP6](APP6.md).
 APP5 already owns React/Fastify/PostgreSQL business behavior, identity,
@@ -55,13 +48,7 @@ forwarded header authenticity, cookie rules and direct backend
 reachability. Public DNS/ACME operation is taught conceptually
 and compared honestly against local evidence.
 
-**CI is not CD.** APP6's test gates establish what passed;
-APP7 establishes which *immutable artifact* may be released,
-by whom, under which configuration and with which approval,
-predeployment and rollback safeguards. Untrusted PR code cannot
-borrow protected deployment credentials. Moving image tags,
-cache reuse, sensitive IaC state and installed secrets require
-specific controls and review.
+APP6's CI checks establish which tests passed. APP7 establishes which immutable artifact may be released, who may release it, under what configuration and with which approval, predeployment and rollback safeguards. Untrusted PR code cannot obtain protected deployment credentials. Review controls for moving image tags, cache reuse, sensitive IaC state and installed secrets.
 
 **Database state outlives any release.** A code revert cannot
 reverse a committed write, irreversible schema contraction,

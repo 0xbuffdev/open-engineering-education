@@ -13,16 +13,7 @@
 
 ## Overview
 
-Understand and practice the runtime mechanisms needed to build,
-diagnose and operate a small backend program in Node.js **before
-introducing an application framework**. Beginning with JavaScript
-programming and basic Node/npm developer tooling from
-[APP18](APP18.md), study Node's process and execution model, event
-loop, operating-system I/O, filesystem boundaries, byte encodings,
-streams and backpressure, HTTP/1.1 message handling, resource
-limits, cancellation, error isolation, diagnostics and startup/
-shutdown behavior. End by implementing and defending a local,
-bounded HTTP service using the Node standard library.
+Build, diagnose and operate a small Node.js backend before introducing an application framework. Use the JavaScript and Node/npm foundations from [APP18](APP18.md) to study processes, execution, the event loop, operating-system I/O, filesystem boundaries, byte encodings, streams and backpressure. Learn HTTP/1.1 message handling, resource limits, cancellation, error isolation, diagnostics and startup and shutdown behavior. Finish by implementing and defending a bounded local HTTP service using the Node standard library.
 
 Node.js is an execution **host** for ECMAScript, not a synonym
 for JavaScript or a package manager. Distinguish V8's execution

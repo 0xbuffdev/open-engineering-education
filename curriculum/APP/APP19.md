@@ -13,23 +13,9 @@
 
 ## Overview
 
-Turn JavaScript programming competence into the ability to reason
-precisely about static contracts for maintainable application code.
-Model values and objects, understand TypeScript's structural
-compatibility, use narrowing and discriminated unions, create
-reusable generic APIs, and configure the compiler so the static
-guarantees are demonstrable. Cross the type/runtime boundary
-deliberately: data from JSON or other external sources must be
-validated with actual JavaScript behavior, not merely asserted to
-have a TypeScript type.
+Use JavaScript programming competence to design precise static contracts for maintainable application code. Model values and objects, understand structural compatibility, use narrowing and discriminated unions, and create reusable generic APIs. Configure the compiler to demonstrate its static guarantees. Data from JSON or other external sources still requires runtime validation in JavaScript; a TypeScript assertion alone cannot validate it.
 
-[APP18](APP18.md) already teaches JavaScript semantics, async
-promises, error handling, ES modules, tests and basic Node/npm
-development tooling. APP19 builds on those competencies rather
-than re-teaching them. A learner should be able to explain why
-TypeScript improves developer feedback yet **does not change**
-JavaScript's runtime values, guarantee safe execution, validate
-unknown data, or substitute for testing and review.
+[APP18](APP18.md) teaches JavaScript semantics, promises and asynchronous behavior, error handling, ES modules, tests and basic Node/npm tooling. Apply that knowledge here. Explain how TypeScript improves developer feedback without changing JavaScript runtime values, guaranteeing safe execution, validating unknown data or replacing tests and review.
 
 Use the TypeScript compiler and free local tooling to build a
 small typed library or application slice. Teach selected advanced

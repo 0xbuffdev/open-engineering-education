@@ -13,15 +13,7 @@
 
 ## Overview
 
-Design, build and defend a **single coherent full-stack user
-workflow** across React/browser, authenticated TypeScript/Fastify
-API, domain logic, PostgreSQL, cache, safe private file resources
-and asynchronous work. Start from testable stakeholder
-requirements and trace an operation from user intent through
-service authorization, database commit, external side-effect
-intent and back into an understandable, accessible interface.
-Verify cross-layer state ownership, data integrity, contract
-compatibility, identity isolation, partial failure and recovery.
+Build and defend one full-stack user workflow that integrates a React/browser client, authenticated TypeScript/Fastify API, domain logic, PostgreSQL, cache, private file resources and asynchronous work. Start from testable stakeholder requirements. Trace an operation from user intent through authorization, database commit and external side-effect intent, then back to an accessible interface that explains the result. Verify cross-layer state ownership, integrity, contract compatibility, identity isolation, partial failure and recovery.
 
 APP5 **integrates** existing competencies rather than teaching
 another beginner framework, database or JavaScript language.
@@ -89,16 +81,7 @@ authorization properties of a cloud provider.
 A polling or simple event-stream progress UI must
 refetch authoritative job state after missed events.
 
-**Access, usability and evidence are as important as
-working code.** Model loading/empty/success/pending/
-conflict/forbidden/failed/recovery states. Preserve
-keyboard, focus and status announcements across
-client navigation, retries and logout. Trace one
-failed user journey using real sanitized browser/API/
-database/worker evidence; report unknowns rather
-than invent metrics, participant feedback or
-deployment-grade reliability. All real-person
-feedback requires consent and minimal data capture.
+Model loading, empty, success, pending, conflict, forbidden, failed and recovery states. Preserve keyboard operation, focus and status announcements across navigation, retries and logout. Trace a failed user journey using real, sanitized browser, API, database and worker evidence. Record unknowns without inventing metrics, participant feedback or deployment-grade reliability. Obtain consent and minimize data collection for all real-person feedback.
 
 The 14–18-week duration and weekly workload remain
 provisional planning estimates; fewer editorial lesson

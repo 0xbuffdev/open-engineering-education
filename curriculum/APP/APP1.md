@@ -12,17 +12,9 @@
 
 ## Overview
 
-Understand the mechanisms that make a website reachable, trustworthy as
-a connection, and visible in a browser. Start with connected devices,
-Internet packets, routing, transport, naming, hosting, and HTTP; continue
-through TLS, browser processes, resource discovery, HTML/CSS parsing,
-layout, paint, and composition. Finish by diagnosing unfamiliar failures
-using observable evidence rather than assumptions or memorized labels.
+Trace a website visit from a connected device to visible pixels in a browser. Start with packets, routing, transport, naming, hosting and HTTP. Then examine TLS, browser processes, resource discovery, HTML/CSS parsing, layout, paint and composition. Use observable evidence to diagnose unfamiliar failures.
 
-This is **one connected introductory capability**: trace a Web
-navigation from a device to visible pixels and identify where it can
-fail. The modules divide that journey into coherent learning stages;
-they are not separate specialist courses.
+The modules follow this single introductory capability through its successive stages. Each stage helps identify where a navigation can fail; none is a separate specialist course.
 
 APP1 teaches *how* the Internet and Web work, **not** the systematic
 authoring of HTML/CSS, JavaScript or TypeScript programming, React,
@@ -41,11 +33,7 @@ delegation and TLS certificate validation, must be evaluated using
 domain, hosted account, custom trust root, packet interception,
 administrator access, or external network is required.
 
-The 12–16-week duration is a revised **draft planning estimate**,
-not a rigid learner pace or evidence of course validation. Focused
-lessons develop one primary objective; practical investigations and
-summative assessments are assigned where they actually measure a
-course capability.
+The 12–16-week duration is a provisional planning estimate. It neither fixes the learner's pace nor establishes course validation. Each lesson has a primary objective, and investigations and summative assessments are placed where they measure course capabilities.
 
 ## Learning outcomes
 
