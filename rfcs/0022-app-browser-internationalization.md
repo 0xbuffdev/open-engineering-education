@@ -69,7 +69,7 @@ Split the existing Module 11 lesson 5 because it currently combines
 localization, bidirectionality and motion, and the new implementation
 competency warrants a distinct worked investigation. Replace it with:
 
-5. **Locale, messages and canonical domain values** — Use explicit
+**Lesson 5 — Locale, messages and canonical domain values** — Use explicit
    locale preference and supported-locale fallback; format numbers,
    currency amounts with unchanged currency codes, dates with an explicit
    time-zone policy, and plural-aware complete messages through a small
@@ -77,7 +77,7 @@ competency warrants a distinct worked investigation. Replace it with:
    keep canonical typed values separate from display strings and explain
    why Intl formatting is not a general parser or translator.
 
-6. **Language, direction and inclusive presentation** — Inspect HTML
+**Lesson 6 — Language, direction and inclusive presentation** — Inspect HTML
    lang and dir, mixed-direction text isolation and logical layout,
    long labels and dynamic errors/status. Test keyboard/focus, input
    preservation and text reflow across locale changes, and retain
