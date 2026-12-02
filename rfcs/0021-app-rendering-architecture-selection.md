@@ -1,6 +1,6 @@
 # RFC 0021 — Comparative rendering architecture selection in APP20
 
-- **Status:** `draft`
+- **Status:** `accepted`
 - **Author:** 0xBUFF (proposal prepared for steward review)
 - **Created:** 2026-12-02
 - **Last updated:** 2026-12-02
@@ -250,9 +250,9 @@ depth remain optional specialization or later integration concerns.
 
 ## 10. Decision
 
-- **Decision:** Pending
-- **Decision date:** `pending`
-- **Decision-maker:** OEE steward
-- **Rationale:** Pending
-- **Conditions:** Pending
-- **Implementation pull request:** `pending`
+- **Decision:** Accepted ([recorded steward decision](https://github.com/0xbuffdev/open-engineering-education/pull/332#issuecomment-7339351649))
+- **Decision date:** 2026-12-02
+- **Decision-maker:** OEE steward, through delegated authority
+- **Rationale:** Require a bounded measured comparison using one local view while preserving existing React implementation and advanced elective ownership.
+- **Conditions:** Preserve all existing outcomes and assessment obligations, counts, prerequisites and local accessibility; independent review remains separate. No release, repin or status promotion.
+- **Implementation pull request:** Submitted separately; merge evidence pending.
