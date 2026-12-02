@@ -1,6 +1,6 @@
 # RFC 0020 — Comparative storage-model selection in APP4
 
-- **Status:** `draft`
+- **Status:** `accepted`
 - **Author:** 0xBUFF (proposal prepared for steward review)
 - **Created:** 2026-12-02
 - **Last updated:** 2026-12-02
@@ -106,9 +106,9 @@ Actual incremental effort and consistency of assessor judgments remain unmeasure
 
 ## 10. Decision
 
-- **Decision:** Pending
-- **Decision date:** `pending`
-- **Decision-maker:** OEE steward
-- **Rationale:** Pending public review.
-- **Conditions:** Preserve actual relational mastery, existing assessment obligations and historical evidence.
-- **Implementation pull request:** `pending`
+- **Decision:** Accepted ([recorded steward decision](https://github.com/0xbuffdev/open-engineering-education/pull/330#issuecomment-7338928152))
+- **Decision date:** 2026-12-02
+- **Decision-maker:** OEE steward, through delegated authority
+- **Rationale:** Assess bounded comparative model selection with a shared domain and independent oracle while retaining actual relational engineering.
+- **Conditions:** Preserve actual relational mastery, existing assessment obligations and historical evidence. No release, repin or readiness promotion.
+- **Implementation pull request:** Submitted separately; merge evidence pending.

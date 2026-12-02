@@ -143,6 +143,9 @@ class APPProgramConsistencyTests(unittest.TestCase):
                     ["APP8-AS1", "APP8-AS2", "APP8-AS3", "APP8-AS4",
                      "APP8-AS5", "APP8-AS8", "APP8-AS7"]
                     if code == "APP8" else
+                    ["APP4-AS7", "APP4-AS2", "APP4-AS3", "APP4-AS4",
+                     "APP4-AS5", "APP4-AS6"]
+                    if code == "APP4" else
                     [f"{code}-AS{i}" for i in range(1, len(required) + 1)]
                 )
                 self.assertEqual([aid for aid, _ in required], expected)
@@ -166,6 +169,58 @@ class APPProgramConsistencyTests(unittest.TestCase):
                     self.assertTrue(ids.issubset(known), aid)
                     measured.update(ids)
                 self.assertEqual(measured, known)
+
+    def test_app4_comparative_storage_contract(self):
+        source = read(APP / "APP4.md")
+        blocks = dict(assessments(source, "APP4"))
+        self.assertEqual(list(blocks), [
+            "APP4-AS7", "APP4-AS2", "APP4-AS3", "APP4-AS4",
+            "APP4-AS5", "APP4-AS6",
+        ])
+        self.assertEqual(source.count("APP4-AS1"), 1)
+        self.assertNotIn("AS1–AS5", source)
+        self.assertIn("historical APP4-AS1 with APP4-AS7", source)
+        self.assertIn("missing AS7 or AS2–AS5 evidence", blocks["APP4-AS6"])
+        self.assertIn("two **actual local PostgreSQL sessions**", blocks["APP4-AS4"])
+        self.assertIn("separate clean target", blocks["APP4-AS5"])
+        module = source.split("### Module 2 — ", 1)[1].split(
+            "### Module 3 — ", 1
+        )[0]
+        self.assertIn("- APP4-O13", module)
+        self.assertIn("6. **Choose a data model from the workload**", module)
+        block = blocks["APP4-AS7"]
+        self.assertEqual(
+            re.findall(r"APP4-O\d+", re.search(
+                r"(?m)^  - Outcomes: (.+)$", block
+            ).group(1)),
+            ["APP4-O1", "APP4-O2", "APP4-O3", "APP4-O5", "APP4-O13"],
+        )
+        required = {
+            "Work": (
+                "normalized relational schema", "identity lookup",
+                "relationship query", "time-window question",
+                "relational tables, documents, key-value entries",
+                "nodes/edges and timestamped facts", "actual SQL results",
+                "authoritative data", "authorization, failure and recovery",
+                "No requirement to implement or deploy alternative engines",
+            ),
+            "Criteria": (
+                "independently specified workload and expected results",
+                "invalid/conflicting update", "one contrasting model",
+                "preceding relational criteria", "version-specific engine claims",
+                "A justified relational-only choice can pass",
+            ),
+            "Evidence": (
+                "independent expected-result/invariant table", "actual SQL evidence",
+                "contrasting trace", "label every unexecuted alternative",
+                "No separate summative submission",
+            ),
+        }
+        for name, phrases in required.items():
+            clause = re.search(rf"(?m)^  - {name}: (.+)$", block).group(1)
+            for phrase in phrases:
+                with self.subTest(clause=name, phrase=phrase):
+                    self.assertIn(phrase, clause)
 
     def test_app8_capability_lifecycle_contract(self):
         source = read(APP / "APP8.md")
