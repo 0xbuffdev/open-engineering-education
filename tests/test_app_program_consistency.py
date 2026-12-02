@@ -201,10 +201,11 @@ class APPProgramConsistencyTests(unittest.TestCase):
         module_text = source.split("## Modules", 1)[1].split(
             "## Completion requirements", 1
         )[0]
-        self.assertEqual(len(re.findall(r"(?m)^\d+\. ", module_text)), 95)
+        self.assertEqual(len(re.findall(r"(?m)^\d+\. ", module_text)), 96)
         for number, title in (
             (3, "5. **Forwarding, segmentation and application trust**"),
-            (12, "6. **Compare programmable networks, transport and edge placement**"),
+            (12, "6. **Programmable forwarding and rule failure**"),
+            (12, "7. **Compare transport and edge placement**"),
         ):
             module = module_text.split(f"### Module {number} — ", 1)[1].split(
                 f"### Module {number + 1} — ", 1
@@ -387,13 +388,14 @@ class APPProgramConsistencyTests(unittest.TestCase):
         module_text = source.split("## Modules", 1)[1].split(
             "## Completion requirements", 1
         )[0]
-        self.assertEqual(len(re.findall(r"(?m)^\d+\. ", module_text)), 68)
+        self.assertEqual(len(re.findall(r"(?m)^\d+\. ", module_text)), 69)
         module = source.split("### Module 11 — ", 1)[1].split(
             "### Module 12 — ", 1
         )[0]
         self.assertIn("- APP2-O15", module.split("#### Lessons")[0])
-        self.assertIn("5. **Locale, messages and canonical domain values**", module)
-        self.assertIn("6. **Language, direction and inclusive presentation**", module)
+        self.assertIn("5. **Locale choice and canonical values**", module)
+        self.assertIn("6. **Plural-aware messages**", module)
+        self.assertIn("7. **Language, direction and inclusive presentation**", module)
         self.assertIn("reduced-motion/contrast preferences", module)
         self.assertEqual(
             prerequisite_codes(metadata(source, "Prerequisites")),
@@ -461,7 +463,8 @@ class APPProgramConsistencyTests(unittest.TestCase):
             "### Module 3 — ", 1
         )[0]
         self.assertIn("- APP4-O13", module)
-        self.assertIn("6. **Choose a data model from the workload**", module)
+        self.assertIn("6. **Represent one workload in different data models**", module)
+        self.assertIn("7. **Choose a data model from the workload**", module)
         block = blocks["APP4-AS7"]
         self.assertEqual(
             re.findall(r"APP4-O\d+", re.search(
@@ -511,7 +514,7 @@ class APPProgramConsistencyTests(unittest.TestCase):
         module_text = source.split("## Modules", 1)[1].split(
             "## Completion requirements", 1
         )[0]
-        self.assertEqual(len(re.findall(r"(?m)^\d+\. ", module_text)), 76)
+        self.assertEqual(len(re.findall(r"(?m)^\d+\. ", module_text)), 77)
         for number in (1, 12):
             module = source.split(f"### Module {number} — ", 1)[1].split(
                 f"### Module {number + 1} — ", 1
@@ -592,7 +595,11 @@ class APPProgramConsistencyTests(unittest.TestCase):
                         module.index("Build, adopt or combine"))
         self.assertLess(module.index("Build, adopt or combine"),
                         module.index("Sensitivity Table"))
-        self.assertEqual(len(re.findall(r"(?m)^\d+\. ", module)), 7)
+        self.assertEqual(len(re.findall(r"(?m)^\d+\. ", module)), 8)
+        self.assertLess(module.index("Build, adopt or combine"),
+                        module.index("Capability failure, replacement and retirement"))
+        self.assertLess(module.index("Capability failure, replacement and retirement"),
+                        module.index("Sensitivity Table"))
         self.assertIn("APP8-O14", module)
 
     def test_app8_capability_lifecycle_evidence_is_required(self):
@@ -628,6 +635,25 @@ class APPProgramConsistencyTests(unittest.TestCase):
             for phrase in phrases:
                 with self.subTest(clause=name, removed=phrase):
                     self.assertIn(phrase, missing(clause.replace(phrase, ""), phrases))
+
+    def test_mobile_bridge_and_rendering_instructional_order(self):
+        mobile = read(APP / "APP13.md").split(
+            "### Module 1 — ", 1
+        )[1].split("### Module 2 — ", 1)[0]
+        for number, title in enumerate((
+            "Bridge: semantic web controls",
+            "Bridge: responsive layout",
+            "Bridge: typed DOM interactions",
+            "Bridge: asynchronous API feedback",
+        ), 7):
+            self.assertIn(f"{number}. **{title}**", mobile)
+        self.assertIn("not a separate required submission", mobile)
+        react = read(APP / "APP20.md").split(
+            "### Module 12 — ", 1
+        )[1].split("### Module 13 — ", 1)[0]
+        self.assertIn("6. **Before/After Correctness and Accessibility**", react)
+        self.assertIn("7. **Rendering Architecture and Activation Trade-offs**", react)
+        self.assertIn("not a separate full-stack application", react)
 
     def test_capstone_entry_is_separate_from_graduation_evidence(self):
         required_core = {

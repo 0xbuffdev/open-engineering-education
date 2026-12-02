@@ -423,7 +423,9 @@ summative assessment below explicitly includes their evidence.
 
 5. **Memoization, React Compiler and Measured Alternatives** — Compare memo/useMemo/useCallback, context splitting and simpler workload reduction only for an observed bottleneck; React Compiler 1.0+ may automatically memoize in configured builds, so verify **whether it actually ran** rather than claiming manual memoization is always necessary.
 
-6. **Before/After Correctness, Accessibility and Trade-off Defense** — Inspect variation and test whether the improvement preserves data, focus, navigation and failure recovery. Explain CSR/SSR/hydration/RSC ownership. Work through one local view served as static, client-rendered and request-time HTML, using the same browser/build conditions; distinguish visible content from usable interaction, compare transfer and repeated timings, and diagnose a hydration mismatch or script delay. Use the small AS7 fixture, not a separate full-stack application or specialist performance laboratory.
+6. **Before/After Correctness and Accessibility** — Inspect variation in the measured improvement and test whether it preserves data, focus, navigation and failure recovery.
+
+7. **Rendering Architecture and Activation Trade-offs** — Explain CSR/SSR/hydration/RSC ownership. Work through one local view served as static, client-rendered and request-time HTML using the same browser/build conditions; distinguish visible content from usable interaction, compare transfer and repeated timings, and diagnose a hydration mismatch or script delay. Use the small AS7 fixture, not a separate full-stack application or specialist performance laboratory.
 
 *Optional practice — Performance Repair:* Fix a measured unnecessary render or expensive operation and defend the change with trace, correctness and accessibility evidence.
 
