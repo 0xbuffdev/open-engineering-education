@@ -3,7 +3,7 @@
 
 # Open Engineering Education (OEE)
 
-[![Sponsor on GitHub](https://img.shields.io/badge/Sponsor-GitHub%20Sponsors-ea4aaa?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/0xbuffdev)
+[![Sponsor on GitHub](https://img.shields.io/badge/Sponsor-GitHub%20Sponsors-ea4aaa?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/christophersesugh)
 
 Open Engineering Education (OEE) is a free, public specification and curriculum for learning software engineering through practical work. Every course explains what a learner should understand or build, how that work will be assessed, and what evidence they need to keep.
 
@@ -83,4 +83,4 @@ The specification and curriculum are licensed under [CC BY 4.0](LICENSE). Covere
 
 ## Support OEE
 
-OEE's specification and curriculum are free to use. If you find them useful, you can help fund curriculum research, assessment development, accessibility improvements and ongoing maintenance through [GitHub Sponsors](https://github.com/sponsors/0xbuffdev). Sponsorship is voluntary and is not required to study or contribute.
+OEE's specification and curriculum are free to use. If you find them useful, you can help fund curriculum research, assessment development, accessibility improvements and ongoing maintenance through [GitHub Sponsors](https://github.com/sponsors/christophersesugh). Sponsorship is voluntary and is not required to study or contribute.
