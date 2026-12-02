@@ -152,6 +152,9 @@ class APPProgramConsistencyTests(unittest.TestCase):
                     ["APP2-AS1", "APP2-AS2", "APP2-AS3", "APP2-AS7",
                      "APP2-AS5", "APP2-AS6"]
                     if code == "APP2" else
+                    ["APP16-AS1", "APP16-AS2", "APP16-AS3", "APP16-AS4",
+                     "APP16-AS8", "APP16-AS6", "APP16-AS7"]
+                    if code == "APP16" else
                     [f"{code}-AS{i}" for i in range(1, len(required) + 1)]
                 )
                 self.assertEqual([aid for aid, _ in required], expected)
@@ -175,6 +178,97 @@ class APPProgramConsistencyTests(unittest.TestCase):
                     self.assertTrue(ids.issubset(known), aid)
                     measured.update(ids)
                 self.assertEqual(measured, known)
+
+    def test_app16_bounded_autoscaling_contract(self):
+        source = read(APP / "APP16.md")
+        blocks = dict(assessments(source, "APP16"))
+        self.assertEqual(list(blocks), [
+            "APP16-AS1", "APP16-AS2", "APP16-AS3", "APP16-AS4",
+            "APP16-AS8", "APP16-AS6", "APP16-AS7",
+        ])
+        self.assertEqual(source.count("APP16-AS5"), 1)
+        self.assertIn("historical APP16-AS5 with APP16-AS8", source)
+        self.assertNotIn("AS1–AS6", source)
+        self.assertIn(
+            "APP16-AS1–AS4, APP16-AS8 and APP16-AS6",
+            blocks["APP16-AS7"],
+        )
+        self.assertEqual(len(re.findall(r"(?m)^### Module \d+ — ", source)), 11)
+        module_text = source.split("## Modules", 1)[1].split(
+            "## Completion requirements", 1
+        )[0]
+        self.assertEqual(len(re.findall(r"(?m)^\d+\. ", module_text)), 83)
+        for number, title in (
+            (5, "7. **Bounded capacity policy and ownership**"),
+            (8, "8. **Observe, reconcile and recover an autoscaling loop**"),
+        ):
+            module = module_text.split(f"### Module {number} — ", 1)[1].split(
+                f"### Module {number + 1} — ", 1
+            )[0]
+            self.assertIn("- APP16-O18", module.split("#### Lessons")[0])
+            self.assertIn(title, module)
+        self.assertEqual(
+            prerequisite_codes(metadata(source, "Prerequisites")),
+            ["APP6", "APP7"],
+        )
+        self.assertEqual(metadata(source, "Classification"), f"{TICK}elective{TICK}")
+        block = blocks["APP16-AS8"]
+        self.assertEqual(
+            re.findall(r"APP16-O\d+", re.search(
+                r"(?m)^  - \*\*Outcomes:\*\* (.+)$", block
+            ).group(1)),
+            ["APP16-O6", "APP16-O7", "APP16-O8", "APP16-O13", "APP16-O18"],
+        )
+        required = {
+            "Work": (
+                "eligible truly usable service requests",
+                "failed scoped finalizer/cleanup",
+                "app-health failure", "operator runbook",
+                "independently specified expected task results",
+                "same immutable tested service artifact",
+                "pending starts and draining instances",
+                "actual demand/pressure signal", "sample time and validity",
+                "maximum change rate", "stabilization window",
+                "total resource/connection allowance", "pause/manual override",
+                "actual execution boundary", "revoked or stale policy updates",
+                "recreate a retired service", "real ready-service probes",
+                "bound draining/termination", "stale/missing/invalid samples",
+                "actual resource effect but before status update",
+                "automatic scale-up and scale-down",
+                "unsafe scale-down or unbounded scale-up",
+                "without duplicate replicas or cross-consumer changes",
+                "in-flight request during scale-down",
+                "failing-before/passing-after autoscaling regression",
+                "original distinct platform fault and failed finalizer",
+                "same bounded arrival schedule", "repeated runs and variation",
+                "resource-hours or instance-seconds",
+                "fixed capacity may be the better operational choice",
+            ),
+            "Criteria": (
+                "Crash or failed cleanup cannot silently abandon or duplicate resources",
+                "never claims measured organization/production uptime",
+                "not just a predicted count", "readiness/draining",
+                "unchanged other-consumer resources", "no duplicates after restart",
+                "current authorization or resource limits",
+                "compared under matched conditions", "shared bottlenecks",
+                "All preceding platform incident, SLO, fault, cleanup and runbook",
+            ),
+            "Evidence": (
+                "actual killed worker/cleanup inventory",
+                "versioned autoscaling policy/controller",
+                "independent expected-result and resource/authority limits",
+                "metric/desired/ready/draining and actual inventory traces",
+                "matched fixed/automatic run results",
+                "stale/missing signal and restart/override/retirement regression",
+                "both-consumer isolation and resource-time calculation",
+                "operator pause/recovery path", "No separate summative submission",
+            ),
+        }
+        for name, phrases in required.items():
+            clause = re.search(rf"(?m)^  - \*\*{name}:\*\* (.+)$", block).group(1)
+            for phrase in phrases:
+                with self.subTest(clause=name, phrase=phrase):
+                    self.assertIn(phrase, clause)
 
     def test_app2_internationalization_contract(self):
         source = read(APP / "APP2.md")

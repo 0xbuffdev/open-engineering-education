@@ -1,6 +1,6 @@
 # RFC 0023 — Bounded platform autoscaling in APP16
 
-- **Status:** `draft`
+- **Status:** `accepted`
 - **Author:** 0xBUFF (proposal prepared for steward review)
 - **Created:** 2026-12-02
 - **Last updated:** 2026-12-02
@@ -303,9 +303,9 @@ SYS or APP prerequisite is adopted.
 
 ## 10. Decision
 
-- **Decision:** Pending
-- **Decision date:** `pending`
-- **Decision-maker:** OEE steward
-- **Rationale:** Pending
-- **Conditions:** Pending
-- **Implementation pull request:** `pending`
+- **Decision:** Accepted ([recorded steward decision](https://github.com/0xbuffdev/open-engineering-education/pull/337#issuecomment-7340540312))
+- **Decision date:** 2026-12-02
+- **Decision-maker:** OEE steward, through delegated authority
+- **Rationale:** Establish actual bounded local metric-driven autoscaling within the existing elective platform reconciler while retaining original incident obligations and APP core boundaries.
+- **Conditions:** Preserve original outcomes and assessment obligations, elective prerequisites, local access and safety; independent learner/reviewer and academic feasibility remain separate. No release, repin or status promotion.
+- **Implementation pull request:** Submitted separately; merge evidence pending.
