@@ -83,6 +83,7 @@ class APPCatalogTests(unittest.TestCase):
         self.root = Path(self.temp.name)
         shutil.copytree(ROOT / "curriculum", self.root / "curriculum")
         shutil.copytree(ROOT / "spec", self.root / "spec")
+        shutil.copytree(ROOT / "rfcs", self.root / "rfcs")
         self.app.ROOT = self.root
         self.app.APP = self.root / "curriculum" / "APP"
         self.catalog = self.app.APP / "README.md"
@@ -144,6 +145,17 @@ class APPCatalogTests(unittest.TestCase):
     def test_current_catalog_passes(self):
         status, errors = self.check()
         self.assertEqual(status, 0, errors)
+
+    def test_missing_linked_rfc_still_fails(self):
+        target = self.root / "rfcs" / "0019-app-capability-lifecycle-decisions.md"
+        self.assertTrue(target.is_file())
+        target.unlink()
+        status, errors = self.check()
+        self.assertNotEqual(status, 0)
+        self.assertIn(
+            "APP8: broken internal link ../../rfcs/0019-app-capability-lifecycle-decisions.md",
+            errors,
+        )
 
     def test_app17_is_core_immediately_after_app1_and_versioned(self):
         entries, errors = read_app_catalog(self.catalog)
