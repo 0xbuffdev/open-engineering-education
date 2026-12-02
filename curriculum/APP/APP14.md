@@ -381,11 +381,13 @@ Trust is hop-specific: do not accept client-supplied `Forwarded`, `X-Forwarded-F
 
 5. **Two-region stale public cache and mutable truth** — Trace hypothetical POP invalidation differences against one authoritative revision; do not mislabel eventual propagation as tested globally linearizable data.
 
-6. **Compare programmable networks, transport and edge placement** — Trace control-plane intent, versioned forwarding rules and observed data-plane behavior in a small SDN-style model; compare a static configuration, controlled rule update and failure. Relate multiplexed transports and edge placement to latency, failure, security and interoperability, keeping the mechanisms distinct. Use the same gateway task and evidence; no deployed SDN fabric or public CDN is required.
+6. **Programmable forwarding and rule failure** — Trace control-plane intent, versioned forwarding rules and observed data-plane behavior in a small SDN-style model; compare a static configuration, controlled rule update and failure.
 
-7. **Cost, portability and provider-failure comparison** — Estimate CDN/edge versus local proxy on illustrated egress, requests, runbooks, dependencies and outage recovery; keep provider-specific unknowns visible.
+7. **Compare transport and edge placement** — Relate multiplexed transports and edge placement to latency, failure, security and interoperability, keeping the mechanisms distinct from programmable forwarding. Use the same gateway task and evidence; no deployed SDN fabric or public CDN is required.
 
-8. **Unsupported global claims and revisit trigger** — Distinguish measured one-host latency from modeled POP time, regional compliance, managed WAF and global reliability; define evidence that would justify deployment later.
+8. **Cost, portability and provider-failure comparison** — Estimate CDN/edge versus local proxy on illustrated egress, requests, runbooks, dependencies and outage recovery; keep provider-specific unknowns visible.
+
+9. **Unsupported global claims and revisit trigger** — Distinguish measured one-host latency from modeled POP time, regional compliance, managed WAF and global reliability; define evidence that would justify deployment later.
 
 *Optional practice — placement decision:* Reject an edge feature whose measured benefit does not exceed its complexity and security cost.
 

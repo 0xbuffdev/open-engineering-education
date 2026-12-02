@@ -526,9 +526,11 @@ separately judged evidence without repeated submissions.
 
 5. **Engineering, Availability and Support Burden** — Compare fault-domain isolation, idle/redundant capacity, deploy/recovery complexity, on-call/operating effort and additional code/tests—not just instance bills.
 
-6. **Build, adopt or combine: capability selection and exit** — Compare an internally implemented capability with a reusable library, component or supplier option against the same workload and interface. Account for acquisition, integration, maintenance and transition effort over a stated horizon; identify data and access boundaries, ownership, licensing/support evidence, failure response and a realistic replacement or retirement condition. Distinguish actual observations from sourced facts and estimates. Apply the existing cost-sensitivity and migration concepts, not a separate procurement project.
+6. **Build, adopt or combine: capability selection** — Compare an internally implemented capability with a reusable library, component or supplier option against the same workload and interface. Account for acquisition, integration and maintenance effort over a stated horizon; identify data and access boundaries, ownership and licensing/support evidence. Distinguish actual observations from sourced facts and estimates.
 
-7. **Sensitivity Table, Pareto Trade-Off and Decision** — Vary arrival skew, data growth, burst, failure and pricing assumptions; compare both designs' task success/p95/errors/privacy/maintenance and identify where a simpler solution dominates.
+7. **Capability failure, replacement and retirement** — For the same comparison, examine failure response, transition effort and a realistic replacement or retirement condition, applying the existing cost-sensitivity and migration concepts. Keep observations, sourced facts and estimates distinct. This is not a separate procurement project.
+
+8. **Sensitivity Table, Pareto Trade-Off and Decision** — Vary arrival skew, data growth, burst, failure and pricing assumptions; compare both designs' task success/p95/errors/privacy/maintenance and identify where a simpler solution dominates.
 
 *Optional practice — complexity rejection:* Argue against an unjustified shared message broker or microservice based on measured scale, privacy and operational overhead.
 

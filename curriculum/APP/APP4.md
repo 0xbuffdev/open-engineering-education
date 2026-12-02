@@ -139,7 +139,9 @@ graduation obligations.
 
 5. **Missingness, Lifecycle and Domain Meaning** — Explain nullable/optional relationships with a data dictionary of units, field meaning, ownership and lifecycle, and test PostgreSQL NULL effects on uniqueness, predicates and referential links against actual domain rules.
 
-6. **Choose a data model from the workload** — Represent the same small domain as relations, documents, key-value entries, nodes/edges and timestamped events or measurements. Compare identity, relationship/query shape, update boundaries, constraint enforcement, duplication, consistency and recovery using independently predicted results. Distinguish a logical representation from an engine's actual guarantees; explain when a relational design remains sufficient and when another model might help. No alternative server installation or separate application is required.
+6. **Represent one workload in different data models** — Represent the same small domain as relations, documents, key-value entries, nodes/edges and timestamped events or measurements. Predict identity, relationship/query shape and update behavior independently, including relevant duplication.
+
+7. **Choose a data model from the workload** — Compare the representations against the predicted results, update boundaries, constraint enforcement, consistency and recovery needs. Distinguish a logical representation from an engine's actual guarantees; explain when a relational design remains sufficient and when another model might help. No alternative server installation or separate application is required.
 
 *Optional practice — Schema Review:* Compare two designs against a counterexample dataset and demonstrate which one preserves stated identities and modification invariants.
 
