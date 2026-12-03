@@ -337,4 +337,4 @@ decisions; no broad network engineering credential is implied.
 - **Decision-maker:** OEE steward, through delegated authority
 - **Rationale:** Establish distinct bounded service-path diagnostic evidence while reusing SEF7 preparation and preserving the real SYS4 reactor and SEC specialist boundaries.
 - **Conditions:** Retain existing outcomes, assessment obligations, prerequisites and free local access; independent academic, fixture/resource and learner/reviewer validation remain separate. No release, repin or status promotion.
-- **Implementation pull request:** Submitted separately; merge evidence pending.
+- **Implementation pull request:** [#347](https://github.com/0xbuffdev/open-engineering-education/pull/347), merged at `e1906045381cfa10943c4f8943eced1683349c4a`. Applicable hosted and independent learner validation remain separate.
