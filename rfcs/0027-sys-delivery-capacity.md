@@ -1,6 +1,6 @@
 # RFC 0027 — Evidence-based delivery-model and capacity decisions in SYS8
 
-- **Status:** `draft`
+- **Status:** `accepted`
 - **Author:** 0xBUFF (proposal prepared for steward review)
 - **Created:** 2026-12-03
 - **Last updated:** 2026-12-03
@@ -347,9 +347,9 @@ of commercial cloud or service-management certification.
 
 ## 10. Decision
 
-- **Decision:** Pending
-- **Decision date:** pending
-- **Decision-maker:** OEE steward
-- **Rationale:** pending
-- **Conditions:** pending
-- **Implementation pull request:** pending
+- **Decision:** Accepted ([recorded steward decision](https://github.com/0xbuffdev/open-engineering-education/pull/348#issuecomment-7366464903))
+- **Decision date:** 2026-12-03
+- **Decision-maker:** OEE steward, through delegated authority
+- **Rationale:** Establish bounded delivery-model evaluation from measured local capacity and independently checked cost sensitivity, preserving actual SYS operation and APP specialist responsibilities.
+- **Conditions:** Retain all original outcomes and assessment obligations, prerequisites and free local access; no hosted deployment or controller required. Independent academic, resource and learner/reviewer validation remain separate. No release, repin or status promotion.
+- **Implementation pull request:** Submitted separately; merge evidence pending.

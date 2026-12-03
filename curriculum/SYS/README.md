@@ -45,7 +45,7 @@ Each capability is assessed in its owning course. The table points to the requir
 | Crash-recoverable local storage and integrity | [SYS5](SYS5.md) | Durable format, WAL/replay, indexed segments/compaction, measured Rust engine and recovery defense (`SYS5-AS1`–`SYS5-AS5`) |
 | Replication, consistency and partition/recovery safety | [SYS6](SYS6.md) | Client histories, log/election safety, three-node Rust service, adversarial checking and replication study (`SYS6-AS1`–`SYS6-AS6`) |
 | Scientific performance diagnosis and observability | [SYS7](SYS7.md) | Controlled loads, CPU/wait profiles, bounded signals, optimization decision and unseen incident (`SYS7-AS1`–`SYS7-AS5`) |
-| Capacity, SLOs, safe operations and release judgment | [SYS8](SYS8.md) | Architecture, capacity/recovery model, secure lifecycle, independent readiness review and changed-constraint defense (`SYS8-AS1`–`SYS8-AS5`) |
+| Capacity, delivery-model decisions, SLOs, safe operations and release judgment | [SYS8](SYS8.md) | Architecture and delivery-model decision (`SYS8-AS6`), capacity/recovery model, secure lifecycle, independent readiness review and changed-constraint defense (`SYS8-AS2`–`SYS8-AS5`) |
 | Independent cumulative systems integration and graduation defense | [SYS9](SYS9.md) | Separate admission decision, one Rust capstone, failure/capacity work, operator handoff and unfamiliar individual defense (`SYS9-AS1`–`SYS9-AS6`) |
 
 SYS9 evaluates integration and transfer on one cumulative Rust project. Completing it does not establish missing evidence from an earlier course.
@@ -90,7 +90,7 @@ SYS1–SYS8 + SYS10 → SYS9
 - **Machine, Rust and OS internals (SYS1, SYS2, SYS10):** SYS1 develops ISA/ABI, archive/shared-library resolution and diagnosis, cache/TLB models and machine evidence beyond SEF. SYS2 is the first *fully taught and assessed Rust foundation*, covering Cargo, ownership, fallible APIs, C/Rust comparisons and multi-child Linux supervision. SYS10 owns kernel traps, scheduling, paging, filesystem/device pathways, protection and virtualization before SYS3 introduces advanced concurrency. Stable IDs indicate course identity rather than study order. No early course silently assumes Rust or kernel internals.
 - **Parallel specialist branches (SYS3–SYS5):** SYS3 owns threads, memory ordering, synchronization and progress; SYS4 advances from SEF7 network foundations and loopback exercises to service-path diagnosis, scalable multi-client protocols and load control; SYS5 owns persistent formats, WAL ordering, indexing, compaction and crash state. SYS4 and SYS5 may proceed in parallel after SYS3.
 - **Distributed correctness and performance (SYS6–SYS7):** SYS6 combines networking and storage into bounded replicated systems, client histories, fault models, log safety and recovery. SYS7 is separately available after SYS3/SYS4, measuring real bottlenecks and invalidating performance hypotheses rather than merely optimizing for a score.
-- **Production and cumulative defense (SYS8–SYS9):** SYS8 translates known reliability and measurement models into capacity decisions, service operations, release/rollback and incident readiness. SYS9 integrates relevant prior depth in one justified system; it does not demand a feature checklist reproducing every predecessor's final assessment.
+- **Production and cumulative defense (SYS8–SYS9):** SYS8 translates known reliability and measurement models into capacity and delivery-model decisions, service operations, release/rollback and incident readiness. SYS9 integrates relevant prior depth in one justified system; it does not demand a feature checklist reproducing every predecessor's final assessment.
 
 Cross-cutting reasoning about security, privacy, accessibility, responsible experimentation and operational safety appears wherever it changes engineering correctness. SYS does not claim to replace a specialist SEC program or APP's application-product specialization.
 
@@ -98,7 +98,7 @@ Cross-cutting reasoning about security, privacy, accessibility, responsible expe
 
 Adding the published durations gives **148–192 course-weeks**, or approximately **1,480–2,880 focused hours** at 10–15 hours a week. These totals estimate work, not calendar time to graduation. SYS4 and SYS5 can run in parallel after SYS3, and SYS7 can begin after SYS3 and SYS4. SYS6 requires SYS4 and SYS5; SYS8 requires SYS6 and SYS7. Projects, debugging and reviewer feedback may take longer than the estimates. Future revisions should use real learner timing evidence.
 
-The ten courses publish **133 learning outcomes and 51 required summative assessments**. Work may reuse an implementation when each outcome receives an independent assessment decision. Individual course files define the actual Work, Criteria and Evidence.
+The ten courses publish **134 learning outcomes and 51 required summative assessments**. Work may reuse an implementation when each outcome receives an independent assessment decision. Individual course files define the actual Work, Criteria and Evidence.
 
 ## Format, readiness and independent study
 

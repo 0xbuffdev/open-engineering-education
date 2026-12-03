@@ -137,6 +137,8 @@ class SYSProgramConsistencyTests(unittest.TestCase):
                      if code == "SYS1" else
                      ["SYS4-AS6", "SYS4-AS2", "SYS4-AS3", "SYS4-AS4", "SYS4-AS5"]
                      if code == "SYS4" else
+                     ["SYS8-AS6", "SYS8-AS2", "SYS8-AS3", "SYS8-AS4", "SYS8-AS5"]
+                     if code == "SYS8" else
                      [f"{code}-AS{i}" for i in range(1, len(assessments) + 1)]),
                 )
                 covered = set()
@@ -257,7 +259,7 @@ class SYSProgramConsistencyTests(unittest.TestCase):
                 with self.subTest(field=field, phrase=phrase):
                     self.assertIn(phrase, clause)
         catalog = read(CATALOG)
-        self.assertIn("133 learning outcomes and 51 required summative assessments", catalog)
+        self.assertIn("134 learning outcomes and 51 required summative assessments", catalog)
         self.assertIn("Machine/ABI and linking trace (`SYS1-AS5`)", catalog)
         self.assertNotIn("SYS1-AS1", catalog)
 
@@ -359,9 +361,121 @@ class SYSProgramConsistencyTests(unittest.TestCase):
                 with self.subTest(field=field, phrase=phrase):
                     self.assertIn(phrase, clause)
         catalog = read(CATALOG)
-        self.assertIn("133 learning outcomes and 51 required summative assessments", catalog)
+        self.assertIn("134 learning outcomes and 51 required summative assessments", catalog)
         self.assertIn("DNS/route/socket/identity diagnosis (`SYS4-AS6`)", catalog)
         self.assertNotIn("SYS4-AS1", catalog)
+
+    def test_sys8_delivery_model_capacity_and_assessment_successor(self):
+        source = read(SYS / "SYS8.md")
+        blocks = dict(assessment_blocks(source, "SYS8"))
+        self.assertEqual(list(blocks), [
+            "SYS8-AS6", "SYS8-AS2", "SYS8-AS3", "SYS8-AS4", "SYS8-AS5",
+        ])
+        self.assertEqual(source.count("SYS8-AS1"), 1)
+        self.assertIn("replaces historical SYS8-AS1 with SYS8-AS6", source)
+        self.assertIn("Current completion requires AS2–AS6", source)
+        self.assertIn("according to AS6's contract", blocks["SYS8-AS2"])
+        self.assertIn("SYS8-O2/O3/O5/O6/O9/O10/O11/O13 remain independently mandatory",
+                      blocks["SYS8-AS5"])
+        self.assertIn("under AS2–AS4 and AS6", blocks["SYS8-AS5"])
+        self.assertIn("**Five required summative evaluations establish SYS8-O1–SYS8-O13.**",
+                      source)
+        self.assertEqual(metadata(source, "Duration"), "12–16 weeks")
+        self.assertEqual(metadata(source, "Prerequisites"),
+                         "[SYS6](SYS6.md), [SYS7](SYS7.md)")
+        self.assertIn("no APP7 or APP16 credit, cloud login or provider deployment is required",
+                      source)
+        module_text = source.split("\n## Modules\n", 1)[1].split(
+            "\n## Completion requirements\n", 1
+        )[0]
+        self.assertEqual(len(re.findall(r"(?m)^### Module \d+ — ", module_text)), 9)
+        self.assertEqual(len(re.findall(r"(?m)^\d+\. ", module_text)), 61)
+        for number, lesson_title in (
+            (2, "2. **Delivery models and responsibility boundaries**"),
+            (3, "5. **Saturation and autoscaling limits**"),
+            (8, "2. **Compare delivery cost and decision sensitivity**"),
+        ):
+            module = module_text.split(f"### Module {number} — ", 1)[1].split(
+                f"### Module {number + 1} — ", 1
+            )[0]
+            self.assertIn("- SYS8-O13", module.split("#### Lessons")[0])
+            self.assertIn(lesson_title, module)
+        block = blocks["SYS8-AS6"]
+        self.assertEqual(
+            re.findall(r"SYS8-O\d+", re.search(
+                r"(?m)^  - \*\*Outcomes:\*\* (.+)$", block
+            ).group(1)),
+            ["SYS8-O1", "SYS8-O2", "SYS8-O3", "SYS8-O4", "SYS8-O10", "SYS8-O13"],
+        )
+        required = {
+            "Work": (
+                "at least two viable component architectures",
+                "SLI numerator/denominator", "consistency/durability constraints",
+                "bad and missing requests",
+                "VM-hosted, container-packaged, managed-service and serverless",
+                "overlapping rather than mutually exclusive",
+                "at least two feasible delivery alternatives",
+                "responsibility matrix", "network and identity boundaries",
+                "data custody/backup/restore", "capacity/quota",
+                "version/date-labeled genuine provider documentation",
+                "two actual local service configurations with matched useful work",
+                "independently specified expected results",
+                "SYS7 repeated-trial discipline",
+                "offered/admitted/completed/refused/error accounting",
+                "Never treat two local processes as independent cloud hosts",
+                "fixed capacity, vertical changes",
+                "desired versus ready capacity, finite maximum",
+                "shared resource bottleneck",
+                "additional workers do not increase safe capacity",
+                "Preserve the original state and quorum safety contract",
+                "not actual automatic reconciliation",
+                "illustrative common-period total cost",
+                "persistent storage/backup, data transfer, observability and operator effort",
+                "Independently calculate or cross-check",
+                "recompute the capacity, cost and responsibility consequences",
+                "No fabricated measurements, live vendor quotations or deployment claims",
+                "revisit the delivery decision after AS2 measurements are available",
+                "Iteration does not waive either assessment",
+                "No separate summative submission",
+            ),
+            "Criteria": (
+                "SLI never hides rejected or timed-out eligible requests",
+                "shared-failure domains",
+                "SYS6 safety guarantees and SYS7 offered-load evidence",
+                "at least two feasible alternatives and explicit rejection",
+                "rather than assuming managed infrastructure transfers all responsibility",
+                "Actual matched local observations and independent useful-work checks",
+                "hypothetical provider limits, costs, modeled scaling and untested availability",
+                "startup and ready capacity, saturation, shared bottlenecks",
+                "stateful and quorum safety is not weakened",
+                "consistent workload and budget assumptions",
+                "changed-constraint calculation",
+                "No inference of hosted deployment, cloud certification, implemented autoscaling or commercial SLA",
+            ),
+            "Evidence": (
+                "Public requirements and SLI/SLO grammar",
+                "error-budget arithmetic", "two-option decision matrix",
+                "four-arrangement comparison and responsibility matrix",
+                "raw matched local configuration observations or exact predecessor evidence references",
+                "independent correctness and capacity expectations",
+                "ready-capacity and bottleneck cases",
+                "cost units/rates/unknowns and independent calculation",
+                "changed-constraint results and the final decision rationale",
+                "Link relevant AS2 evidence",
+                "local measurements, supplied facts, estimates and untested provider behavior",
+            ),
+        }
+        for field, phrases in required.items():
+            clause = re.search(
+                rf"(?m)^  - \*\*{field}:\*\* (.+)$", block
+            ).group(1)
+            for phrase in phrases:
+                with self.subTest(field=field, phrase=phrase):
+                    self.assertIn(phrase, clause)
+        catalog = read(CATALOG)
+        self.assertIn("134 learning outcomes and 51 required summative assessments", catalog)
+        self.assertIn("Architecture and delivery-model decision (`SYS8-AS6`)", catalog)
+        self.assertNotIn("SYS8-AS1", catalog)
 
     def test_capstone_admission_and_graduation_are_independent(self):
         source = read(SYS / "SYS9.md")
