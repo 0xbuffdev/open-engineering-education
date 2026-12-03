@@ -4,9 +4,9 @@
 
 ## Overview
 
-AI Engineering develops the ability to design, build, evaluate and operate AI systems whose behavior can be independently examined. The program builds on Software Engineering Foundations and progresses through scientific computing, mathematical modeling, classical AI, machine learning, neural systems, language and vision, generative models, retrieval, agents, evaluation, governance and production operations. Learners use reproducible experiments to test what a model can do, where it fails and whether a particular use is justified.
+Learn to design, build, evaluate and operate AI systems whose behavior can be examined independently. After Software Engineering Foundations, you will study scientific computing, mathematical modeling, classical AI and machine learning. Neural systems, language, vision and generative models prepare you to build retrieval and tool-using systems, evaluate their behavior, make governance decisions and operate them. Use reproducible experiments to test what a model can do, where it fails and whether a particular use is justified.
 
-The data-engineering foundation in [AI1](AI1.md) concerns trustworthy scientific datasets and reproducible model preparation. [APP4](../APP/APP4.md) covers relational database engineering as a distinct application competence. AI7 extends provenance and retrieval evidence; AI15 extends inference contracts, compatibility and operating evidence. Streaming inference is not the same as event-time analytical processing. Full production data-platform engineering is outside the required AI graduation contract; the program does not claim that specialist competence from its dataset or service assessments.
+In [AI1](AI1.md), you prepare trustworthy scientific datasets for reproducible model experiments. [APP4](../APP/APP4.md) covers relational database engineering as a distinct application competence. AI7 extends provenance and retrieval evidence; AI15 extends inference contracts, compatibility and operating evidence. Streaming inference is not the same as event-time analytical processing. Full production data-platform engineering requires separate specialist evidence; AI's dataset and service assessments do not establish it.
 
 ## Entry requirements
 
@@ -103,13 +103,13 @@ Prior course completion does not establish capstone mastery, and a strong capsto
 
 ## Specialization boundaries
 
-The required route remains unified. Alternative role-specific pathways would need independently established preparation, equivalent exit evidence and governed changes to the affected assessment and admission contracts. The existing electives are not interchangeable with required courses. Advanced model efficiency, graphics and visualization, separate control-engineering routes, advanced numerical methods and emerging or interdisciplinary computing remain possible specialist investigations, not new requirements. AI18 assesses actual bounded simulation, not physical robot certification. AI17 requires lawful natural-speech recognition, not synthetic-only replacement. No additional course or external engineering program is required for these electives beyond their published prerequisites.
+The required route is unified. Any alternative role-specific pathway would need independently established preparation, equivalent exit evidence and governed changes to the affected assessment and admission contracts. The existing electives are not interchangeable with required courses. Advanced model efficiency, graphics and visualization, separate control-engineering routes, advanced numerical methods and emerging or interdisciplinary computing remain possible specialist investigations, not new requirements. AI18 assesses actual bounded simulation, not physical robot certification. AI17 requires lawful natural-speech recognition, not synthetic-only replacement. No additional course or external engineering program is required for these electives beyond their published prerequisites.
 
 ## Study, assessment and readiness
 
 Course files contain the authoritative outcomes, lessons, public reference cases and summative evidence requirements. Required work uses bounded, reproducible CPU-local experiments with synthetic or appropriately licensed source material. Some methods involve domain-specific numerical reasoning or small model training; no paid learning platform, GPU, proprietary inference provider or unrelated engineering program is universally required.
 
-Reviewer availability, lawful resource acquisition and actual learner workload remain empirical questions. Reuse eligible evidence where the actual criteria are satisfied; count new integration and verification separately rather than repeat whole projects. A CPU reference case or source check is not a completed learner assessment.
+Reviewer availability, lawful resource acquisition and actual learner workload remain empirical questions. Reuse evidence that satisfies the actual criteria. Count new integration and verification separately, without repeating whole projects. A CPU reference case or source check is not a completed learner assessment.
 
 Learners may use [OEE Workspace](https://github.com/0xbuffdev/oee-workspace) or their own environment for implementations, records and technical defense. The [OEE specification](../../spec/README.md) defines the educational and evidence requirements, while the [curriculum inventory](../INVENTORY.md) reports structural checks for this repository revision.
 
