@@ -1,6 +1,6 @@
 # RFC 0029 — Bounded data-mining evidence in AI1
 
-- **Status:** `draft`
+- **Status:** `accepted`
 - **Author:** 0xBUFF (proposal prepared for steward review)
 - **Created:** 2026-12-03
 - **Last updated:** 2026-12-03
@@ -295,9 +295,9 @@ or learner result is inferred from the illustrative cases.
 
 ## 10. Decision
 
-- **Decision:** Pending
-- **Decision date:** pending
-- **Decision-maker:** OEE steward
-- **Rationale:** pending
-- **Conditions:** pending
-- **Implementation pull request:** pending
+- **Decision:** Accepted ([recorded steward decision](https://github.com/0xbuffdev/open-engineering-education/pull/356#issuecomment-7376517344))
+- **Decision date:** 2026-12-03
+- **Decision-maker:** OEE steward, through delegated authority
+- **Rationale:** Establish independent discovery and confirmation evidence within AI1's existing dataset investigation, without duplicating model-training competence.
+- **Conditions:** Preserve original outcomes and assessment requirements, one selected mining method, five assessments, nine modules, SEF10 entry and accessible local evidence. Independent academic and workload validation remain separate. No release, repin or readiness promotion.
+- **Implementation pull request:** [#357](https://github.com/0xbuffdev/open-engineering-education/pull/357); merge and validation pending.

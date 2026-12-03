@@ -12,7 +12,7 @@
 
 ## Overview
 
-AI1 converts the programming, algorithms, and numerical mathematics already demonstrated in completed SEF into **reliable, inspectable scientific data work**. The course's new competence is not basic Python or probability: it is designing and defending the transformation from messy, bounded source records into an analysis-ready dataset with known meaning, correct numerical operations, testable integrity rules, meaningful exploratory evidence, leakage-resistant partitions, and independently reproducible outputs. These are prerequisites for honest modeling and evaluation in later AI courses.
+AI1 converts the programming, algorithms, and numerical mathematics already demonstrated in completed SEF into **reliable, inspectable scientific data work**. The course's new competence is not basic Python or probability: it is designing and defending the transformation from messy, bounded source records into an analysis-ready dataset with known meaning, correct numerical operations, testable integrity rules, meaningful exploratory evidence, leakage-resistant partitions, and independently reproducible outputs. These are prerequisites for honest modeling and evaluation in later AI courses. Learners also investigate one bounded discovery or screening question, checking candidates independently rather than treating an interesting pattern or an extreme value as established evidence. This rule-based work does not require training a model; fitting and evaluating learned models belongs to AI4 and later courses.
 
 **Scope of data engineering.** This course prepares datasets for scientific analysis and model evaluation. It requires explicit schemas and record identities, verified joins and aggregates, justified quality policies, traceable transformations and leakage-resistant partitions. These are dataset contracts, not evidence of full relational database engineering. A local SQL engine is one possible tool for equivalent tabular work; neither SQL nor a database server is required. [APP4](../APP/APP4.md) separately develops and assesses normalization, database-enforced constraints, SQL reads and writes, transactions and recovery. It is not an AI1 prerequisite. Production batch and event-time stream pipelines, warehouse/lakehouse design, columnar storage and orchestration require distinct engineering evidence; a reproducible local dataset investigation does not establish that depth.
 
@@ -37,6 +37,7 @@ AI1 converts the programming, algorithms, and numerical mathematics already demo
 - **AI1-O11:** Design deterministic and justified train/validation/test or alternative holdout partitions that respect observations, group or time dependence, and evaluation purpose.
 - **AI1-O12:** Produce a clean-state reproducible data analysis with versioned inputs, dependencies, deterministic procedures, independent expected results, controlled changes and substantive limitation reporting.
 - **AI1-O13:** Diagnose and correct an unfamiliar bounded data or pipeline defect, explaining why the original result was misleading and verifying that the repair does not violate other invariants.
+- **AI1-O14:** Execute and independently evaluate a bounded data-mining investigation, separating candidate discovery from confirmation, reporting false alerts or unreplicated patterns and their denominators, and defending the effects of selection, missingness, representativeness and resource limitations.
 
 ## Modules
 
@@ -144,16 +145,18 @@ AI1 converts the programming, algorithms, and numerical mathematics already demo
 - AI1-O1
 - AI1-O8
 - AI1-O9
+- AI1-O14
 
 #### Lessons
 
 1. **Descriptive questions and denominators** — Translate a business/scientific question into measurable quantities and population definitions. Distinguish event-level frequency, entity-level frequency and a conditional rate.
 2. **Distribution and grouping** — Compute and inspect ranges, quantiles, dispersion, missingness patterns and relevant stratification. Explore how summaries mask rare but consequential groups.
-3. **Comparisons under confounding** — Explain why a difference across observed groups does not independently prove causality; identify a plausible confounder and state what additional evidence is needed.
-4. **Sample uncertainty and robustness** — Use SEF8 inference to compare estimates and discuss sample size, variability and limitations. Prefer a justified simple uncertainty report to an unearned significance claim.
-5. **Plot selection and truthful scales** — Choose a labeled table, distribution plot, time series or scatter comparison according to the question. Avoid misleading truncated axes, implicit interpolation, unexplained log scales and decorative chart types.
-6. **Accessible evidence delivery** — Supply chart titles, units, clear legends, readable labels and textual/tabular equivalents that communicate the same conclusion without color-only encoding.
-7. **Counterexample and interpretation review** — Show how a filtered or duplicated dataset changes one chart and construct a written correction identifying the underlying source or denominator error.
+3. **Discovery rules and independent confirmation** — Distinguish a valid extreme from an independently established anomaly, or an observed co-occurrence from a replicated pattern. Work through the screening or basket fixture below: declare the observation unit, candidate rule or threshold and independent reference, freeze the selection policy before confirmation, and calculate false-alert or support/confidence and nonreplication denominators, including missing and zero-count cases. Explain how selection, sample composition and bounded resource use affect the claim. Only one method is required for the investigation.
+4. **Comparisons under confounding** — Explain why a difference across observed groups does not independently prove causality; identify a plausible confounder and state what additional evidence is needed.
+5. **Sample uncertainty and robustness** — Use SEF8 inference to compare estimates and discuss sample size, variability and limitations. Prefer a justified simple uncertainty report to an unearned significance claim.
+6. **Plot selection and truthful scales** — Choose a labeled table, distribution plot, time series or scatter comparison according to the question. Avoid misleading truncated axes, implicit interpolation, unexplained log scales and decorative chart types.
+7. **Accessible evidence delivery** — Supply chart titles, units, clear legends, readable labels and textual/tabular equivalents that communicate the same conclusion without color-only encoding.
+8. **Counterexample and interpretation review** — Show how a filtered or duplicated dataset changes one chart and construct a written correction identifying the underlying source or denominator error.
 
 *Optional feedback:* Compare two plots with different denominators and identify which, if either, addresses the original question without an unsupported causal leap.
 
@@ -172,7 +175,7 @@ AI1 converts the programming, algorithms, and numerical mathematics already demo
 3. **Group dependence and repeated entities** — Demonstrate why different events from one account or subject may not constitute independent train/test observations. Compare row-random assignment against group-disjoint assignment.
 4. **Chronological splits and future information** — Distinguish random, time-ordered and forward-chaining strategies. Explain why future timestamps, later corrections or hindsight-derived labels can invalidate an earlier prediction.
 5. **Fitted preprocessing must respect partitions** — Fit imputation, scaling or categorical vocabulary using training information only; apply frozen parameters to validation/test. Demonstrate the contamination caused by fitting on the combined dataset.
-6. **Validation versus final test use** — Distinguish exploratory model choices made on validation evidence from a final held-out estimate. Avoid repeated test-based selection, and state when group/time constraints prevent a simplistic split ratio.
+6. **Validation versus final test use** — Distinguish exploratory model choices made on validation evidence from a final held-out estimate. Avoid repeated test-based selection, and state when group/time constraints prevent a simplistic split ratio. Apply the same boundary to discovery rules or screening thresholds: select them using permitted discovery information or a prespecified policy, then freeze them before independent confirmation.
 7. **Data lineage and duplicate contamination** — Trace a sample from raw source through cleaned identifiers, grouping and partitions. Detect an accidental duplicate or transformed sibling crossing the boundary.
 8. **A partition decision memo** — Compare at least two plausible split policies on one bounded dataset, choose a defensible option and specify the exact overlap or temporal-order assertions that would falsify it.
 
@@ -212,11 +215,12 @@ AI1 converts the programming, algorithms, and numerical mathematics already demo
 - AI1-O11
 - AI1-O12
 - AI1-O13
+- AI1-O14
 
 #### Lessons
 
 1. **Choose one credible dataset question** — Fix a measurable use case, observation level, acceptance conditions and excluded claims before exploring data. Use a small permitted corpus with at least one authentic quality issue or an equivalent synthetic fixture.
-2. **Carry one dataset through all stages** — Preserve source lineage while validating schemas and keys, cleaning appropriately, deriving features, assessing relevant distributions and selecting defensible evaluation partitions.
+2. **Carry one dataset through all stages** — Preserve source lineage while validating schemas and keys, cleaning appropriately, deriving features, assessing relevant distributions and selecting defensible evaluation partitions. Reuse the selected bounded mining investigation and its confirmation evidence within the same source tree.
 3. **Separate observations from conclusions** — Compare expected and observed row/aggregate counts, include accessible evidence, and explain how a changed filtering, join or split decision changes what can be claimed.
 4. **Review reproducibility and risk** — Execute a clean-state rebuild, repeat outputs, inject and correct a realistic error, and document remaining limitations, provenance and privacy implications.
 5. **Explain and defend the work** — Present independently checkable evidence, answer a bounded unfamiliar change and justify why the final dataset can support specific future AI experiments but cannot guarantee generalization or model fairness.
@@ -246,6 +250,29 @@ This fixture has **six event rows, four distinct entities, five observed amounts
 
 **Entity fixture:** An entity table maps A→north, B→south, B→east, C→north and D→west. The repeated B key is intentionally ambiguous: an unrestricted event-to-entity join yields seven rows and double-counts event E03, increasing the observed amount sum from 37 to 57. A valid implementation **must not silently accept** this cardinality inflation; it may reject the conflicting entity dimension, quarantine B, or apply a documented domain-justified resolution that restores the declared relationship. Arbitrarily selecting a row without disclosure is not acceptable.
 
+**Mining reference A — rule-based anomaly screening.** Each synthetic event has a score available at screening time and an independently stipulated later binary outcome. The outcome is not derived from the screening rule and is available only for evaluation. Freeze the threshold at score at least 8 before opening these evaluation rows. The score is a toy measurement, not a probability.
+
+| Event | Score | Independent outcome |
+| --- | ---: | ---: |
+| a | 9 | 1 |
+| b | 8 | 0 |
+| c | 7 | 1 |
+| d | 2 | 0 |
+| e | 1 | 0 |
+| f | 6 | 0 |
+| g | 3 | 0 |
+| h | missing | 1 |
+
+Flag a and b, do not flag c–g, and report h as unscored, not a known negative. Scored coverage is 7/8. Among scored events, true positives = 1, false positives = 1, false negatives = 1 and true negatives = 4. Precision = 1/2, scored-positive recall = 1/2, scored-negative false-positive rate = 1/5, and observed false-discovery proportion among alerts = 1/2. Only one of all three independently positive events was detected; disclose the unscored positive. The no-alert baseline on the same scored rows gives TP=0, FP=0, FN=2, TN=5, recall 0 and undefined precision and false-discovery proportion; h remains unscored.
+
+At threshold 10 on these same rows the confusion counts match the no-alert baseline. This is a changed-policy diagnostic, not an untouched evaluation or permission to select the final threshold retrospectively. For a separate missingness sensitivity case, make b's score unavailable while retaining its independent outcome. Coverage becomes 6/8; TP=1, FP=0, FN=1, TN=4, and b and h are unscored. Observed precision rises to 1 despite no change to the rule or detected positive; disclose lost negative coverage. A large valid value is not necessarily an anomaly. These observed fractions from a small synthetic sample are not a statistical false-discovery-rate guarantee.
+
+**Mining reference B — frequent-pattern discovery.** Each basket has a unique ID, contains each item at most once, and is complete under the stated contract. Use discovery baskets D1–D4 with item sets {A,B}, {A,B}, {C}, {C}, and separate confirmation baskets E1–E4 with item sets {A,B}, {A}, {A}, {B}. Predeclare the two candidate rules A implies B and B implies A, minimum joint support 1/4 and minimum confidence 1/2, both inclusive.
+
+Support is the fraction of eligible baskets containing both items. Confidence is the fraction of antecedent-containing eligible baskets also containing the consequent. Enumerate the memberships independently. Support is undefined with no eligible baskets, and confidence is undefined with no antecedent occurrences. Both discovery rules have support 2/4 and confidence 2/2. On confirmation, both have support 1/4; confidence is 1/3 for A implies B (not replicated) and 1/2 for B implies A (replicated). One of two selected rules fails the frozen criterion. The no-rule baseline claims no discoveries; its nonreplication fraction is undefined, not zero.
+
+If one A-only confirmation basket is unavailable, do not silently treat it as empty. Under qualified complete-case sensitivity analysis both rules have support 1/3 and confidence 1/2, and observed nonreplication changes from 1/2 to 0/2. Preserve the original confirmation decision and disclose the missing basket. The complete-case result cannot be claimed for the original population without evidence about missing contents. An unreplicated pattern is not thereby proved false in the population; the observed fraction is not a formal statistical FDR estimate. An association rule is not a causal implication.
+
 An independent reviewer may introduce malformed dates, missing fields, duplicate event IDs, unseen categories, a late-arriving event or a repeated entity spanning partitions. The learner is assessed against the same stated invariants and reasoning, not a secret vendor grader.
 
 ### Required summative assessments
@@ -262,11 +289,11 @@ An independent reviewer may introduce malformed dates, missing fields, duplicate
   - **Criteria:** On the public fixture, the verified raw record/event count is six, the entity count is four, the nonmissing amount count is five, the observed amount sum is 37, and the unrepaired duplicated-key join is identified as seven rows and sum 57; a repaired or refused join cannot be presented as having preserved the intended one-to-one key contract without evidence. Units, dates, nulls, allowed refund values and row-identity behavior are explicit. No sensitive or unlicensed source is required.
   - **Evidence:** Data dictionary and provenance statement, input fixture or reproducible generator, parsing/transformation source, independently established cardinality and aggregate oracles, invalid-input decisions and their results.
 
-- **AI1-AS3** (required exploratory evidence and communication)
-  - **Outcomes:** AI1-O7, AI1-O8, AI1-O9.
-  - **Work:** Reuse the verified dataset from AI1-AS2 or an equivalent. Construct at least two **meaningfully different** descriptive comparisons motivated by a question, including an appropriate denominator and a comparison sensitive to a missingness, group or join policy. Show a clear visual representation or an equally inspectable accessible textual/table alternative. Explain uncertainty, possible collection bias and a plausible competing interpretation; do not infer causality from correlation.
-  - **Criteria:** Values and group counts are traceable to verified records rather than a duplicated merge; units, time scope, sample/observation unit, included/excluded records and missing values are disclosed; the displayed quantities agree with a simple independent calculation; alternative handling demonstrably changes (or robustly does not change) a stated conclusion; all key conclusions remain understandable without color or access to a proprietary visualization service.
-  - **Evidence:** Reproducible analysis script or notebook plus clean execution instructions, labeled chart(s) or equivalent tables, independent numerical check(s), concise interpretation and stated limitations.
+- **AI1-AS6** (required exploratory evidence, bounded data mining and communication)
+  - **Outcomes:** AI1-O7, AI1-O8, AI1-O9, AI1-O14.
+  - **Work:** Reuse the verified dataset from AI1-AS2 or an equivalent. Construct at least two **meaningfully different** descriptive comparisons motivated by a question, including an appropriate denominator and a comparison sensitive to a missingness, group or join policy. Show a clear visual representation or an equally inspectable accessible textual/table alternative. Explain uncertainty, possible collection bias and a plausible competing interpretation; do not infer causality from correlation. Within the same verified dataset or a small related synthetic generator, execute **one** bounded mining method: rule-based anomaly screening or frequent-pattern discovery, using the corresponding reference above or a justified equivalent. It may count as one of the two descriptive comparisons only if it also meets all the original comparison criteria. Before opening confirmation results, record the observation unit, source identities, candidate population, rule or threshold, independent outcomes or membership oracle, discovery or calibration records (or why a prespecified rule needs no fitting), separate confirmation records, metrics and frozen success policy. Execute the local analysis and independently derive expected counts and results. For screening, compare the alert rule against a no-alert baseline on the same eligible records; distinguish unscored cases and independently positive outcomes from extreme values. For patterns, compare discovery and confirmation support/confidence against the frozen thresholds and no-rule baseline. Exercise a changed missingness, selection or group-composition case and zero-denominator behavior. Label sensitivity results separately from untouched confirmation and do not tune on confirmation outcomes. Report actual input and candidate counts, a bounded resource observation or justified operation count, and uncertainty and representativeness limits.
+  - **Criteria:** Values and group counts are traceable to verified records rather than a duplicated merge; units, time scope, sample/observation unit, included/excluded records and missing values are disclosed; the displayed quantities agree with a simple independent calculation; alternative handling demonstrably changes (or robustly does not change) a stated conclusion; all key conclusions remain understandable without color or access to a proprietary visualization service. The selected mining method is reproducible and agrees with independently checked labels or memberships, inclusion and denominator conventions, and frozen selection/confirmation boundaries. Reference A, when used, yields the published original and no-alert confusion counts, coverage, unscored positive, precision, recall and false-discovery proportion, and the changed-case results. Reference B, when used, yields the published directional confidence, joint support, selected rule count, confirmation and nonreplication results and missingness sensitivity. An equivalent fixture must expose comparable false-alert or nonreplication behavior, independent oracles, explicit zero denominators and selection or missingness sensitivity. Unknown or missing records are not silently counted as known negatives or empty baskets. Neither observed false-discovery proportion nor nonreplication is claimed as statistical population FDR, generalization or causality. Actual candidate and baseline results, limitations and independent reviewer explanation are required; descriptive plots or unsupported rule outputs alone do not establish O14.
+  - **Evidence:** Reproducible analysis script or notebook plus clean execution instructions, labeled chart(s) or equivalent tables, independent numerical check(s), concise interpretation and stated limitations. Include versioned lawful fixtures or generator, frozen rule and source/partition identities, independent label or membership counts and expected results, baseline and normal/negative/sensitivity outputs, input/candidate counts and resource limits, accessible report and individually attributable reviewer explanation. Reuse this evidence in the existing integrated investigation; no separate project or model-training run is required.
 
 - **AI1-AS4** (required leakage and partition investigation)
   - **Outcomes:** AI1-O7, AI1-O10, AI1-O11.
@@ -290,17 +317,22 @@ An independent reviewer may introduce malformed dates, missing fields, duplicate
 | AI1-O4 | AI1-AS2, AI1-AS5 |
 | AI1-O5 | AI1-AS2 |
 | AI1-O6 | AI1-AS2, AI1-AS5 |
-| AI1-O7 | AI1-AS3, AI1-AS4, AI1-AS5 |
-| AI1-O8 | AI1-AS3 |
-| AI1-O9 | AI1-AS3, AI1-AS5 |
+| AI1-O7 | AI1-AS6, AI1-AS4, AI1-AS5 |
+| AI1-O8 | AI1-AS6 |
+| AI1-O9 | AI1-AS6, AI1-AS5 |
 | AI1-O10 | AI1-AS4 |
 | AI1-O11 | AI1-AS4 |
 | AI1-O12 | AI1-AS5 |
 | AI1-O13 | AI1-AS5 |
+| AI1-O14 | AI1-AS6 |
 
-A reviewer must make an inspectable satisfactory decision for **all thirteen AI1 outcomes** through the five required evaluations, using the applicable source revision and OEE evidence rules. Assessments may build on the same dataset and codebase; reviewers evaluate distinct claims rather than demand redundant projects. Formative prompts, optional investigations, study hours, attendance, visual polish or a green tool check are not independent completion evidence.
+A reviewer must make an inspectable satisfactory decision for **all fourteen AI1 outcomes** through the five required evaluations, using the applicable source revision and OEE evidence rules. Assessments may build on the same dataset and codebase; reviewers evaluate distinct claims rather than demand redundant projects. Formative prompts, optional investigations, study hours, attendance, visual polish or a green tool check are not independent completion evidence.
 
 A defensible partial or negative finding is academically acceptable where the measurement warrants it, but not a substitute for an unpassed required correctness or integrity criterion. A changed input or unseen test must use equivalent public success criteria. Reproduction may be demonstrated with Python code plus an accessible explanation in writing, speech or a reviewable recording; neither a private paid account nor unrestricted hardware is mandatory.
+
+### Course revision history
+
+[RFC 0029](../../rfcs/0029-ai-bounded-data-mining.md) adds AI1-O14 and one focused lesson in Module 6. AI1-AS6 succeeds AI1-AS3, retaining its original descriptive analysis, uncertainty, independent calculation and accessible communication requirements. The [previous AI1 contract at `0ca0ba11e74e6a1b5923f4172d4afa567ba64f82`](https://github.com/0xbuffdev/open-engineering-education/blob/0ca0ba11e74e6a1b5923f4172d4afa567ba64f82/curriculum/AI/AI1.md) retains the original assessment. Historical AS3 decisions apply to the revision actually assessed and do not automatically establish O14. AI1-O1–O13, AS1/AS2/AS4/AS5, nine modules, five required assessments, SEF10 entry, draft status and provisional duration remain unchanged. One bounded mining method is required; there is no new project, compulsory model training or new prerequisite.
 
 ### Optional technical references
 
