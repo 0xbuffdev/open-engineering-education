@@ -226,4 +226,4 @@ These do not justify assuming full advanced-algorithm coverage.
 - **Decision-maker:** OEE steward, through delegated authority
 - **Rationale:** Require independently verifiable learner-authored search control to satisfy AI3-O5, retaining prior reasoning and assessed SEF foundations.
 - **Conditions:** Preceding data-ownership clarification merged on main; preserve all existing outcomes, six other assessments, lesson and module identities, AI1 entry and free local access. Independent academic acceptance and measured learner/reviewer feasibility remain separate. No release, repin or readiness promotion.
-- **Implementation pull request:** [#355](https://github.com/0xbuffdev/open-engineering-education/pull/355); merge and validation pending.
+- **Implementation pull request:** [#355](https://github.com/0xbuffdev/open-engineering-education/pull/355) merged at `d979c97fe8bc6697a56b72b37c62579abe12dd20`. All eight reported post-merge workflows passed; independent academic and learner validation remain separate.
