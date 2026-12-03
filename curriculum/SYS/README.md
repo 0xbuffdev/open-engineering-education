@@ -6,7 +6,7 @@
 
 Systems Engineering develops the skills needed to explain how computers execute programs and build reliable infrastructure software. Learners study machine execution and memory, program in Rust with explicit C comparisons, and examine operating-system internals. They then construct concurrent components, network services, recoverable storage engines and small replicated systems. Performance investigations and operational design lead to a defended Rust systems capstone.
 
-SEF supplies the programming foundation. SEF7 covers C/POSIX files, processes, pipes, signals and bounded single-peer loopback networking. SYS1 examines machine execution in greater depth; SYS2 teaches Rust systems programming; SYS10 studies kernel mechanisms. SYS3–SYS8 extend these foundations into specialist work. **No SEF7 outcome or assessment is transferred** to SYS. Each course evaluates its published competencies.
+SEF supplies the programming foundation. SEF7 covers C/POSIX files, processes, pipes, signals, foundational addressing and forwarding, TCP/UDP behavior and bounded single-peer loopback networking. SYS1 examines machine execution in greater depth; SYS2 teaches Rust systems programming; SYS10 studies kernel mechanisms. SYS3–SYS8 extend these foundations into specialist work. **No SEF7 outcome or assessment is transferred** to SYS. Each course evaluates its published competencies.
 
 APP courses are not prerequisites for SYS graduation. APP15 may draw on SYS2's Rust foundation where relevant, but its application specialization is optional for SYS learners.
 
@@ -20,15 +20,15 @@ Practical work uses nonprivileged Linux, a C compiler, Rust/Cargo and learner-ow
 
 By the end of the core program, the learner can:
 
-- Trace compiled software through linking, machine instructions, ABI, architectural memory and translation, identifying the limits of microarchitectural models and measurements.
+- Trace compiled software through static archive and shared-library linking, machine instructions, ABI, architectural memory and translation; diagnose link-time and loader failures and identify the limits of microarchitectural models and measurements.
 - Implement resource-safe Rust systems components, explain ownership/borrowing and diagnose C/Rust and OS boundary failures.
 - Trace kernel traps, scheduling, paging, filesystem/device I/O and protection using reproducible educational OS models.
 - Construct and verify concurrent components through explicit synchronization invariants, atomic memory-order reasoning, progress conditions and measured contention.
-- Build multi-client network services with framed protocols, bounded state, nonblocking I/O, backpressure, failure handling and graceful shutdown.
+- Diagnose service paths across naming, routing, socket establishment, authenticated transport and application framing; build multi-client network services with framed protocols, bounded state, nonblocking I/O, backpressure, failure handling and graceful shutdown.
 - Implement a recoverable single-node storage engine and distinguish write completion, atomic replacement, integrity and durability guarantees.
 - Analyze and implement a scoped replicated service with operation identity, consistency semantics, consensus-style log safety, fault injection and crash recovery.
 - Profile, instrument and investigate actual systems bottlenecks, disclosing variability, confounders and the limits of any performance claim.
-- Defend capacity, availability, security, deployment and incident-response trade-offs under published operational constraints.
+- Defend capacity, delivery-model, availability, security, deployment and incident-response trade-offs using measured local evidence, explicit responsibility and cost assumptions, and independently checked sensitivity to changed constraints.
 - Independently design, implement, verify, measure, operate and technically defend a cumulative Rust systems project against an unfamiliar fault or change.
 
 ## Graduate competence and assessment ownership
@@ -92,11 +92,11 @@ SYS1–SYS8 + SYS10 → SYS9
 - **Distributed correctness and performance (SYS6–SYS7):** SYS6 combines networking and storage into bounded replicated systems, client histories, fault models, log safety and recovery. SYS7 is separately available after SYS3/SYS4, measuring real bottlenecks and invalidating performance hypotheses rather than merely optimizing for a score.
 - **Production and cumulative defense (SYS8–SYS9):** SYS8 translates known reliability and measurement models into capacity and delivery-model decisions, service operations, release/rollback and incident readiness. SYS9 integrates relevant prior depth in one justified system; it does not demand a feature checklist reproducing every predecessor's final assessment.
 
-Cross-cutting reasoning about security, privacy, accessibility, responsible experimentation and operational safety appears wherever it changes engineering correctness. SYS does not claim to replace a specialist SEC program or APP's application-product specialization.
+Cross-cutting reasoning about security, privacy, accessibility, responsible experimentation and operational safety appears wherever it changes engineering correctness. SYS does not claim to replace a specialist SEC program or APP's application-product specialization. The current catalog contains only the ten required courses. Compiler and language implementation, embedded and real-time engineering, parallel numerical computing, formal verification, relational engine internals, advanced distributed-data mechanisms and specialist network engineering are distinct areas for possible future specialization, not additional SYS core obligations or approved electives. Existing SYS storage, concurrency, networking and kernel assessments remain required. APP16 owns specialist developer self-service and implemented autoscaling; SYS8 evaluates delivery choices and bounded capacity models, not a platform controller. Local operational evidence does not establish enterprise service-management certification or multi-team governance competence.
 
 ## Workload and pacing
 
-Adding the published durations gives **148–192 course-weeks**, or approximately **1,480–2,880 focused hours** at 10–15 hours a week. These totals estimate work, not calendar time to graduation. SYS4 and SYS5 can run in parallel after SYS3, and SYS7 can begin after SYS3 and SYS4. SYS6 requires SYS4 and SYS5; SYS8 requires SYS6 and SYS7. Projects, debugging and reviewer feedback may take longer than the estimates. Future revisions should use real learner timing evidence.
+Adding the published durations and each course's own weekly workload estimates gives **148–192 course-weeks**, or approximately **1,480–2,880 focused hours**. All ten courses currently estimate 10–15 focused hours a week. These totals estimate work, not calendar time to graduation. SYS4 and SYS5 can run in parallel after SYS3, and SYS7 can begin after SYS3 and SYS4. SYS6 requires SYS4 and SYS5; SYS8 requires SYS6 and SYS7. Projects, debugging and reviewer feedback may take longer than the estimates. Future revisions should use real learner timing evidence.
 
 The ten courses publish **134 learning outcomes and 51 required summative assessments**. Work may reuse an implementation when each outcome receives an independent assessment decision. Individual course files define the actual Work, Criteria and Evidence.
 
