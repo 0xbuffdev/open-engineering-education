@@ -506,6 +506,54 @@ class SYSProgramConsistencyTests(unittest.TestCase):
         self.assertIn("two different relevant failure families", source)
         self.assertIn("five independent raw timed trials", source)
 
+    def test_workload_summary_uses_course_specific_estimates(self):
+        weeks_low = weeks_high = hours_low = hours_high = 0
+        for code in ORDER:
+            source = read(SYS / f"{code}.md")
+            duration = re.fullmatch(r"(\d+)–(\d+) weeks",
+                                    metadata(source, "Duration"))
+            workload = re.match(r"(\d+)–(\d+) focused hours/week",
+                                metadata(source, "Expected workload"))
+            self.assertIsNotNone(duration, code)
+            self.assertIsNotNone(workload, code)
+            low, high = map(int, duration.groups())
+            weekly_low, weekly_high = map(int, workload.groups())
+            self.assertGreater(low, 0)
+            self.assertGreater(weekly_low, 0)
+            self.assertLessEqual(low, high)
+            self.assertLessEqual(weekly_low, weekly_high)
+            weeks_low += low
+            weeks_high += high
+            hours_low += low * weekly_low
+            hours_high += high * weekly_high
+        catalog = read(CATALOG)
+        self.assertIn(f"**{weeks_low}–{weeks_high} course-weeks**", catalog)
+        self.assertIn(f"**{hours_low:,}–{hours_high:,} focused hours**", catalog)
+
+    def test_catalog_assessment_ownership_references_current_ids(self):
+        catalog = read(CATALOG)
+        ownership = catalog.split("## Graduate competence and assessment ownership", 1)[1].split(
+            "## Program completion standard", 1
+        )[0]
+        rows = re.findall(
+            r"(?m)^\| [^|]+ \| \[(SYS\d+)\]\(\1\.md\) \| ([^|]+) \|$",
+            ownership,
+        )
+        self.assertEqual(tuple(code for code, _ in rows), ORDER)
+        for code, evidence in rows:
+            with self.subTest(course=code):
+                actual = {id_ for id_, _ in assessment_blocks(
+                    read(SYS / f"{code}.md"), code
+                )}
+                listed = set()
+                pattern = rf"\x60({code}-AS(\d+))\x60(?:–\x60({code}-AS(\d+))\x60)?"
+                for match in re.finditer(pattern, evidence):
+                    first = int(match.group(2))
+                    last = int(match.group(4)) if match.group(4) else first
+                    self.assertLessEqual(first, last)
+                    listed.update(f"{code}-AS{n}" for n in range(first, last + 1))
+                self.assertEqual(listed, actual)
+
     def test_published_local_links_and_current_scope(self):
         self.assertFalse(
             (ROOT / "curriculum" / "SEF" / "UNIX-SYS-BOUNDARY.md").exists()
@@ -521,8 +569,6 @@ class SYSProgramConsistencyTests(unittest.TestCase):
                                     (path.name, href))
         catalog = read(CATALOG)
         self.assertIn("No SEF7 outcome or assessment is transferred", catalog)
-        self.assertIn("**148–192 course-weeks**", catalog)
-        self.assertIn("**1,480–2,880 focused hours**", catalog)
         self.assertIn("All ten courses remain educationally", catalog)
 
 

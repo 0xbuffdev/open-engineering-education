@@ -352,4 +352,4 @@ of commercial cloud or service-management certification.
 - **Decision-maker:** OEE steward, through delegated authority
 - **Rationale:** Establish bounded delivery-model evaluation from measured local capacity and independently checked cost sensitivity, preserving actual SYS operation and APP specialist responsibilities.
 - **Conditions:** Retain all original outcomes and assessment obligations, prerequisites and free local access; no hosted deployment or controller required. Independent academic, resource and learner/reviewer validation remain separate. No release, repin or status promotion.
-- **Implementation pull request:** Submitted separately; merge evidence pending.
+- **Implementation pull request:** [#349](https://github.com/0xbuffdev/open-engineering-education/pull/349), merged at `a406289e9710c24754d46af032d7b456b4537742`. Applicable hosted and independent learner validation remain separate.
