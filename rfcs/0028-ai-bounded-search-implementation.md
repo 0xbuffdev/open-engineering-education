@@ -1,6 +1,6 @@
 # RFC 0028 — Executable bounded search competence in AI3
 
-- **Status:** `draft`
+- **Status:** `accepted`
 - **Author:** 0xBUFF (proposal prepared for steward review)
 - **Created:** 2026-12-03
 - **Last updated:** 2026-12-03
@@ -221,9 +221,9 @@ These do not justify assuming full advanced-algorithm coverage.
 
 ## 10. Decision
 
-- **Decision:** Pending
-- **Decision date:** pending
-- **Decision-maker:** OEE steward
-- **Rationale:** pending
-- **Conditions:** pending
-- **Implementation pull request:** pending
+- **Decision:** Accepted ([recorded steward decision](https://github.com/0xbuffdev/open-engineering-education/pull/354#issuecomment-7375769682))
+- **Decision date:** 2026-12-03
+- **Decision-maker:** OEE steward, through delegated authority
+- **Rationale:** Require independently verifiable learner-authored search control to satisfy AI3-O5, retaining prior reasoning and assessed SEF foundations.
+- **Conditions:** Preceding data-ownership clarification merged on main; preserve all existing outcomes, six other assessments, lesson and module identities, AI1 entry and free local access. Independent academic acceptance and measured learner/reviewer feasibility remain separate. No release, repin or readiness promotion.
+- **Implementation pull request:** [#355](https://github.com/0xbuffdev/open-engineering-education/pull/355); merge and validation pending.
