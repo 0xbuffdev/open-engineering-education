@@ -300,4 +300,4 @@ or learner result is inferred from the illustrative cases.
 - **Decision-maker:** OEE steward, through delegated authority
 - **Rationale:** Establish independent discovery and confirmation evidence within AI1's existing dataset investigation, without duplicating model-training competence.
 - **Conditions:** Preserve original outcomes and assessment requirements, one selected mining method, five assessments, nine modules, SEF10 entry and accessible local evidence. Independent academic and workload validation remain separate. No release, repin or readiness promotion.
-- **Implementation pull request:** [#357](https://github.com/0xbuffdev/open-engineering-education/pull/357); merge and validation pending.
+- **Implementation pull request:** [#357](https://github.com/0xbuffdev/open-engineering-education/pull/357) merged at `a23ebfad38a3dc454e7c67ebeb17eca29cdbf972`. All eight reported post-merge workflows passed; independent academic and learner validation remain separate.
