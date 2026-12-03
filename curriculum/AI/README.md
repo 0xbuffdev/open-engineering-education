@@ -6,6 +6,8 @@
 
 AI Engineering develops the ability to design, build, evaluate and operate AI systems whose behavior can be independently examined. The program builds on Software Engineering Foundations and progresses through scientific computing, mathematical modeling, classical AI, machine learning, neural systems, language and vision, generative models, retrieval, agents, evaluation, governance and production operations. Learners use reproducible experiments to test what a model can do, where it fails and whether a particular use is justified.
 
+The data-engineering foundation in [AI1](AI1.md) concerns trustworthy scientific datasets and reproducible model preparation. [APP4](../APP/APP4.md) covers relational database engineering as a distinct application competence. AI7 extends provenance and retrieval evidence; AI15 extends inference contracts, compatibility and operating evidence. Streaming inference is not the same as event-time analytical processing. Full production data-platform engineering is outside the required AI graduation contract; the program does not claim that specialist competence from its dataset or service assessments.
+
 ## Entry requirements
 
 Complete [SEF10](../SEF/SEF10.md), which requires assessed mastery of Software Engineering Foundations, before beginning AI1. Python, software testing, discrete mathematics, numerical computing and probability are assumed from SEF. Each subsequent course lists its direct prerequisites below. No APP, SYS or SEC course is a general entry requirement for AI.
