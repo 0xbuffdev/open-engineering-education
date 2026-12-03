@@ -1,6 +1,6 @@
 # RFC 0025 — Static and dynamic linking competence in SYS1
 
-- **Status:** `draft`
+- **Status:** `accepted`
 - **Author:** 0xBUFF (proposal prepared for steward review)
 - **Created:** 2026-12-03
 - **Last updated:** 2026-12-03
@@ -287,9 +287,9 @@ curriculum expansion remain outside this decision.
 
 ## 10. Decision
 
-- **Decision:** Pending
-- **Decision date:** pending
-- **Decision-maker:** OEE steward
-- **Rationale:** pending
-- **Conditions:** pending
-- **Implementation pull request:** pending
+- **Decision:** Accepted ([recorded steward decision](https://github.com/0xbuffdev/open-engineering-education/pull/344#issuecomment-7365966050))
+- **Decision date:** 2026-12-03
+- **Decision-maker:** OEE steward, through delegated authority
+- **Rationale:** Establish actual comparative linking and independently verified link/loader diagnosis within the existing SYS1 artifact assessment, preserving SEF6 and SYS2 responsibilities.
+- **Conditions:** Retain existing outcomes, criteria, prerequisite boundaries and free local access; independent academic and learner/reviewer validation remain separate. No release, repin or status promotion.
+- **Implementation pull request:** Submitted separately; merge evidence pending.
