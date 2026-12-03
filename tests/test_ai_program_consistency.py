@@ -169,6 +169,52 @@ class AIProgramConsistencyTests(unittest.TestCase):
             current = self.sources[name].split("### Course revision history", 1)[0]
             self.assertNotIn(superseded, current)
 
+    def test_distinct_instructional_objectives_follow_preparation(self):
+        pairs = (
+            ("AI1", "Discovery rules and independent reference",
+             "Frozen-rule confirmation and denominator checks"),
+            ("AI3", "Weighted-route trace and uniform-cost guarantees",
+             "Executable uniform-cost search"),
+            ("AI10", "Disabled, adapted and merged prediction checks",
+             "Adapter persistence and revision compatibility"),
+            ("AI10", "Role-delimited instruction supervision and loss masks",
+             "Packed-record isolation and attention boundaries"),
+            ("AI11", "Finite context packing and evidence coverage",
+             "Context trust boundaries and citation-key integrity"),
+            ("AI15", "Stable Little's Law and worker capacity",
+             "Bounded queue admission and overload backpressure"),
+            ("AI15", "Retry budgets and idempotent reconciliation",
+             "Transport acknowledgment versus committed effect"),
+            ("AI18", "Range-ray geometry and unknown cells",
+             "Independent log-odds occupancy updates"),
+            ("AI18", "Sampled PID and actuator bounds",
+             "Integral windup and bounded recovery"),
+            ("AI19", "Backdoor identification and valid adjustment sets",
+             "Identified g-formula and support failure"),
+            ("AI20", "Training-label masks and graph visibility",
+             "Topology leakage and independent negative cases"),
+        )
+        for code, first, second in pairs:
+            with self.subTest(course=code, objective=first):
+                modules = self.sources[code].split("\n## Modules\n", 1)[1].split(
+                    "\n## Completion requirements\n", 1
+                )[0]
+                matching = [block for block in re.split(r"(?m)^### Module ", modules)
+                            if f"**{first}**" in block]
+                self.assertEqual(len(matching), 1)
+                titles = re.findall(r"(?m)^\d+\. \*\*(.*?)\*\* — ", matching[0])
+                self.assertIn(second, titles)
+                self.assertEqual(titles.index(second), titles.index(first) + 1)
+
+    def test_adapter_disabled_is_base_not_adapted_output(self):
+        modules = self.sources["AI10"].split("\n## Modules\n", 1)[1].split(
+            "\n## Completion requirements\n", 1
+        )[0]
+        self.assertIn("disabled adapter against the unchanged base output Wx", modules)
+        self.assertIn("enabled adapter against Wx+ΔWx", modules)
+        self.assertIn("enabled output with the exactly merged float (W+ΔW)x", modules)
+        self.assertIn("disabled and enabled outputs are not generally equal", modules)
+
     def test_core_workload_derived_from_course_metadata(self):
         weeks_low = weeks_high = hours_low = hours_high = 0
         for code in CORE:
