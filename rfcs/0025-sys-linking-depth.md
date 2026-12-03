@@ -292,4 +292,4 @@ curriculum expansion remain outside this decision.
 - **Decision-maker:** OEE steward, through delegated authority
 - **Rationale:** Establish actual comparative linking and independently verified link/loader diagnosis within the existing SYS1 artifact assessment, preserving SEF6 and SYS2 responsibilities.
 - **Conditions:** Retain existing outcomes, criteria, prerequisite boundaries and free local access; independent academic and learner/reviewer validation remain separate. No release, repin or status promotion.
-- **Implementation pull request:** Submitted separately; merge evidence pending.
+- **Implementation pull request:** [#345](https://github.com/0xbuffdev/open-engineering-education/pull/345), merged at `d28300b160c93483fdfcdf4471c701d7ba0fbefe`. Applicable hosted and independent learner validation remain separate.
