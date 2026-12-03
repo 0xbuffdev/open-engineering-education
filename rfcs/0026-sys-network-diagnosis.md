@@ -1,6 +1,6 @@
 # RFC 0026 — Service network diagnosis in SYS4
 
-- **Status:** `draft`
+- **Status:** `accepted`
 - **Author:** 0xBUFF (proposal prepared for steward review)
 - **Created:** 2026-12-03
 - **Last updated:** 2026-12-03
@@ -332,9 +332,9 @@ decisions; no broad network engineering credential is implied.
 
 ## 10. Decision
 
-- **Decision:** Pending
-- **Decision date:** pending
-- **Decision-maker:** OEE steward
-- **Rationale:** pending
-- **Conditions:** pending
-- **Implementation pull request:** pending
+- **Decision:** Accepted ([recorded steward decision](https://github.com/0xbuffdev/open-engineering-education/pull/346#issuecomment-7366226547))
+- **Decision date:** 2026-12-03
+- **Decision-maker:** OEE steward, through delegated authority
+- **Rationale:** Establish distinct bounded service-path diagnostic evidence while reusing SEF7 preparation and preserving the real SYS4 reactor and SEC specialist boundaries.
+- **Conditions:** Retain existing outcomes, assessment obligations, prerequisites and free local access; independent academic, fixture/resource and learner/reviewer validation remain separate. No release, repin or status promotion.
+- **Implementation pull request:** Submitted separately; merge evidence pending.

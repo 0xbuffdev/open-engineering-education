@@ -135,6 +135,8 @@ class SYSProgramConsistencyTests(unittest.TestCase):
                     [x[0] for x in assessments],
                     (["SYS1-AS5", "SYS1-AS2", "SYS1-AS3", "SYS1-AS4"]
                      if code == "SYS1" else
+                     ["SYS4-AS6", "SYS4-AS2", "SYS4-AS3", "SYS4-AS4", "SYS4-AS5"]
+                     if code == "SYS4" else
                      [f"{code}-AS{i}" for i in range(1, len(assessments) + 1)]),
                 )
                 covered = set()
@@ -255,9 +257,111 @@ class SYSProgramConsistencyTests(unittest.TestCase):
                 with self.subTest(field=field, phrase=phrase):
                     self.assertIn(phrase, clause)
         catalog = read(CATALOG)
-        self.assertIn("132 learning outcomes and 51 required summative assessments", catalog)
+        self.assertIn("133 learning outcomes and 51 required summative assessments", catalog)
         self.assertIn("Machine/ABI and linking trace (`SYS1-AS5`)", catalog)
         self.assertNotIn("SYS1-AS1", catalog)
+
+    def test_sys4_service_path_diagnosis_and_assessment_successor(self):
+        source = read(SYS / "SYS4.md")
+        blocks = dict(assessment_blocks(source, "SYS4"))
+        self.assertEqual(list(blocks), [
+            "SYS4-AS6", "SYS4-AS2", "SYS4-AS3", "SYS4-AS4", "SYS4-AS5",
+        ])
+        self.assertEqual(source.count("SYS4-AS1"), 1)
+        self.assertIn("replaces historical SYS4-AS1 with SYS4-AS6", source)
+        self.assertIn("Current completion requires AS2–AS6", source)
+        self.assertIn("O1/O4/O8/O9/O12/O14 remain mandatory under AS2–AS4 and AS6",
+                      blocks["SYS4-AS5"])
+        self.assertIn("**Five summative assessments establish all fourteen SYS4 outcomes.**", source)
+        self.assertEqual(metadata(source, "Duration"), "14–18 weeks")
+        self.assertEqual(metadata(source, "Prerequisites"),
+                         "[SYS2](SYS2.md), [SYS3](SYS3.md)")
+        self.assertIn("No APP or SEC enrollment", source)
+        self.assertIn("**loopback-only, unauthenticated teaching service**", source)
+        module_text = source.split("\n## Modules\n", 1)[1].split(
+            "\n## Completion requirements\n", 1
+        )[0]
+        self.assertEqual(len(re.findall(r"(?m)^### Module \d+ — ", module_text)), 9)
+        self.assertEqual(len(re.findall(r"(?m)^\d+\. ", module_text)), 59)
+        module = module_text.split("### Module 1 — ", 1)[1].split(
+            "### Module 2 — ", 1
+        )[0]
+        self.assertIn("- SYS4-O14", module.split("#### Lessons")[0])
+        self.assertIn("O17/AS10 forwarding and TCP/UDP preparation", module)
+        self.assertIn("8. **Diagnose the complete service path**", module)
+        block = blocks["SYS4-AS6"]
+        self.assertEqual(
+            re.findall(r"SYS4-O\d+", re.search(
+                r"(?m)^  - \*\*Outcomes:\*\* (.+)$", block
+            ).group(1)),
+            ["SYS4-O1", "SYS4-O2", "SYS4-O5", "SYS4-O8", "SYS4-O11", "SYS4-O14"],
+        )
+        required = {
+            "Work": (
+                "versioned binary/text byte protocol",
+                "five distinct socket/stream scenarios",
+                "split header/body, coalesced requests, incomplete EOF",
+                "half-close/reset distinction",
+                "State application authority and TLS/authentication boundaries",
+                "synthetic names", "declared resolver responses/cache state",
+                "IPv4/IPv6 address candidates", "route/interface/namespace assumptions",
+                "TLS reference identity/trust policy",
+                "Before inspecting evidence, derive the expected result",
+                "A/AAAA selection case", "negative name result",
+                "unavailable resolver or stale-answer case",
+                "an applicable route and an absent or incorrect route",
+                "chosen interface and next hop",
+                "real owned unprivileged loopback TCP connection",
+                "successful known byte exchange",
+                "connection refusal or bounded timeout",
+                "validating client", "declared trust anchors",
+                "successful verified connection, wrong-name rejection and untrusted-issuer rejection",
+                "no certificate-validation bypass is permitted",
+                "label them as supplied, not locally executed",
+                "independently checkable expected results",
+                "AS2–AS4 server remains loopback-only and unauthenticated",
+                "at least two plausible explanations",
+                "minimal justified correction or safe refusal",
+                "changed supplied record or executable fixture, not invented execution",
+                "no additional summative submission",
+            ),
+            "Criteria": (
+                "exact parser offsets and expected accept/reject/response decisions",
+                "TCP write, segment or acknowledgement",
+                "malformed, oversized and trailing-extra-byte case",
+                "actual local socket and authenticated-transport cases",
+                "negative name resolution",
+                "resolver failure or stale result",
+                "connection refusal/timeout, wrong identity and untrusted issuer",
+                "route selection does not demonstrate packet delivery",
+                "TCP success does not establish TLS or application authorization",
+                "supplied records and model results",
+                "No claim of deployed network protection",
+            ),
+            "Evidence": (
+                "Public protocol grammar and byte layouts",
+                "five annotated TCP/connection histories",
+                "parser transition table",
+                "existing SEF7 preparation reference",
+                "independent expected-outcome matrix",
+                "resolver/cache and route/namespace inputs and decisions",
+                "actual loopback connection/byte-exchange results",
+                "transport reference identity, trust inputs",
+                "positive/negative validation results with provenance",
+                "changed-condition diagnosis and checked correction or refusal",
+            ),
+        }
+        for field, phrases in required.items():
+            clause = re.search(
+                rf"(?m)^  - \*\*{field}:\*\* (.+)$", block
+            ).group(1)
+            for phrase in phrases:
+                with self.subTest(field=field, phrase=phrase):
+                    self.assertIn(phrase, clause)
+        catalog = read(CATALOG)
+        self.assertIn("133 learning outcomes and 51 required summative assessments", catalog)
+        self.assertIn("DNS/route/socket/identity diagnosis (`SYS4-AS6`)", catalog)
+        self.assertNotIn("SYS4-AS1", catalog)
 
     def test_capstone_admission_and_graduation_are_independent(self):
         source = read(SYS / "SYS9.md")
