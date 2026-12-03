@@ -185,13 +185,14 @@ class SYSProgramConsistencyTests(unittest.TestCase):
             "\n## Completion requirements\n", 1
         )[0]
         self.assertEqual(len(re.findall(r"(?m)^### Module \d+ — ", module_text)), 7)
-        self.assertEqual(len(re.findall(r"(?m)^\d+\. ", module_text)), 37)
+        self.assertEqual(len(re.findall(r"(?m)^\d+\. ", module_text)), 38)
         module = module_text.split("### Module 2 — ", 1)[1].split(
             "### Module 3 — ", 1
         )[0]
         self.assertIn("- SYS1-O12", module.split("#### Lessons")[0])
         self.assertIn("2. **Archive and shared-library resolution**", module)
-        self.assertIn("3. **Link-time and loader diagnosis**", module)
+        self.assertIn("3. **Link-time symbol failure and repair**", module)
+        self.assertIn("4. **Runtime loader failure and recovery**", module)
         block = blocks["SYS1-AS5"]
         self.assertEqual(
             re.findall(r"SYS1-O\d+", re.search(
@@ -284,13 +285,17 @@ class SYSProgramConsistencyTests(unittest.TestCase):
             "\n## Completion requirements\n", 1
         )[0]
         self.assertEqual(len(re.findall(r"(?m)^### Module \d+ — ", module_text)), 9)
-        self.assertEqual(len(re.findall(r"(?m)^\d+\. ", module_text)), 59)
+        self.assertEqual(len(re.findall(r"(?m)^\d+\. ", module_text)), 61)
         module = module_text.split("### Module 1 — ", 1)[1].split(
             "### Module 2 — ", 1
         )[0]
         self.assertIn("- SYS4-O14", module.split("#### Lessons")[0])
         self.assertIn("O17/AS10 forwarding and TCP/UDP preparation", module)
-        self.assertIn("8. **Diagnose the complete service path**", module)
+        self.assertIn("5. **DNS resolution, address selection and caching**", module)
+        self.assertIn("6. **Diagnose name-resolution failures**", module)
+        self.assertIn("8. **Transport alternatives and local authority**", module)
+        self.assertIn("9. **Authenticated transport and identity diagnosis**", module)
+        self.assertIn("10. **Diagnose the complete service path**", module)
         block = blocks["SYS4-AS6"]
         self.assertEqual(
             re.findall(r"SYS4-O\d+", re.search(
@@ -389,10 +394,13 @@ class SYSProgramConsistencyTests(unittest.TestCase):
             "\n## Completion requirements\n", 1
         )[0]
         self.assertEqual(len(re.findall(r"(?m)^### Module \d+ — ", module_text)), 9)
-        self.assertEqual(len(re.findall(r"(?m)^\d+\. ", module_text)), 61)
+        self.assertEqual(len(re.findall(r"(?m)^\d+\. ", module_text)), 63)
         for number, lesson_title in (
             (2, "2. **Delivery models and responsibility boundaries**"),
-            (3, "5. **Saturation and autoscaling limits**"),
+            (3, "5. **Fixed capacity, vertical changes and saturation**"),
+            (3, "6. **Bounded horizontal scaling and ready capacity**"),
+            (3, "8. **RTO, RPO and consistent recovery points**"),
+            (3, "9. **Independently verified restore**"),
             (8, "2. **Compare delivery cost and decision sensitivity**"),
         ):
             module = module_text.split(f"### Module {number} — ", 1)[1].split(
@@ -476,6 +484,32 @@ class SYSProgramConsistencyTests(unittest.TestCase):
         self.assertIn("134 learning outcomes and 51 required summative assessments", catalog)
         self.assertIn("Architecture and delivery-model decision (`SYS8-AS6`)", catalog)
         self.assertNotIn("SYS8-AS1", catalog)
+
+    def test_separated_storage_and_workload_instruction(self):
+        for code, number, count, titles in (
+            ("SYS5", 5, 68, (
+                "5. **Checked sparse index lookup**",
+                "6. **Optional Bloom filters and membership limits**",
+            )),
+            ("SYS7", 2, 61, (
+                "3. **Open-loop and closed-loop arrivals**",
+                "4. **Coordinated omission and delayed observations**",
+            )),
+        ):
+            with self.subTest(course=code):
+                source = read(SYS / f"{code}.md")
+                modules = source.split("\n## Modules\n", 1)[1].split(
+                    "\n## Completion requirements\n", 1
+                )[0]
+                self.assertEqual(len(re.findall(r"(?m)^\d+\. ", modules)), count)
+                module = modules.split(f"### Module {number} — ", 1)[1].split(
+                    f"### Module {number + 1} — ", 1
+                )[0]
+                for title in titles:
+                    self.assertIn(title, module)
+                self.assertLess(module.index(titles[0]), module.index(titles[1]))
+                if code == "SYS5":
+                    self.assertIn("a Bloom filter implementation remains optional", module)
 
     def test_capstone_admission_and_graduation_are_independent(self):
         source = read(SYS / "SYS9.md")
