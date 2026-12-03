@@ -133,7 +133,9 @@ class SYSProgramConsistencyTests(unittest.TestCase):
                 self.assertTrue(assessments)
                 self.assertEqual(
                     [x[0] for x in assessments],
-                    [f"{code}-AS{i}" for i in range(1, len(assessments) + 1)],
+                    (["SYS1-AS5", "SYS1-AS2", "SYS1-AS3", "SYS1-AS4"]
+                     if code == "SYS1" else
+                     [f"{code}-AS{i}" for i in range(1, len(assessments) + 1)]),
                 )
                 covered = set()
                 for id_, block in assessments:
@@ -160,6 +162,102 @@ class SYSProgramConsistencyTests(unittest.TestCase):
             f"**{total_outcomes} learning outcomes and "
             f"{total_assessments} required summative assessments**", catalog
         )
+
+    def test_sys1_linking_competency_and_assessment_successor(self):
+        source = read(SYS / "SYS1.md")
+        blocks = dict(assessment_blocks(source, "SYS1"))
+        self.assertEqual(list(blocks), [
+            "SYS1-AS5", "SYS1-AS2", "SYS1-AS3", "SYS1-AS4",
+        ])
+        self.assertEqual(source.count("SYS1-AS1"), 1)
+        self.assertIn("replaces historical SYS1-AS1 with SYS1-AS5", source)
+        self.assertIn("Current completion requires AS2–AS5", source)
+        self.assertIn("SYS1-AS2, SYS1-AS3 and SYS1-AS5", blocks["SYS1-AS4"])
+        self.assertIn("**all twelve course outcomes**", source)
+        self.assertEqual(metadata(source, "Duration"), "12–16 weeks")
+        self.assertEqual(metadata(source, "Prerequisites"),
+                         "[SEF10](../SEF/SEF10.md) (completed SEF)")
+        module_text = source.split("\n## Modules\n", 1)[1].split(
+            "\n## Completion requirements\n", 1
+        )[0]
+        self.assertEqual(len(re.findall(r"(?m)^### Module \d+ — ", module_text)), 7)
+        self.assertEqual(len(re.findall(r"(?m)^\d+\. ", module_text)), 37)
+        module = module_text.split("### Module 2 — ", 1)[1].split(
+            "### Module 3 — ", 1
+        )[0]
+        self.assertIn("- SYS1-O12", module.split("#### Lessons")[0])
+        self.assertIn("2. **Archive and shared-library resolution**", module)
+        self.assertIn("3. **Link-time and loader diagnosis**", module)
+        block = blocks["SYS1-AS5"]
+        self.assertEqual(
+            re.findall(r"SYS1-O\d+", re.search(
+                r"(?m)^  - \*\*Outcomes:\*\* (.+)$", block
+            ).group(1)),
+            ["SYS1-O1", "SYS1-O2", "SYS1-O3", "SYS1-O6", "SYS1-O8", "SYS1-O12"],
+        )
+        required = {
+            "Work": (
+                "nested calls, a struct and an indexed memory access",
+                "compare two optimization settings",
+                "register/stack changes, preserved state, layout/endianness",
+                "missing mapping, denied access and mapping-change/invalidation",
+                "compiler, linker, object format, target ABI and tool versions",
+                "expected output and relevant symbol/provider relationships before inspection",
+                "a relocatable caller and provider, an archive, a shared library",
+                "one linked to the archive and one to the shared library",
+                "explicit archive selection",
+                "no fully static system-library installation is required",
+                "actual object/archive/shared-library symbols",
+                "a relevant relocation and final executable dependency metadata",
+                "independent oracle for both variants",
+                "controlled unresolved-symbol link failure",
+                "actual diagnostic and object/provider symbol evidence",
+                "repair the actual cause, rebuild and check the expected output",
+                "controlled runtime search location",
+                "without altering system libraries or global loader configuration",
+                "restore it and verify recovery",
+                "compare with the archive-linked variant",
+                "cannot replace the local build, inspection, diagnosis and verified result",
+            ),
+            "Criteria": (
+                "local binary can be rebuilt",
+                "same defined observable behavior is checked across optimization settings",
+                "Missing page, TLB miss, access denial and C pointer invalidity",
+                "ISO C, compiler, ABI, ISA, microarchitecture or OS",
+                "selected archive member and dynamic dependency",
+                "Both variants are built and run successfully",
+                "independently derived output expectation",
+                "failed link from a successfully linked executable failing during loading",
+                "actual before/after results",
+                "does not establish that all dependencies are static",
+                "changed provider or dependency condition",
+            ),
+            "Evidence": (
+                "Source/inputs and independent expected outputs",
+                "annotated machine-state trace",
+                "hand-computed layout and translation tables",
+                "at least one locally compiled binary must be inspected",
+                "library/caller sources",
+                "independent symbol and output predictions",
+                "versioned build commands",
+                "artifact and symbol/relocation excerpts",
+                "archive member and runtime dependency comparison",
+                "actual failure diagnostics",
+                "repaired build/run results",
+                "No additional summative submission",
+            ),
+        }
+        for field, phrases in required.items():
+            clause = re.search(
+                rf"(?m)^  - \*\*{field}:\*\* (.+)$", block
+            ).group(1)
+            for phrase in phrases:
+                with self.subTest(field=field, phrase=phrase):
+                    self.assertIn(phrase, clause)
+        catalog = read(CATALOG)
+        self.assertIn("132 learning outcomes and 51 required summative assessments", catalog)
+        self.assertIn("Machine/ABI and linking trace (`SYS1-AS5`)", catalog)
+        self.assertNotIn("SYS1-AS1", catalog)
 
     def test_capstone_admission_and_graduation_are_independent(self):
         source = read(SYS / "SYS9.md")

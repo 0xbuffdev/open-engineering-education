@@ -20,7 +20,7 @@ Practical work uses nonprivileged Linux, a C compiler, Rust/Cargo and learner-ow
 
 By the end of the core program, the learner can:
 
-- Trace compiled software through machine instructions, ABI, architectural memory and translation, identifying the limits of microarchitectural models and measurements.
+- Trace compiled software through linking, machine instructions, ABI, architectural memory and translation, identifying the limits of microarchitectural models and measurements.
 - Implement resource-safe Rust systems components, explain ownership/borrowing and diagnose C/Rust and OS boundary failures.
 - Trace kernel traps, scheduling, paging, filesystem/device I/O and protection using reproducible educational OS models.
 - Construct and verify concurrent components through explicit synchronization invariants, atomic memory-order reasoning, progress conditions and measured contention.
@@ -37,7 +37,7 @@ Each capability is assessed in its owning course. The table points to the requir
 
 | Graduate capability | Primary owner | Required assessed evidence |
 | --- | --- | --- |
-| Compiled execution, ABI, cache, TLB and machine reasoning | [SYS1](SYS1.md) | Machine/ABI trace, cache/TLB simulator, controlled measurements and unseen diagnosis (`SYS1-AS1`–`SYS1-AS4`) |
+| Compiled execution, ABI, linking, cache, TLB and machine reasoning | [SYS1](SYS1.md) | Machine/ABI and linking trace (`SYS1-AS5`), cache/TLB simulator, controlled measurements and unseen diagnosis (`SYS1-AS2`–`SYS1-AS4`) |
 | Rust systems resource ownership and C/Rust comparison | [SYS2](SYS2.md) | Rust contracts, C/Rust behavior, child supervision, integrated Unix utility and unfamiliar repair (`SYS2-AS1`–`SYS2-AS5`) |
 | Kernel privilege, scheduling, memory, filesystem and devices | [SYS10](SYS10.md) | Source-grounded kernel traces, scheduler and memory models, file/device pathway and technical defense (`SYS10-AS1`–`SYS10-AS5`) |
 | Synchronization, atomic ordering and bounded concurrent progress | [SYS3](SYS3.md) | Synchronization/atomic reasoning, multi-producer/consumer component, contention study and unknown-case defense (`SYS3-AS1`–`SYS3-AS5`) |
@@ -87,7 +87,7 @@ SYS1–SYS8 + SYS10 → SYS9
 
 ## How the courses develop competence
 
-- **Machine, Rust and OS internals (SYS1, SYS2, SYS10):** SYS1 develops ISA/ABI, cache/TLB models and machine evidence beyond SEF. SYS2 is the first *fully taught and assessed Rust foundation*, covering Cargo, ownership, fallible APIs, C/Rust comparisons and multi-child Linux supervision. SYS10 owns kernel traps, scheduling, paging, filesystem/device pathways, protection and virtualization before SYS3 introduces advanced concurrency. Stable IDs indicate course identity rather than study order. No early course silently assumes Rust or kernel internals.
+- **Machine, Rust and OS internals (SYS1, SYS2, SYS10):** SYS1 develops ISA/ABI, archive/shared-library resolution and diagnosis, cache/TLB models and machine evidence beyond SEF. SYS2 is the first *fully taught and assessed Rust foundation*, covering Cargo, ownership, fallible APIs, C/Rust comparisons and multi-child Linux supervision. SYS10 owns kernel traps, scheduling, paging, filesystem/device pathways, protection and virtualization before SYS3 introduces advanced concurrency. Stable IDs indicate course identity rather than study order. No early course silently assumes Rust or kernel internals.
 - **Parallel specialist branches (SYS3–SYS5):** SYS3 owns threads, memory ordering, synchronization and progress; SYS4 advances from SEF7 loopback exercises to scalable multi-client protocols and load control; SYS5 owns persistent formats, WAL ordering, indexing, compaction and crash state. SYS4 and SYS5 may proceed in parallel after SYS3.
 - **Distributed correctness and performance (SYS6–SYS7):** SYS6 combines networking and storage into bounded replicated systems, client histories, fault models, log safety and recovery. SYS7 is separately available after SYS3/SYS4, measuring real bottlenecks and invalidating performance hypotheses rather than merely optimizing for a score.
 - **Production and cumulative defense (SYS8–SYS9):** SYS8 translates known reliability and measurement models into capacity decisions, service operations, release/rollback and incident readiness. SYS9 integrates relevant prior depth in one justified system; it does not demand a feature checklist reproducing every predecessor's final assessment.
@@ -98,7 +98,7 @@ Cross-cutting reasoning about security, privacy, accessibility, responsible expe
 
 Adding the published durations gives **148–192 course-weeks**, or approximately **1,480–2,880 focused hours** at 10–15 hours a week. These totals estimate work, not calendar time to graduation. SYS4 and SYS5 can run in parallel after SYS3, and SYS7 can begin after SYS3 and SYS4. SYS6 requires SYS4 and SYS5; SYS8 requires SYS6 and SYS7. Projects, debugging and reviewer feedback may take longer than the estimates. Future revisions should use real learner timing evidence.
 
-The ten courses publish **131 learning outcomes and 51 required summative assessments**. Work may reuse an implementation when each outcome receives an independent assessment decision. Individual course files define the actual Work, Criteria and Evidence.
+The ten courses publish **132 learning outcomes and 51 required summative assessments**. Work may reuse an implementation when each outcome receives an independent assessment decision. Individual course files define the actual Work, Criteria and Evidence.
 
 ## Format, readiness and independent study
 
