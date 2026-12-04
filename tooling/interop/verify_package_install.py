@@ -109,6 +109,20 @@ def contents_ok(wheel: Path, archive: Path) -> None:
                 raise AssertionError(f"sdist missing {required}")
 
 
+def verify_sef1_acceptance_identities(body: dict) -> None:
+    """Guard the reviewed current SEF1 contract, including successor AS4."""
+    expected_outcomes = [f"SEF1-O{i}" for i in range(1, 9)]
+    expected_assessments = ["SEF1-AS1", "SEF1-AS2", "SEF1-AS4"]
+    outcomes = [item["id"] for item in body["outcomes"]]
+    assessments = [item["id"] for item in body["assessments"]]
+    if outcomes != expected_outcomes or assessments != expected_assessments:
+        raise AssertionError(
+            "current SEF1 acceptance identities changed: "
+            f"outcomes={outcomes!r}; expected={expected_outcomes!r}; "
+            f"assessments={assessments!r}; expected={expected_assessments!r}"
+        )
+
+
 def verify(wheel: Path, archive: Path, source: Path) -> dict:
     """Install package outside repository, run from a signed local release.
 
@@ -201,8 +215,7 @@ def verify(wheel: Path, archive: Path, source: Path) -> dict:
             body["course"]["code"] != "SEF1" or
             body["validation"]["manualReviewRequired"] is not True):
             raise AssertionError("wheel exported incorrect v2 academic release identity")
-        if (len(body["outcomes"]), len(body["assessments"])) != (7, 3):
-            raise AssertionError("current SEF1 acceptance identities changed")
+        verify_sef1_acceptance_identities(body)
 
         context = run(executable, "assessment-context", "SEF1", *args,
                       "--output", "-", cwd=outside, env=safe_env)
