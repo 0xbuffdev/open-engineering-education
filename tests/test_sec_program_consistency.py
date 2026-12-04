@@ -214,6 +214,59 @@ class SECProgramConsistencyTests(unittest.TestCase):
             catalog,
         )
 
+
+    def test_distinct_instructional_objectives_follow_preparation(self):
+        pairs = (
+            ("SEC1", "Treatments, owners and residual exposure",
+             "Legitimate access and accessible recovery"),
+            ("SEC2", "Authorized targets and controlled fixtures",
+             "Independent security oracles"),
+            ("SEC2", "Independent security oracles",
+             "Read a functioning service before attacking it"),
+            ("SEC2", "Permitted WebSocket baseline",
+             "WebSocket session and subscription authority"),
+            ("SEC2", "Relational keys and independent protected-state expectations",
+             "SQL structure versus parameter values"),
+            ("SEC3", "Instrumented harness preflight",
+             "Coverage-guided inputs and minimized failures"),
+            ("SEC4", "Ingress, egress and management-plane choices",
+             "Link attachment and routed isolation evidence"),
+            ("SEC5", "Vetted AEAD library setup and known-answer preflight",
+             "Real AEAD library behavior"),
+            ("SEC5", "Random nonce collision reasoning",
+             "Nonce uniqueness, restart and multi-writer hazards"),
+            ("SEC6", "Safe policy and release rollback",
+             "Queued promotion and uncertain release state"),
+            ("SEC8", "Training, inference, retrieval and trusted action",
+             "What is and is not an AI trust boundary"),
+            ("SEC8", "Corpus and metadata poisoning",
+             "Training, corpus and inference evidence distinctions"),
+            ("SEC10", "Recovery can downgrade a strong login",
+             "Accessible recovery without weaker verification"),
+            ("SEC13", "Where authority crosses the real system",
+             "Deferred work, cancellation and effect acknowledgment"),
+            ("SEC13", "Delivery histories and consistency boundaries",
+             "Duplicate, replayed and reordered work"),
+            ("SEC14", "Data subject, purpose and lineage identity",
+             "Record relationships and independent copy-state expectations"),
+            ("SEC14", "Record relationships and independent copy-state expectations",
+             "Atomicity and partial propagation"),
+            ("SEC14", "Rights and exceptions without legal overclaim",
+             "Accessible subject-request status and escalation"),
+        )
+        for code, first, second in pairs:
+            with self.subTest(course=code, objective=first):
+                source = read(SEC / f"{code}.md")
+                modules = source.split("\n## Modules\n", 1)[1].split(
+                    "\n## Completion requirements\n", 1
+                )[0]
+                matching = [block for block in re.split(r"(?m)^### Module ", modules)
+                            if f"**{first}**" in block]
+                self.assertEqual(len(matching), 1)
+                titles = re.findall(r"(?m)^\d+\. \*\*(.*?)\*\* — ", matching[0])
+                self.assertIn(second, titles)
+                self.assertEqual(titles.index(second), titles.index(first) + 1)
+
     def test_capstone_and_documentation_are_current(self):
         catalog = read(SEC / "README.md")
         index = read(ROOT / "curriculum" / "README.md")
