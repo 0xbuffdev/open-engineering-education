@@ -24,6 +24,8 @@ These exact files were published in the [Toolkit GitHub Release](https://github.
 
 The first published curriculum release ID is `2026.11.1`. The successful [three-platform candidate run](https://github.com/0xbuffdev/open-engineering-education/actions/runs/44997272152) used the exact source commit below. Future release IDs must be new; never reuse an allocated or withdrawn ID.
 
+Before preparing a new release, run [Toolkit and release validation](../.github/workflows/release-validation.yml) on the reviewed release source. For curriculum-only edits, dispatch it manually and record the run's exact source commit. Routine CI validates source contracts and representative exports; it does not rerun every cross-platform release test. Retain the applicable manifest, archive, installed consumer, interoperability, independent readiness and package evidence for review. Successful test runs do not authorize publication.
+
 Use [Unsigned OEE curriculum release candidate](../.github/workflows/curriculum-official-candidate.yml)
 on the repository's **main** branch with these exact workflow inputs:
 

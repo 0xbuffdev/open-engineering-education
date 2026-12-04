@@ -68,7 +68,7 @@ and carries no approval signature, archive or release URL.
   rejects invalid versions and digests, unknown/missing courses, catalog drift,
   linked assessment-brief gaps, symlink and traversal references, source
   mismatch, noncanonical manifests, oversize files and incomplete criteria.
-- **CI:** [curriculum-release-manifest.yml](../.github/workflows/curriculum-release-manifest.yml)
+- **CI:** [release-validation.yml](../.github/workflows/release-validation.yml)
   runs synthetic and full-current-source checks on Windows, macOS and Linux,
   compares candidate JSON bytes, and publishes **no release artifacts**.
 

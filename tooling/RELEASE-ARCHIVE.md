@@ -135,7 +135,7 @@ modified claims/archives, duplicate/extra entries, traversal, absolute
 paths, symlinks, modified TAR metadata, release ID collision, existing
 store corruption and repeated-install refusal.
 
-The [REL-I02 CI workflow](../.github/workflows/curriculum-release-archive.yml)
+The [REL-I02 CI workflow](../.github/workflows/release-validation.yml)
 builds a **test-only complete 76-course candidate**, verifies it with an
 ephemeral non-release Ed25519 key, installs it offline, then compares
 candidate TAR bytes across Linux, Windows and macOS. Ephemeral private keys

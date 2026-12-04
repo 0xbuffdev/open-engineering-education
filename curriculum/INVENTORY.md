@@ -2,7 +2,7 @@
 
 Curriculum pull requests and changes to `main` produce a derived inventory of published course sources and structural checks. Course definitions and program catalogs in this repository remain authoritative. This page explains the report; it does not maintain a second curriculum registry.
 
-- [Inventory workflow and run history](https://github.com/0xbuffdev/open-engineering-education/actions/workflows/curriculum-inventory.yml)
+- [Inventory workflow and run history](https://github.com/0xbuffdev/open-engineering-education/actions/workflows/ci.yml)
 - Each run contains the complete per-course matrix in the **job summary** and downloadable `inventory.md` and `inventory.json` artifacts.
 - The report is tied to an exact 40-character source commit SHA. Existing source files identify their paths at that commit. Pending PRs are annotated separately, with their head SHAs, and **are not treated as merged curriculum**.
 

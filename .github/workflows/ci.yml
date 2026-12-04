@@ -1,0 +1,153 @@
+name: OEE CI
+
+# Routine source validation. Cross-platform release evidence is separate.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  signed-off-by:
+    name: Signed-off-by
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - name: Every commit must carry a Signed-off-by line
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          fail=0
+          for sha in $(git rev-list --no-merges "$BASE_SHA..$HEAD_SHA"); do
+            if ! git log -1 --format=%B "$sha" | grep -qE '^Signed-off-by: .+ <.+>$'; then
+              echo "::error::Commit $sha is missing a Signed-off-by line. Amend with: git commit --amend -s --no-edit"
+              fail=1
+            fi
+          done
+          if [ "$fail" -eq 0 ]; then
+            echo "All commits carry a Signed-off-by line (see DCO.md)."
+          fi
+          exit "$fail"
+
+  validate:
+    name: Documentation and curriculum validation
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install test-only signature verification dependency
+        run: python -m pip install "cryptography>=44,<50"
+      - name: Check relative links and anchors
+        run: python3 scripts/check-links
+      - name: Lint Markdown
+        run: npx --yes markdownlint-cli2@0.24.0
+      - name: Reject non-public planning links
+        run: python3 scripts/check-public-docs.py
+      - name: Run repository regression suite once
+        run: python3 -m unittest discover -s tests -p 'test_*.py' -v
+      - name: Validate SEF and APP catalog contracts
+        run: |
+          python3 scripts/check-sef-curriculum.py
+          python3 scripts/check-app-curriculum.py
+      - name: Require every published course to pass the current source contract
+        run: python3 scripts/check-outcome-curriculum.py --all
+      - name: Verify representative v0.2.0 exports at this commit
+        run: |
+          REVISION="$(git rev-parse HEAD)"
+          for COURSE in SEF1 SEF10 APP1 APP17 SYS1 AI1 SEC1 SEC9; do
+            python3 -m tooling.oee_toolkit._publisher_cli check \
+              --repo . --revision "$REVISION" --course "$COURSE"
+            python3 -m tooling.oee_toolkit._publisher_cli export \
+              --repo . --revision "$REVISION" --course "$COURSE" \
+              --output "$RUNNER_TEMP/$COURSE.json"
+            python3 -m json.tool "$RUNNER_TEMP/$COURSE.json" > /dev/null
+          done
+      - name: Verify every published course passes the current source contract
+        run: |
+          python3 - <<'PY'
+          import json
+          import subprocess
+
+          revision = subprocess.check_output(
+              ["git", "rev-parse", "HEAD"], text=True
+          ).strip()
+          result = subprocess.run(
+              ["python3", "-m", "tooling.oee_toolkit._publisher_cli", "check",
+               "--repo", ".", "--revision", revision, "--all", "--json"],
+              capture_output=True, text=True, check=False,
+          )
+          payload = json.loads(result.stdout)
+          assert payload["structuralOutcome"] == "passed", payload
+          assert result.returncode == 0, result.stderr
+          assert not payload["checksSkipped"], payload
+          print(f"{len(payload['courses'])} current course sources checked successfully.")
+          PY
+
+  inventory:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Generate commit-pinned reports and annotate pending PRs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 scripts/curriculum_inventory.py \
+            --include-open-prs --output-dir "$RUNNER_TEMP/oee-inventory"
+          cat "$RUNNER_TEMP/oee-inventory/inventory.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: Require complete current-format course coverage
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          report_path = Path(os.environ["RUNNER_TEMP"]) / "oee-inventory" / "inventory.json"
+          report = json.loads(report_path.read_text(encoding="utf-8"))
+          problems = []
+          for program in report["programs"]:
+              if not program["catalog_present"] or program["issues"]:
+                  problems.append(f'{program["program"]}: {program["issues"] or "missing catalog"}')
+          published = 0
+          for course in report["courses"]:
+              if course["format"] == "pending_pr_unreviewed" and not course["source_sha"]:
+                  continue
+              published += 1
+              if (course["catalog"] != "listed"
+                      or course["format"] != "v0.2.0"
+                      or course["structural_validation"] != "passed"
+                      or course["prerequisite_issues"]
+                      or course["structural_errors"]):
+                  problems.append(f'{course["code"]}: source, catalog or prerequisite validation failed')
+          if not published:
+              problems.append("No published courses found")
+          if problems:
+              raise SystemExit("\n".join(problems))
+          print(f"{published} published courses agree with their catalogs and current format.")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: oee-curriculum-inventory
+          path: ${{ runner.temp }}/oee-inventory/
+          if-no-files-found: error
