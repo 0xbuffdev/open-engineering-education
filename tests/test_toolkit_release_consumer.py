@@ -23,6 +23,7 @@ from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 import test_curriculum_release_manifest as fixtures
 from tooling.oee_toolkit.core import canonical_json
 from tooling.oee_toolkit.assessment_context import export_assessment_context
+from tooling.oee_toolkit.navigation import export_navigation
 from tooling.oee_toolkit.release_archive import (
     build_archive, install_verified_archive, sign_candidate,
 )
@@ -168,6 +169,78 @@ class OfflineReleaseConsumerTests(unittest.TestCase):
             "formatVersion": 1, "releaseId": "2026.11.1", "manifestSha256": digest,
         }))
         source = resolve_release(lock, store)
+        # All 76 courses in the exact published curriculum, verified through
+        # a disposable signature. This is not steward-signature acceptance.
+        with patch.object(ReleaseSource, "_git", side_effect=AssertionError("Git forbidden")):
+            navigation = export_navigation(source)
+            self.assertEqual(canonical_json(navigation),
+                             canonical_json(export_navigation(source)))
+        self.assertEqual(navigation["navigationVersion"], 1)
+        self.assertEqual(navigation["source"]["manifestSha256"], digest)
+        self.assertEqual(navigation["source"]["originCommit"], revision)
+        programs = navigation["programs"]
+        self.assertEqual([p["code"] for p in programs], ["SEF", "APP", "SYS", "AI", "SEC"])
+        expected = [
+            [1, 2, 11, 3, 4, 5, 8, 6, 7, 9, 10],
+            [1, 17, 18, 19, 4, 2, 21, 20, 3, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16],
+            [1, 2, 10, 3, 4, 5, 6, 7, 8, 9],
+            list(range(1, 21)),
+            [1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14, 9],
+        ]
+        courses = {}
+        for program, order in zip(programs, expected):
+            self.assertEqual([c["code"] for c in program["courses"]],
+                             [program["code"] + str(i) for i in order])
+            for course in program["courses"]:
+                code = course["code"]
+                courses[code] = course
+                path = course["location"]["path"]
+                text = source.read_file(path)
+                self.assertEqual(course["courseSha256"], hashlib.sha256(text.encode()).hexdigest())
+                lines = text.split("\n")
+                self.assertTrue(lines[course["location"]["line"] - 1].startswith("# " + code))
+                self.assertEqual(course["prerequisites"],
+                                 export_release_course(source, code)["course"]["prerequisites"])
+                for module in course["modules"]:
+                    self.assertTrue(lines[module["location"]["line"] - 1].startswith(
+                        f"### Module {module['number']} "))
+                    for lesson in module["lessons"]:
+                        self.assertTrue(lines[lesson["location"]["line"] - 1].startswith(
+                            f"{lesson['ordinal']}. "))
+                        self.assertTrue(lesson["title"])
+        self.assertEqual(len(courses), 76)
+        self.assertEqual(sum(c["membership"] == "elective" for c in courses.values()), 11)
+        self.assertEqual(courses["SEF1"]["prerequisites"], [])
+        self.assertIn("APP1", courses["SEC2"]["prerequisites"])
+        self.assertEqual(set(courses["AI16"]["prerequisites"]),
+                         {f"AI{i}" for i in range(1, 16)})
+        self.assertIn("verify AI1", courses["AI16"]["catalogPrerequisiteText"])
+        self.assertEqual(courses["SEF1"]["modules"][0]["lessons"][0]["title"],
+                         "From Bits to Computers")
+        args = ("--lock", str(lock), "--store", str(store))
+        first = self.cli("navigation", *args, "--output", "-")
+        self.assertEqual(first.returncode, 0, first.stderr)
+        self.assertEqual(json.loads(first.stdout), navigation)
+        output = self.directory / "navigation.json"
+        output.write_bytes(b"previous")
+        success = self.cli("navigation", *args, "--output", str(output))
+        self.assertEqual(success.returncode, 0, success.stderr)
+        self.assertEqual(output.read_bytes(), canonical_json(navigation))
+        protected = store / digest / "release.json"
+        protected_bytes = protected.read_bytes()
+        refused = self.cli("navigation", *args, "--output", str(protected))
+        self.assertEqual(refused.returncode, 1, refused.stderr)
+        self.assertEqual(protected.read_bytes(), protected_bytes)
+        # A modified installed byte must fail before replacing existing output.
+        course_file = store / digest / "curriculum/SEF/SEF1.md"
+        old_course = course_file.read_bytes()
+        course_file.write_bytes(old_course + b"\n")
+        try:
+            failed = self.cli("navigation", *args, "--output", str(output))
+            self.assertEqual(failed.returncode, 3, failed.stderr)
+            self.assertEqual(output.read_bytes(), canonical_json(navigation))
+        finally:
+            course_file.write_bytes(old_course)
         context = export_assessment_context(source, "SEF1")
         self.assertEqual(context["applicability"], "source-indexed")
         self.assertTrue(context["manualReviewRequired"])
