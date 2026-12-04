@@ -127,6 +127,7 @@ def export_navigation(source: ReleaseSource) -> dict:
     seen_programs = set()
     seen_courses = set()
     all_courses = {}
+    catalog_edges = {}
     for line, row, _ in rows:
         if row["Code"] == "**Total**":
             if line != rows[-1][0]:
@@ -193,8 +194,9 @@ def export_navigation(source: ReleaseSource) -> dict:
                 related = prerequisites(entry[prereq_column])
             except SourceError as exc:
                 fail(path, number, str(exc), exc.category)
-            if set(related) != set(data["prerequisites"]):
+            if not set(related) <= set(data["prerequisites"]):
                 fail(path, number, "catalog/course prerequisites disagree", "invalid_reference")
+            catalog_edges[code] = set(related)
             nav = data["navigation"]
             modules = [{**module, "lessons": [lesson_view(lesson)
                        for lesson in module["lessons"]]} for module in nav["modules"]]
@@ -238,6 +240,25 @@ def export_navigation(source: ReleaseSource) -> dict:
         if not ready:
             fail(root, 1, "cyclic prerequisite graph", "invalid_reference")
         pending = {code: deps - ready for code, deps in pending.items() if code not in ready}
+    # Explicit inherited prerequisites in course metadata may be broader
+    # than the direct catalog edges (e.g. SYS2 and SYS3). Require both an
+    # authored inclusion qualifier and reachability in the catalog graph.
+    for code, (_, _, course) in all_courses.items():
+        extra = set(course["prerequisites"]) - catalog_edges[code]
+        if not extra:
+            continue
+        reachable = set()
+        frontier = list(catalog_edges[code])
+        while frontier:
+            dep = frontier.pop()
+            if dep not in reachable:
+                reachable.add(dep)
+                frontier.extend(catalog_edges[dep])
+        if (not extra <= reachable or not re.search(
+                r"\b(?:including|includes|inherited)\b", course["prerequisiteText"], re.I)):
+            loc = course["catalogLocation"]
+            fail(loc["path"], loc["line"], "ambiguous catalog/course prerequisite scope",
+                 "invalid_reference")
     return {
         "navigationVersion": 1,
         "source": {"repository": REPOSITORY, "releaseId": source.release_id,
