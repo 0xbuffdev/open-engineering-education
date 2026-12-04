@@ -4,9 +4,9 @@
 
 ## Overview
 
-Security Engineering teaches learners to investigate and improve the security of software and the systems that run it. The sequence begins with threat modeling and application security, then develops native-code investigation, network controls, cryptography, cloud workload security and incident response. Later courses cover enterprise identity, endpoint defense, vulnerability management, security architecture and data privacy.
+Learn to investigate and improve the security of software and the systems that run it. Start with threat modeling and application security, then study native-code investigation, network controls, cryptography, cloud workload security and incident response. Later courses cover enterprise identity, endpoint defense, vulnerability management, security architecture and data privacy.
 
-Work is performed on owned or explicitly authorized systems and controlled training fixtures. Learners execute checks and repairs in free local environments where possible. For controls that require unavailable infrastructure, they analyze identified reference evidence and state what they could not execute. A written policy or a passing scan is never enough to establish that a control worked.
+Work on owned or explicitly authorized systems and controlled training fixtures. Execute checks and repairs in free local environments where possible. If a control requires unavailable infrastructure, analyze identified reference evidence and state what you could not execute. A written policy or a passing scan alone cannot establish that a control worked.
 
 ## Prerequisites
 
