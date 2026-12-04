@@ -1,6 +1,7 @@
 """Host interpreter and virtual environment portability in the wheel verifier."""
 from __future__ import annotations
 
+import re
 import subprocess
 from pathlib import Path
 from unittest import TestCase
@@ -42,3 +43,32 @@ class PackageVerifierEnvironmentTests(TestCase):
                 "--dist", "dist", "--python", "not-installed-python",
             ])
         self.assertEqual(result, 3)
+
+
+class PackageVerifierAcceptanceTests(TestCase):
+    def test_current_sef1_source_identities_are_accepted(self):
+        source = (verifier.ROOT / "curriculum" / "SEF" / "SEF1.md").read_text(
+            encoding="utf-8"
+        )
+        outcomes = re.findall(r"(?m)^- \*\*(SEF1-O\d+):\*\*", source)
+        assessments = re.findall(r"(?m)^- \*\*(SEF1-AS\d+)\*\* ", source)
+        body = {
+            "outcomes": [{"id": value} for value in outcomes],
+            "assessments": [{"id": value} for value in assessments],
+        }
+        verifier.verify_sef1_acceptance_identities(body)
+        self.assertEqual(outcomes[-1], "SEF1-O8")
+        self.assertEqual(assessments[-1], "SEF1-AS4")
+
+    def test_rejects_missing_outcomes_and_wrong_assessment_identity(self):
+        outcomes = [{"id": f"SEF1-O{i}"} for i in range(1, 9)]
+        assessments = [{"id": value} for value in ("SEF1-AS1", "SEF1-AS2", "SEF1-AS4")]
+        for invalid in (
+            {"outcomes": outcomes[:-1], "assessments": assessments},
+            {"outcomes": outcomes, "assessments": assessments[:-1] + [{"id": "SEF1-AS3"}]},
+            {"outcomes": outcomes[:-1] + [outcomes[0]], "assessments": assessments},
+        ):
+            with self.subTest(body=invalid):
+                with self.assertRaisesRegex(AssertionError, "acceptance identities changed"):
+                    verifier.verify_sef1_acceptance_identities(invalid)
+
