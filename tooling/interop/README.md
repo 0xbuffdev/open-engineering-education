@@ -5,7 +5,7 @@ exports and an independently pinned OEE Workspace consumer. The active
 installed Toolkit uses only offline digest-locked release exports v2;
 see [REL-I03](../RELEASE-CONSUMER.md). The Toolkit architecture was accepted in
 [RFC 0002](../../rfcs/0002-toolkit-stewardship-and-licensing.md).
-These historical regression checks do not publish a release, establish educational conformance or promote a course's readiness status. The [Toolkit `0.1.0`](https://github.com/0xbuffdev/open-engineering-education/releases/tag/toolkit-v0.1.0) and [signed curriculum `2026.11.1`](https://github.com/0xbuffdev/open-engineering-education/releases/tag/curriculum-2026.11.1) have separately approved [release evidence](../RELEASE-DECISION.md) and [package validation](../../.github/workflows/toolkit-package.yml).
+These historical regression checks do not publish a release, establish educational conformance or promote a course's readiness status. The [Toolkit `0.1.0`](https://github.com/0xbuffdev/open-engineering-education/releases/tag/toolkit-v0.1.0) and [signed curriculum `2026.11.1`](https://github.com/0xbuffdev/open-engineering-education/releases/tag/curriculum-2026.11.1) have separately approved [release evidence](../RELEASE-DECISION.md) and [package validation](../../.github/workflows/release-validation.yml).
 
 ## Immutable source and generated fixtures
 
@@ -47,7 +47,7 @@ assessments are pedagogically equivalent after a criteria change.
 
 The fixture manifest pins Workspace commit `8855b21d5cbe784e004664625f21cab55f0bf833`, with source-revision exports and resource-map schema v2. These tests preserve historical regression evidence only. The published [Workspace `v0.1.0`](https://github.com/0xbuffdev/oee-workspace/releases/tag/v0.1.0) uses the signed curriculum, Toolkit exportVersion 2 and resource-map schema v3. Its [official smoke workflow](https://github.com/0xbuffdev/oee-workspace/actions/workflows/official-release-smoke.yml) verifies the current consumer separately.
 
-The [interoperability workflow](../../.github/workflows/toolkit-interop.yml) checks out that historical Workspace commit by its exact recorded revision, never moving Workspace `main`. It tests old fixtures without introducing an old-format runtime reader.
+The [interoperability workflow](../../.github/workflows/release-validation.yml) checks out that historical Workspace commit by its exact recorded revision, never moving Workspace `main`. It tests old fixtures without introducing an old-format runtime reader.
 It runs `scripts/verify-oee-export.py` from that Workspace source
 against real committed OEE golden exports and requires:
 

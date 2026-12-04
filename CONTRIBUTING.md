@@ -160,3 +160,7 @@ The following do not belong in this repository:
 - Contributions for which the submitter cannot establish the right to submit the work under the applicable license.
 
 For questions about scope or procedure, open an issue before investing in a large change.
+
+## Continuous integration
+
+[OEE CI](.github/workflows/ci.yml) runs documentation, DCO (pull requests only), curriculum source and inventory checks. The full Python regression suite runs once per routine CI run. [Toolkit and release validation](.github/workflows/release-validation.yml) runs cross-platform release and interoperability checks for relevant tooling changes or manual dispatch. Run it on the reviewed source before a release, even when only curriculum content changed. The unsigned curriculum candidate and release citation workflows retain separate manual or release-event triggers. See [release publication](tooling/RELEASE-PUBLICATION.md) for publication safeguards.

@@ -124,7 +124,7 @@ lock mismatch, unlisted paths, symlinked cache entries, missing releases,
 atomic output preservation, deterministic v2 exports, authored assessment
 locations and structurally complete course inspection without Git.
 
-The [cross-platform workflow](../.github/workflows/toolkit-release-consumer.yml)
+The [cross-platform workflow](../.github/workflows/release-validation.yml)
 builds a disposable 76-course snapshot from exact publisher-side Git
 source, signs with a **test-only** key, securely installs locally, then
 exports format-2 SEF1 and checks all courses on Linux, macOS and Windows.

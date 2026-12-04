@@ -59,7 +59,7 @@ The verifier installs the built wheel in an isolated environment outside
 this source repository, exercises the `oee-toolkit` CLI against a disposable, signed and locally installed
 release, compares v2 exports byte-for-byte with the source consumer CLI, and checks
 software-license attribution and source-archive contents. The
-[`toolkit-package.yml`](../.github/workflows/toolkit-package.yml) workflow
+[`release-validation.yml`](../.github/workflows/release-validation.yml) workflow
 repeats the test on Linux, macOS and Windows; it has no publishing
 permissions or registry credentials.
 
