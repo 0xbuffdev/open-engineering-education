@@ -133,6 +133,36 @@ class SECPrerequisiteClosureTests(unittest.TestCase):
             found, {p.stem for p in SEC.glob("SEC[0-9]*.md")}
         )
 
+
+    def test_current_program_required_route_and_direct_edges(self):
+        expected = {
+            "SEC1": ("SEF10",),
+            "SEC2": ("SEC1", "APP1"),
+            "SEC3": ("SEC1",),
+            "SEC4": ("SEC2",),
+            "SEC5": ("SEC1",),
+            "SEC6": ("SEC4",),
+            "SEC7": ("SEC6",),
+            "SEC8": ("SEC7",),
+            "SEC10": ("SEC4",),
+            "SEC11": ("SEC7", "SEC10"),
+            "SEC12": ("SEC11",),
+            "SEC13": ("SEC6", "SEC10"),
+            "SEC14": ("SEC5", "SEC13"),
+        }
+        self.assertEqual(
+            {path.stem for path in SEC.glob("SEC[0-9]*.md")},
+            set(expected) | {"SEC9"},
+        )
+        for code, direct in expected.items():
+            with self.subTest(course=code):
+                self.assertEqual(direct_prerequisites(code), direct)
+        self.assertEqual(direct_prerequisites("APP1"), ("SEF10",))
+        self.assertEqual(
+            inherited_prerequisites("SEC9"),
+            set(expected) | {"APP1"} | {f"SEF{i}" for i in range(1, 12)},
+        )
+
     def test_sec9_remains_an_explicit_completion_gate(self):
         # Unlike knowledge prerequisites, every required core completion must
         # be reviewed individually before assessment of the SEC9 capstone.

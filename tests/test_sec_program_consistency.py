@@ -142,6 +142,78 @@ class SECProgramConsistencyTests(unittest.TestCase):
                     evaluated.update(refs)
                 self.assertEqual(evaluated, known)
 
+
+    def test_catalog_assessment_ownership_and_workload(self):
+        catalog = read(SEC / "README.md")
+        rows = ROW.findall(catalog)
+        order = tuple(row[0] for row in rows)
+        self.assertEqual(order, (
+            "SEC1", "SEC2", "SEC3", "SEC4", "SEC5", "SEC6", "SEC7", "SEC8",
+            "SEC10", "SEC11", "SEC12", "SEC13", "SEC14", "SEC9",
+        ))
+        owners = re.findall(
+            r"(?m)^\| [^|\n]+ \| \[(SEC\d+)\]\(\1\.md\) \| ([^|]+) \|$",
+            catalog,
+        )
+        self.assertEqual(tuple(code for code, _ in owners), order)
+        owner_map = dict(owners)
+        outcomes = assessments = 0
+        weeks_low = weeks_high = hours_low = hours_high = 0
+        for code in order:
+            with self.subTest(course=code):
+                source = read(SEC / f"{code}.md")
+                ids = re.findall(rf"(?m)^- \*\*({code}-AS\d+)\*\* — ", source)
+                self.assertTrue(ids)
+                self.assertEqual(len(ids), len(set(ids)))
+                self.assertEqual(
+                    re.findall(r"SEC\d+-AS\d+", owner_map[code]), ids
+                )
+                outcomes += len(re.findall(
+                    rf"(?m)^- \*\*{code}-O\d+:\*\*", source
+                ))
+                assessments += len(ids)
+                duration = re.fullmatch(r"(\d+)–(\d+) weeks", meta(source, "Duration"))
+                weekly = re.search(r"(\d+)–(\d+) focused hours", meta(source, "Expected workload"))
+                self.assertIsNotNone(duration, code)
+                self.assertIsNotNone(weekly, code)
+                low, high = map(int, duration.groups())
+                weekly_low, weekly_high = map(int, weekly.groups())
+                self.assertLessEqual(low, high)
+                self.assertLessEqual(weekly_low, weekly_high)
+                weeks_low += low
+                weeks_high += high
+                hours_low += low * weekly_low
+                hours_high += high * weekly_high
+        self.assertIn(
+            f"**{outcomes} learning outcomes and {assessments} "
+            "required summative assessments**", catalog
+        )
+        self.assertIn(f"**{weeks_low}–{weeks_high} course-weeks**", catalog)
+        self.assertIn(f"**{hours_low:,}–{hours_high:,} focused hours**", catalog)
+        app = read(ROOT / "curriculum" / "APP" / "APP1.md")
+        app_duration = re.fullmatch(r"(\d+)–(\d+) weeks", meta(app, "Duration"))
+        app_weekly = re.search(r"(\d+)–(\d+) focused hours", meta(app, "Expected workload"))
+        self.assertIsNotNone(app_duration)
+        self.assertIsNotNone(app_weekly)
+        app_low, app_high = map(int, app_duration.groups())
+        app_hours_low, app_hours_high = map(int, app_weekly.groups())
+        sef = read(ROOT / "curriculum" / "SEF" / "README.md")
+        sef_weeks = re.search(r"\*\*(\d+)–(\d+) course-weeks\*\*", sef)
+        sef_hours = re.search(r"\*\*([\d,]+)–([\d,]+) focused hours\*\*", sef)
+        self.assertIsNotNone(sef_weeks)
+        self.assertIsNotNone(sef_hours)
+        sef_low, sef_high = map(int, sef_weeks.groups())
+        sef_hours_low, sef_hours_high = (int(x.replace(",", "")) for x in sef_hours.groups())
+        self.assertIn(
+            f"**{weeks_low + app_low + sef_low}–"
+            f"{weeks_high + app_high + sef_high} course-weeks**", catalog
+        )
+        self.assertIn(
+            f"**{hours_low + app_low * app_hours_low + sef_hours_low:,}–"
+            f"{hours_high + app_high * app_hours_high + sef_hours_high:,} focused hours**",
+            catalog,
+        )
+
     def test_capstone_and_documentation_are_current(self):
         catalog = read(SEC / "README.md")
         index = read(ROOT / "curriculum" / "README.md")
