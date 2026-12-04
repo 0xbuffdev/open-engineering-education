@@ -175,6 +175,11 @@ def _file_rows(source: GitSource) -> list[dict]:
     return rows
 
 
+def catalog_course_rows(markdown: str):
+    """Shared recognition of canonical course-row links, in authored order."""
+    return list(TABLE_ROW_RE.finditer(markdown))
+
+
 def _catalog_closure(source: GitSource, paths: set[str]) -> list[str]:
     """Require every canonical course exactly once in its program catalog.
 
@@ -198,7 +203,7 @@ def _catalog_closure(source: GitSource, paths: set[str]) -> list[str]:
         require(f"({program}/README.md)" in root_catalog,
                 "root curriculum catalog omits program: " + program)
         content = source.read_file(catalog_path)
-        rows = TABLE_ROW_RE.findall(content)
+        rows = [match.groups() for match in catalog_course_rows(content)]
         require(bool(rows), "program catalog lacks course rows: " + program)
         seen: set[str] = set()
         for code, destination in rows:
