@@ -16,7 +16,7 @@ from .core import ExportBlocked, canonical_json, outcome
 from ._publisher_cli import atomic_write
 from .release_manifest import ReleaseManifestError
 from .release_source import (
-    LOCK_FILENAME, export_release_course, inspect_release, resolve_release,
+    LOCK_FILENAME, default_store, export_release_course, inspect_release, resolve_release,
 )
 from .source import SourceError
 
@@ -24,16 +24,17 @@ from .source import SourceError
 def build_parser() -> argparse.ArgumentParser:
     cli = argparse.ArgumentParser(description=__doc__)
     actions = cli.add_subparsers(dest="command", required=True)
-    for name in ("check", "export", "assessment-context"):
+    for name in ("check", "export", "assessment-context", "navigation"):
         cmd = actions.add_parser(name, help=(
             "inspect selected release course(s)" if name == "check"
             else ("export a structurally valid course from the pinned release"
-                  if name == "export" else "export source-bound assessment review context")
+                  if name == "export" else ("export source-bound assessment review context" if name == "assessment-context"
+                        else "export verified program and lesson navigation"))
         ))
         if name == "check":
             cmd.add_argument("course", nargs="?",
                              help="canonical OEE course code, for example SEF1")
-        else:
+        elif name != "navigation":
             cmd.add_argument("course",
                              help="required canonical OEE course code, for example SEF1")
         cmd.add_argument("--lock", type=Path, default=None,
@@ -97,9 +98,13 @@ def main(argv: list[str] | None = None) -> int:
     lock = args.lock if args.lock is not None else Path.cwd() / LOCK_FILENAME
     try:
         source = resolve_release(lock, args.store)
-        if args.command in ("export", "assessment-context"):
+        if args.command in ("export", "assessment-context", "navigation"):
             try:
-                if args.command == "assessment-context":
+                if args.command == "navigation":
+                    from .navigation import export_navigation, protect_output
+                    protect_output(args.output, source, args.store or default_store(), lock)
+                    data = export_navigation(source)
+                elif args.command == "assessment-context":
                     from .assessment_context import export_assessment_context
                     data = export_assessment_context(source, args.course)
                 else:
@@ -131,7 +136,8 @@ def main(argv: list[str] | None = None) -> int:
         return 3
     except SourceError as exc:
         print(f"{exc.category}: {exc}", file=sys.stderr)
-        return 1 if exc.category in ("invalid_reference", "unsafe_reference") else 3
+        return (4 if exc.category == "tool_error" else
+                1 if exc.category in ("invalid_reference", "unsafe_reference", "structural_violation") else 3)
     except OSError as exc:
         print(f"tool_error: release filesystem input unavailable: {type(exc).__name__}",
               file=sys.stderr)
