@@ -90,6 +90,10 @@ def lesson_view(lesson):
             continuation.append("")
         elif line.startswith(("  ", "\t")):
             continuation.append(line)
+        elif continuation and not continuation[-1]:
+            # A separate paragraph (e.g. optional practice or a milestone)
+            # belongs to the module, not the preceding ordered-list item.
+            break
         else:
             fail(loc["path"], loc["line"], "ambiguous lesson continuation")
     while continuation and not continuation[-1]:
@@ -127,6 +131,14 @@ def export_navigation(source: ReleaseSource) -> dict:
         if row["Code"] == "**Total**":
             if line != rows[-1][0]:
                 fail(root, line, "total must follow program rows")
+            total = re.fullmatch(r"\*\*(\d+) core, (\d+) electives\*\*",
+                                 row["Course files in this revision"])
+            # The published root places its totals in the third cell;
+            # reject a contradictory aggregate without relying on it for order.
+            if not total or (int(total.group(1)), int(total.group(2))) != (
+                    sum(c["membership"] == "core" for p in programs for c in p["courses"]),
+                    sum(c["membership"] == "elective" for p in programs for c in p["courses"])):
+                fail(root, line, "root catalog membership totals disagree", "invalid_reference")
             continue
         code_match = re.fullmatch(r"\x60([A-Z]{2,6})\x60", row["Code"])
         if not code_match:
