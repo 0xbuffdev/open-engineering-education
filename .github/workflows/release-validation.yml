@@ -231,11 +231,32 @@ jobs:
         with:
           python-version: "3.11"
       - name: Install build-only packaging prerequisites
-        run: python -m pip install "build>=1" "setuptools>=77" wheel "cryptography>=44,<50"
+        run: python -m pip install "build>=1" "setuptools>=77" wheel "cryptography>=44,<50" "jsonschema>=4.23,<5"
       - name: Build wheel and source archive without publishing
         run: python -m build --wheel --sdist
-      - name: Verify installed CLI from outside source, sdist and license scope
-        run: python tooling/interop/verify_package_install.py --dist dist
+      - name: Acquire exact official curriculum assets for independent smoke
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download curriculum-2026.11.1 \
+            --repo 0xbuffdev/open-engineering-education \
+            --pattern 'oee-curriculum-2026.11.1.*' \
+            --pattern 'oee-steward-ed25519-public.pem' \
+            --dir "$RUNNER_TEMP/official-navigation-assets"
+      - name: Verify installed CLI, actual signed release, sdist and license scope
+        shell: bash
+        run: |
+          python tooling/interop/verify_package_install.py --dist dist \
+            --official-assets "$RUNNER_TEMP/official-navigation-assets" \
+            --navigation-report "$RUNNER_TEMP/navigation-v1.json"
+      - name: Preserve official navigation byte comparison evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: navigation-v1-${{ matrix.os }}
+          path: ${{ runner.temp }}/navigation-v1.json
+          retention-days: 1
+          if-no-files-found: error
       - name: Confirm source archive independently builds a wheel
         shell: bash
         run: |
@@ -262,6 +283,27 @@ jobs:
             dist/*.tar.gz
           if-no-files-found: error
           retention-days: 30
+
+  compare-navigation:
+    name: Cross-platform official navigation byte equality
+    needs: clean-wheel
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: navigation-v1-*
+          path: navigation-evidence
+      - name: Compare canonical navigation bytes
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import hashlib
+          files = sorted(Path("navigation-evidence").rglob("navigation-v1.json"))
+          assert len(files) == 3, files
+          bodies = [file.read_bytes() for file in files]
+          assert bodies[0] == bodies[1] == bodies[2], "cross-platform navigation drift"
+          print("Official navigation SHA-256:", hashlib.sha256(bodies[0]).hexdigest())
+          PY
 
   manifest:
     name: Candidate manifest / ${{ matrix.os }}
