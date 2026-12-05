@@ -66,6 +66,12 @@ reviewer checks the applicable published requirements, including:
     specification ([Status Labels](status-labels.md), Course Format §9,
     and [Implementation Boundary](implementation-boundary.md)).
 
+For contracts within the adoption scope of [Evidence Rules](evidence-rules.md#8-assistance-profiles-and-learner-ownership)
+§8, review the published assistance boundaries, individual ownership and
+proportionate disclosure requirements. Apply the transition in §8.6; the
+absence of a new profile declaration in an unchanged existing assessment
+does not alone establish non-conformance or unrestricted permission.
+
 This checklist guides conformance review; it does not add a second
 set of authoring or assessment requirements. The linked normative
 documents remain authoritative. Integration SHOULD be assessed when
@@ -118,6 +124,11 @@ An implementation may be assessed as conforming only when:
 6. Its documented evaluation method, limitations, and observed
    behavior support the precise scope of its conformance claim.
 
+Where applicable under Evidence Rules §8, implementations MUST preserve
+the assessment's permitted assistance scope, attributable individual
+evidence, and criterion-level decisions. They MUST NOT infer individual
+competence from artifact correctness or profile selection alone.
+
 An implementation need not automate every OEE requirement. It MUST
 disclose manual responsibilities and unsupported capabilities.
 No platform-specific service, including 0xNAND, is required to study,
@@ -136,6 +147,11 @@ A review SHOULD record:
 - Findings about actual outcome coverage and evaluation validity.
 - Findings about portability, reproduction, and implementation independence.
 - Any exceptions, unresolved issues, decision, and justification.
+
+For assessments within the adoption scope of Evidence Rules §8, the
+review record MUST identify the applicable specification revision, course
+revision, and assistance requirements actually assessed. Do not infer
+conformance to a revised contract from an earlier assessment record.
 
 A documented exception to a `SHOULD` requirement MUST be justified.
 A `MUST` requirement cannot be waived through an exception.
