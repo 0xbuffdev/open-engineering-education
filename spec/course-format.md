@@ -134,6 +134,14 @@ identify:
 - The evidence a learner must provide or make reviewable.
 - Any relevant environment constraints, evaluation method, or safety boundaries.
 
+For newly authored or explicitly migrated assessment contracts, publish
+assistance boundaries, attributable individual performance, and disclosure
+under [Evidence Rules](evidence-rules.md#8-assistance-profiles-and-learner-ownership).
+Use the existing Work, Criteria, and Evidence structure, or its linked public
+brief; different criterion groups MAY use different assistance profiles.
+No additional metadata field or machine-readable profile grammar is required.
+The adoption boundary in Evidence Rules §8.6 preserves existing contracts.
+
 An author MUST evaluate whether an assessment actually demonstrates its claimed
 outcomes; linking IDs without a defensible evaluation is insufficient. Where
 multiple evaluations jointly establish one outcome, their combined required

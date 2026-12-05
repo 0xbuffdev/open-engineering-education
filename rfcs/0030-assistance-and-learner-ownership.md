@@ -1,11 +1,11 @@
 # RFC 0030: Assistance profiles and learner ownership
 
-- **Status:** `draft`
+- **Status:** `accepted`
 - **Author:** OEE proposal contributor (AI-assisted draft for steward review)
 - **Created:** 2026-12-05
 - **Last updated:** 2026-12-05
 - **Related issue:** none
-- **Affected specification version:** `v0.2.0` draft; adoption version to be decided
+- **Affected specification version:** `v0.2.0` draft; prospective adoption at merged normative source revision
 
 ## 1. Summary
 
@@ -134,9 +134,9 @@ For empirical validation use actual learner and reviewer trials: record preparat
 
 ## 10. Decision
 
-- **Decision:** Pending
-- **Decision date:** pending
-- **Decision-maker:** OEE steward
-- **Rationale:** pending public review
-- **Conditions:** pending
-- **Implementation pull request:** pending
+- **Decision:** Accepted for implementation ([steward decision](https://github.com/0xbuffdev/open-engineering-education/pull/373#issuecomment-7427703710))
+- **Decision date:** 2026-12-05
+- **Decision-maker:** OEE steward; recorded by delegated assistant
+- **Rationale:** Criterion-scoped permissions and attributable individual evidence distinguish genuine mastery from correct generated artifacts without blanket bans or proprietary assessment requirements.
+- **Conditions:** Prospective adoption in the current draft by exact merged normative revision; preserve existing assessment contracts, historical evidence, and readiness thresholds. No mandatory schema, transcript, release, or downstream repin. Actual learner and independent reviewer validation remains separate.
+- **Implementation pull request:** [PR #374](https://github.com/0xbuffdev/open-engineering-education/pull/374); effective only after reviewed merge

@@ -192,3 +192,153 @@ not actually evaluated.
 
 These rules govern educational and evidentiary expectations, not
 a mandatory commercial assessment service or technology.
+
+## 8. Assistance profiles and learner ownership
+
+Assistance permissions apply to an assessed capability, not to the learner's
+proficiency, course status, or entire course by default. These requirements
+apply to newly authored or explicitly migrated assessment contracts under the
+adoption boundary in §8.6.
+
+### 8.1 Profiles and assessed contributions
+
+An **assistance profile** is a published boundary on help for a required
+assessment or an identified criterion group within it. An **assessed
+contribution** is the performance, reasoning, or artifact for which individual
+capability is claimed. **Material assistance** supplies or substantially
+changes reasoning, decisions, implementation, or verification relevant to
+that claim. Human and machine assistance are subject to the same attribution
+principle. Documentation, compilers, libraries, test tools, and accessibility
+supports are not automatically material assistance; their role depends on
+the criterion.
+
+| Profile | Permission | Individual evidence |
+| --- | --- | --- |
+| `independent` | The learner personally performs the assessed capability. Published reference resources and non-substitutive supports may be used; no other person or system supplies the assessed solution or reasoning. | Direct performance, derivation, implementation, explanation, or other stipulated evidence under the stated restrictions. |
+| `collaborative` | Published scope permits material contributions, hints, critique, or joint implementation by people or tools. | Attributable learner contribution and individual demonstration of every claimed criterion; distinguish shared from personal work. |
+| `delegated` | Published scope permits another party or system to perform specified work, including substantial implementation. | Learner demonstration of required specification, authority, integration, verification, correction, and decisions to the extent assessed; delegated output alone cannot establish personally required implementation or reasoning. |
+
+Profiles MUST NOT override the published outcomes, work, criteria, or evidence.
+Delegation of the entire assessed capability is insufficient even when other
+work may be delegated. Profiles are not grades, ranks, prerequisites, readiness
+labels, or certifications of authorship. Independent performance does not
+exclude legitimate references, non-substitutive supports, or prior learning.
+
+### 8.2 Published assistance boundaries
+
+Before assessed work begins, the course author MUST publish:
+
+- The permitted profile for each required assessment or each identifiable
+  criterion group, the contribution the learner must personally demonstrate,
+  and the assistance permitted or disallowed.
+- Material restrictions on resources, timing, third-party interaction, or
+  tool execution necessary for the claim, their rationale, and an accessible,
+  lawful review route.
+- The required ownership evidence and proportionate disclosure.
+
+A single assessment MAY use different profiles for distinct portions.
+Each group MUST identify the corresponding public criterion. Permissions
+for one group MUST NOT be applied to another. An ambiguous or conflicting
+boundary MUST be clarified before enforcement, not resolved by assuming the
+most restrictive or permissive profile. Formative practice MAY use different
+assistance conditions. Restrictions MUST be proportionate to the capability,
+not blanket bans on learning resources.
+
+For non-AI-specific outcomes, a route without AI use MUST be available.
+Where the required capability genuinely involves an AI mechanism, evidence
+MUST include the actual required mechanism or authentic evidence explicitly
+permitted by the published contract; invented transcripts or hypothetical
+tool effects do not establish it. No particular paid provider, proprietary
+grader, model, or hosted account MAY be required. Free, local, or lawfully
+supplied alternatives MAY be used when they establish the same published
+criterion.
+
+### 8.3 Proportionate disclosure
+
+For material assistance the learner MUST provide enough attribution to
+distinguish personally performed work from assisted or delegated work.
+The record MUST identify the assessed criterion and revision, the kind
+and scope of assistance, affected work or evidence, learner decisions
+and verification, and material limitations. Identify the relevant source,
+tool, model, or version when known and needed to interpret or reproduce
+the evidence; record unknown identities honestly. Attribute human
+contributions without unnecessary publication of names or private
+communications. Ordinary non-material tool use does not require exhaustive
+logging. A declaration of no material assistance is not proof of independence.
+
+A reviewer MAY request targeted evidence for a specific unsupported claim
+within the published criteria and privacy boundaries. Full prompts, chats,
+screen recordings, keystrokes, telemetry, invasive monitoring, and proprietary
+detection scores MUST NOT be universal submission or acceptance requirements.
+The privacy requirements in §5 apply. Assistance permissions do not authorize
+disclosure of restricted information, unsafe operations, or infringement of
+third-party rights. Applicable attribution and licenses MUST be preserved.
+
+### 8.4 Individual ownership and equivalent defense
+
+The evaluator MUST identify evidence attributable to the learner for each
+criterion and evaluate the published success condition. Artifact correctness,
+assistance compliance, and individual demonstrated capability are distinct
+questions. A green test, declaration of authorship, fluent explanation, or
+detection score alone is insufficient to establish individual mastery.
+A probabilistic authorship classifier MUST NOT be decisive evidence of
+misconduct or mastery.
+
+Where published criteria require ownership or unfamiliar transfer, the
+evaluator MUST use evidence that actually demonstrates the claimed
+capability. A bounded equivalent task or defense may involve an independently
+derived expected result, a justified decision, a prediction of changed
+behavior, diagnosis and correction, safe refusal, or demonstration of
+the personally required mechanism. Reviewing a generated implementation
+does not establish personally required implementation competence.
+Existing artifacts and defenses SHOULD be reused when sufficient.
+No additional project, oral exam, or fixed number of challenges is required
+by this section.
+
+A defense MAY be written, live, recorded, or otherwise inspectable.
+Non-substitutive accessibility supports MAY be used consistently with the
+claim. Independence concerns substitution for the assessed contribution,
+not physical isolation, speed, speech, or disability. An accommodation MUST
+preserve the published criterion; unresolved equivalence MUST be handled
+through the applicable published review process rather than an ad hoc
+downgrade.
+
+### 8.5 Assessment decisions
+
+The evaluator MUST record the applicable profile and scope, assessed
+contribution, evidence reference, criterion-level decision and rationale,
+relevant assistance and limitations, and unresolved discrepancies.
+If evidence is insufficient, the relevant criterion MUST be recorded as
+not demonstrated or pending further evidence under the applicable assessment
+process. Insufficient evidence alone MUST NOT be treated as misconduct.
+If assistance breached a published restriction, the evaluator MUST retain
+the record, identify the affected criterion, and allow fair equivalent
+reassessment or the applicable review process.
+
+Neither artifact scores, disclosures, nor profile selection establish
+completion without the required outcome evidence in §2. Existing reviewer
+independence and qualification requirements remain in force. An AI output
+is not a qualified independent reviewer sign-off.
+
+### 8.6 Adoption and revision boundaries
+
+The effective source for this section is the reviewed and merged normative
+implementation of [RFC 0030](../rfcs/0030-assistance-and-learner-ownership.md)
+in the OEE `v0.2.0` draft. Identify the applicable specification revision
+as well as the course revision in assessment records. This adoption does
+not publish a new format version or release.
+
+Newly authored required assessments and explicitly migrated assessment
+contracts MUST apply §§8.1–8.5. Existing contracts continue under their
+published requirements until explicitly reviewed and migrated. An absent
+profile is not unrestricted permission; existing independent requirements
+and source-permitted alternatives remain in force. Do not infer a profile
+for an unchanged contract or impose these new disclosure obligations
+retrospectively. Material changes require the applicable stable-identifier
+and governance treatment in [Course Format](course-format.md).
+
+No historical learner result, course status, conformance claim, or consumer
+pin is automatically upgraded or invalidated. Reassess changed claims
+against their actual requirements. Downstream adoption and any machine-readable
+contract changes require separate review. Existing readiness thresholds in
+[Status Labels](status-labels.md) are unchanged.
