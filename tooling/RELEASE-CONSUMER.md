@@ -173,3 +173,44 @@ learner-facing tasks, and reject stale or unresolved context. No private
 Markdown parser or second curriculum is needed. The current published
 Toolkit 0.1.0 does not provide this command; separate package review and
 release are required before downstream adoption.
+
+## Verified curriculum navigation (OT-I07 candidate)
+
+The candidate Toolkit adds a separate release-wide navigation v1 export.
+It does not change course export v2 or assessment context v1, and it is
+not a released capability until separately reviewed and distributed.
+
+```sh
+oee-toolkit navigation --lock ./oee-curriculum.lock.json \
+  --store ./trusted-releases --output navigation.json
+```
+
+With no explicit lock or store, the existing consumer defaults apply.
+Use `--output -` for canonical JSON on stdout. The command selects only
+a reviewed installed release, verifies every listed source byte once,
+uses the shared catalog row recognition and course parser, and retains
+authored program, course, module and lesson order.
+
+The [navigation v1 schema](oee_toolkit/schemas/curriculum-navigation-v1.schema.json)
+defines the release identity, course digests, source-located program and
+course catalog entries, core/elective classification, authored prerequisites,
+duration and workload where available, and module/lesson locators.
+Lesson objectives are authored descriptions where supported; the Toolkit
+does not manufacture objectives or convert optional formative practice
+into requirements. Course and catalog prerequisite text remain available
+when direct dependencies and inherited preparation differ.
+
+Consumers verify the version and manifest/course identities before using
+this derived data. A lesson locator is revision-scoped, not an academic
+identifier or completion record. Missing or unsupported inputs fail
+closed with diagnostics; the CLI does not emit partial successful output
+or modify the installed release or reviewed lock. Output is canonical,
+with no network, Git, learner state or hidden source fallback.
+Academic review remains required.
+
+The candidate implements the contract reviewed in
+[Context PR 377](https://github.com/0xbuffdev/context/pull/377).
+Repository tests reconstruct the exact published curriculum origin with
+disposable signing keys and exercise navigation independently of the Git
+reader. Separate real steward-signed archive, package installation,
+cross-platform and downstream consumer checks remain release gates.
