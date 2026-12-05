@@ -68,11 +68,15 @@ class OfflineReleaseConsumerTests(unittest.TestCase):
         }))
 
     def cli(self, *args, default_lock=False):
-        env = {**os.environ, "PYTHONPATH": str(ROOT)}
+        env = {
+            **os.environ,
+            "PYTHONPATH": str(ROOT),
+            "PYTHONIOENCODING": "utf-8",
+        }
         return subprocess.run(
             [sys.executable, "-m", "tooling.oee_toolkit", *args],
             cwd=self.directory if default_lock else ROOT,
-            env=env, capture_output=True, check=False, text=True,
+            env=env, capture_output=True, check=False, encoding="utf-8",
         )
 
     def explicit(self, action, *args):
