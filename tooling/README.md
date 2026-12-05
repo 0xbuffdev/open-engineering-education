@@ -49,6 +49,11 @@ python3 tooling/interop/verify_package_install.py --dist dist \
 ~~~
 
 Install the test-only `cryptography` dependency in the selected interpreter.
+For the optional actual signed-release navigation smoke, also install
+`jsonschema` in that interpreter and acquire the four pinned curriculum
+assets separately. Pass `--official-assets DIRECTORY` to the package
+verifier, optionally with `--navigation-report FILE` for byte comparison.
+Neither dependency is added to the base consumer runtime.
 If `ensurepip` is unavailable, the verifier reports an actionable host
 environment error before any wheel is tested. Separately, the source-readiness
 JSON's `packagedDistributionVerified: false` only means its source-only checks
@@ -174,7 +179,10 @@ Cross-course prerequisite codes are checked against the same verified
 installed release. Course-level exports **do not invent program catalog
 order** or establish the assessed quality of prerequisite work.
 
-The Toolkit supports offline course checks, deterministic exports and read-only inspection of an installed release. Full program-catalog export is not available. The [Toolkit package](https://github.com/0xbuffdev/open-engineering-education/releases/tag/toolkit-v0.1.0) and [signed curriculum](https://github.com/0xbuffdev/open-engineering-education/releases/tag/curriculum-2026.11.1) have been published; future software changes still require their own release review.
+The Toolkit supports offline course checks, deterministic exports and read-only inspection of an installed release. Full program-catalog export is not available in Toolkit 0.2.0. The
+[OT-I07 navigation candidate](RELEASE-CONSUMER.md#verified-curriculum-navigation-ot-i07-candidate)
+adds a separately versioned, release-wide navigation view; it requires
+reviewed distribution before consumer activation. The [Toolkit package](https://github.com/0xbuffdev/open-engineering-education/releases/tag/toolkit-v0.1.0) and [signed curriculum](https://github.com/0xbuffdev/open-engineering-education/releases/tag/curriculum-2026.11.1) have been published; future software changes still require their own release review.
 
 Tests first build disposable signed releases from synthetic Git fixtures,
 then exercise the installed consumer **without Git**: deterministic v2

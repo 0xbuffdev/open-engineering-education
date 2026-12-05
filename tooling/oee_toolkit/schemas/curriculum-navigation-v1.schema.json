@@ -1,0 +1,296 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OEE verified curriculum navigation v1",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "navigationVersion": {
+      "type": "integer",
+      "const": 1
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "repository": {
+          "const": "0xbuffdev/open-engineering-education"
+        },
+        "releaseId": {
+          "type": "string",
+          "pattern": "^[0-9]{4}\\.(0[1-9]|1[0-2])\\.[1-9][0-9]*$"
+        },
+        "manifestSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "specification": {
+          "const": "v0.2.0"
+        },
+        "originCommit": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{40}$"
+        }
+      },
+      "required": [
+        "repository",
+        "releaseId",
+        "manifestSha256",
+        "specification",
+        "originCommit"
+      ]
+    },
+    "toolkit": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "toolVersion": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ruleSetVersion": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "toolVersion",
+        "ruleSetVersion"
+      ]
+    },
+    "programs": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/program"
+      },
+      "minItems": 1
+    },
+    "validation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "structural": {
+          "const": "passed"
+        },
+        "manualReviewRequired": {
+          "const": true
+        }
+      },
+      "required": [
+        "structural",
+        "manualReviewRequired"
+      ]
+    }
+  },
+  "required": [
+    "navigationVersion",
+    "source",
+    "toolkit",
+    "programs",
+    "validation"
+  ],
+  "$defs": {
+    "location": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "type": "string",
+          "pattern": "^curriculum/(?:[A-Z]{2,6}/)?(?:README|[A-Z]{2,6}[1-9][0-9]*)\\.md$"
+        },
+        "line": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "path",
+        "line"
+      ]
+    },
+    "program": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "type": "string",
+          "pattern": "^[A-Z]{2,6}$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "location": {
+          "$ref": "#/$defs/location"
+        },
+        "courses": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/course"
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "code",
+        "title",
+        "location",
+        "courses"
+      ]
+    },
+    "course": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "type": "string",
+          "pattern": "^[A-Z]{2,6}[1-9][0-9]*$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "enum": [
+            "course",
+            "project"
+          ]
+        },
+        "membership": {
+          "enum": [
+            "core",
+            "elective"
+          ]
+        },
+        "status": {
+          "enum": [
+            "draft",
+            "tested",
+            "verified"
+          ]
+        },
+        "catalogLocation": {
+          "$ref": "#/$defs/location"
+        },
+        "location": {
+          "$ref": "#/$defs/location"
+        },
+        "courseSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "prerequisites": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z]{2,6}[1-9][0-9]*$"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "prerequisiteText": {
+          "type": "string",
+          "minLength": 1
+        },
+        "catalogPrerequisiteText": {
+          "type": "string",
+          "minLength": 1
+        },
+        "duration": {
+          "type": "string",
+          "minLength": 1
+        },
+        "workload": {
+          "type": "string",
+          "minLength": 1
+        },
+        "modules": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/module"
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "code",
+        "title",
+        "type",
+        "membership",
+        "status",
+        "catalogLocation",
+        "location",
+        "courseSha256",
+        "prerequisites",
+        "prerequisiteText",
+        "catalogPrerequisiteText",
+        "modules"
+      ]
+    },
+    "module": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "number": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "location": {
+          "$ref": "#/$defs/location"
+        },
+        "outcomeIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z]{2,6}[1-9][0-9]*-O[1-9][0-9]*$"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "lessons": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/lesson"
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "number",
+        "title",
+        "location",
+        "outcomeIds",
+        "lessons"
+      ]
+    },
+    "lesson": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "ordinal": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "location": {
+          "$ref": "#/$defs/location"
+        },
+        "objective": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "ordinal",
+        "title",
+        "location"
+      ]
+    }
+  }
+}

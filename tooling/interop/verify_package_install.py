@@ -75,7 +75,9 @@ def contents_ok(wheel: Path, archive: Path) -> None:
                        "oee_toolkit/_course_format_versions.py",
                        "oee_toolkit/schemas/course-export-v2.schema.json",
                        "oee_toolkit/assessment_context.py",
-                       "oee_toolkit/schemas/assessment-context-v1.schema.json"):
+                       "oee_toolkit/schemas/assessment-context-v1.schema.json",
+                       "oee_toolkit/navigation.py",
+                       "oee_toolkit/schemas/curriculum-navigation-v1.schema.json"):
             if member not in names:
                 raise AssertionError(f"wheel missing {member}")
         if "oee_toolkit/schemas/course-export-v1.schema.json" in names:
@@ -104,7 +106,9 @@ def contents_ok(wheel: Path, archive: Path) -> None:
                          "tooling/oee_toolkit/_course_format_versions.py",
                          "tooling/oee_toolkit/schemas/course-export-v2.schema.json",
                          "tooling/oee_toolkit/assessment_context.py",
-                         "tooling/oee_toolkit/schemas/assessment-context-v1.schema.json"):
+                         "tooling/oee_toolkit/schemas/assessment-context-v1.schema.json",
+                         "tooling/oee_toolkit/navigation.py",
+                         "tooling/oee_toolkit/schemas/curriculum-navigation-v1.schema.json"):
             if not any(Path(*parts).as_posix() == required for parts in names):
                 raise AssertionError(f"sdist missing {required}")
 
@@ -123,7 +127,9 @@ def verify_sef1_acceptance_identities(body: dict) -> None:
         )
 
 
-def verify(wheel: Path, archive: Path, source: Path) -> dict:
+def verify(wheel: Path, archive: Path, source: Path, *,
+           official_assets: Path | None = None,
+           navigation_report: Path | None = None) -> dict:
     """Install package outside repository, run from a signed local release.
 
     The publisher's temporary Git checkout is used to *prepare* fixture
@@ -161,7 +167,9 @@ def verify(wheel: Path, archive: Path, source: Path) -> dict:
             "assert files('oee_toolkit').joinpath("
             "'schemas/course-export-v2.schema.json').is_file(); "
             "assert files('oee_toolkit').joinpath("
-            "'schemas/assessment-context-v1.schema.json').is_file()",
+            "'schemas/assessment-context-v1.schema.json').is_file(); "
+            "assert files('oee_toolkit').joinpath("
+            "'schemas/curriculum-navigation-v1.schema.json').is_file()",
             cwd=outside, env=safe_env).decode().strip()
         if not marker:
             raise AssertionError("wheel package version not importable")
@@ -231,6 +239,33 @@ def verify(wheel: Path, archive: Path, source: Path) -> dict:
                 context_body["applicability"] not in ("source-indexed", "manual-resolution-required")):
             raise AssertionError("wheel assessment context identity or index mismatch")
 
+        navigation = run(executable, "navigation", *args, "--output", "-",
+                         cwd=outside, env=safe_env)
+        source_navigation = run(sys.executable, "-m", "tooling.oee_toolkit",
+                                "navigation", *args, "--output", "-", cwd=source)
+        if navigation != source_navigation or navigation != run(
+                executable, "navigation", *args, "--output", "-",
+                cwd=outside, env=safe_env):
+            raise AssertionError("navigation is not deterministic across source and package")
+        nav = json.loads(navigation)
+        if (nav["navigationVersion"] != 1 or
+                nav["source"]["manifestSha256"] != digest or
+                nav["source"]["originCommit"] != full_revision or
+                nav["toolkit"]["toolVersion"] != marker):
+            raise AssertionError("wheel navigation identity mismatch")
+        nav_courses = [course for program in nav["programs"]
+                       for course in program["courses"]]
+        course_hashes = {row["path"]: row["sha256"] for row in selected_manifest["files"]}
+        for course in nav_courses:
+            if course["courseSha256"] != course_hashes[course["location"]["path"]]:
+                raise AssertionError("navigation course digest disagrees with manifest")
+        if len(nav_courses) != len(GitSource(source, full_revision).list_courses()):
+            raise AssertionError("navigation omits a course")
+        if run(executable, "navigation", "--store", str(trusted_store),
+               "--output", "-", cwd=outside / "verified-curriculum",
+               expected=3, env=safe_env):
+            raise AssertionError("no-lock fallback emitted navigation data")
+
         # No consumer fallback to Git revisions or an absent project lock.
         if run(executable, "export", "SEF1", "--repo", str(source),
                "--revision", full_revision, "--output", "-",
@@ -241,12 +276,22 @@ def verify(wheel: Path, archive: Path, source: Path) -> dict:
                env=safe_env):
             raise AssertionError("no-lock fallback emitted course data")
 
+        if official_assets is not None:
+            from tooling.interop.verify_navigation_release import verify_official_navigation
+            official = verify_official_navigation(executable, official_assets,
+                                                  outside, safe_env, source)
+            if navigation_report is not None:
+                navigation_report.write_bytes(official)
+
         return {
             "packageVersion": marker,
             "course": body["course"]["code"],
             "sourceCommitInternal": full_revision,
             "manifestSha256": digest,
             "exportVersion": body["exportVersion"],
+            "navigationVersion": nav["navigationVersion"],
+            "navigationCourses": len(nav_courses),
+            "officialNavigationVerified": official_assets is not None,
             "outcomes": len(body["outcomes"]),
             "assessments": len(body["assessments"]),
             "separateEnvironment": True,
@@ -263,7 +308,13 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--python", help=(
         "alternate Python with venv/ensurepip; rerun under it before the clean install"
     ))
+    parser.add_argument("--official-assets", type=Path,
+                        help="directory of separately acquired approved curriculum assets")
+    parser.add_argument("--navigation-report", type=Path,
+                        help="write canonical official navigation for byte comparison")
     args = parser.parse_args(argv)
+    if args.navigation_report is not None and args.official_assets is None:
+        parser.error("--navigation-report requires --official-assets")
     try:
         if args.python is not None:
             interpreter = selected_python(args.python)
@@ -272,12 +323,18 @@ def main(argv: list[str] | None = None) -> int:
                     str(interpreter), str(Path(__file__).resolve()),
                     "--dist", str(args.dist.resolve()),
                     "--source", str(args.source.resolve()),
+                    *(["--official-assets", str(args.official_assets.resolve())]
+                      if args.official_assets is not None else []),
+                    *(["--navigation-report", str(args.navigation_report.resolve())]
+                      if args.navigation_report is not None else []),
                 ])
         files = list(args.dist.glob("*.whl"))
         archives = list(args.dist.glob("*.tar.gz"))
         if len(files) != 1 or len(archives) != 1:
             parser.error("requires exactly one wheel and one source archive")
-        result = verify(files[0].resolve(), archives[0].resolve(), args.source.resolve())
+        result = verify(files[0].resolve(), archives[0].resolve(), args.source.resolve(),
+                        official_assets=args.official_assets.resolve() if args.official_assets else None,
+                        navigation_report=args.navigation_report.resolve() if args.navigation_report else None)
     except PackageVerificationEnvironmentError as exc:
         print(f"toolkit_verifier_environment: {exc}", file=sys.stderr)
         return 3

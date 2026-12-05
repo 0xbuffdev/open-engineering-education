@@ -210,6 +210,11 @@ def parse_structure(path: Path, text: str, root: Path, *,
             "assessments": [],
             "assessmentBriefs": {},
             "modules": [],
+            "navigation": {
+                "duration": metadata_value("Duration"),
+                "workload": metadata_value("Expected workload"),
+                "modules": [],
+            },
             "coverage": {},
         })
 
@@ -290,6 +295,19 @@ def parse_structure(path: Path, text: str, root: Path, *,
             lesson_matches = list(LESSON_RE.finditer(lessons))
             numbers = [int(m.group(1)) for m in lesson_matches]
             if capture is not None:
+                capture["navigation"]["modules"].append({
+                    "number": int(module_number),
+                    "title": match.group(2).strip(),
+                    "location": {"path": label, "line": line_at(text, match.start())},
+                    "outcomeIds": list(dict.fromkeys(ID_REF_RE.findall(o_text))),
+                    "lessons": [
+                        {"ordinal": int(item.group(1)),
+                         "raw": lessons[item.end(1) + 1:lesson_matches[j + 1].start()
+                                        if j + 1 < len(lesson_matches) else len(lessons)].strip(),
+                         "location": {"path": label, "line": line_at(text, l_start + item.start())}}
+                        for j, item in enumerate(lesson_matches)
+                    ],
+                })
                 capture["modules"].append({
                     "number": int(module_number),
                     "title": match.group(2).strip(),
