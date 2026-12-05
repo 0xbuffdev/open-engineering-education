@@ -233,6 +233,8 @@ class OfflineReleaseConsumerTests(unittest.TestCase):
         self.assertEqual(protected.read_bytes(), protected_bytes)
         # A modified installed byte must fail before replacing existing output.
         course_file = store / digest / "curriculum/SEF/SEF1.md"
+        old_mode = course_file.stat().st_mode
+        course_file.chmod(old_mode | 0o200)
         old_course = course_file.read_bytes()
         course_file.write_bytes(old_course + b"\n")
         try:
@@ -241,6 +243,7 @@ class OfflineReleaseConsumerTests(unittest.TestCase):
             self.assertEqual(output.read_bytes(), canonical_json(navigation))
         finally:
             course_file.write_bytes(old_course)
+            course_file.chmod(old_mode)
         context = export_assessment_context(source, "SEF1")
         self.assertEqual(context["applicability"], "source-indexed")
         self.assertTrue(context["manualReviewRequired"])
