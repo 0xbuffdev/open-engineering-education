@@ -127,7 +127,9 @@ def verify_sef1_acceptance_identities(body: dict) -> None:
         )
 
 
-def verify(wheel: Path, archive: Path, source: Path) -> dict:
+def verify(wheel: Path, archive: Path, source: Path, *,
+           official_assets: Path | None = None,
+           navigation_report: Path | None = None) -> dict:
     """Install package outside repository, run from a signed local release.
 
     The publisher's temporary Git checkout is used to *prepare* fixture
@@ -274,6 +276,13 @@ def verify(wheel: Path, archive: Path, source: Path) -> dict:
                env=safe_env):
             raise AssertionError("no-lock fallback emitted course data")
 
+        if official_assets is not None:
+            from tooling.interop.verify_navigation_release import verify_official_navigation
+            official = verify_official_navigation(executable, official_assets,
+                                                  outside, safe_env, source)
+            if navigation_report is not None:
+                navigation_report.write_bytes(official)
+
         return {
             "packageVersion": marker,
             "course": body["course"]["code"],
@@ -282,6 +291,7 @@ def verify(wheel: Path, archive: Path, source: Path) -> dict:
             "exportVersion": body["exportVersion"],
             "navigationVersion": nav["navigationVersion"],
             "navigationCourses": len(nav_courses),
+            "officialNavigationVerified": official_assets is not None,
             "outcomes": len(body["outcomes"]),
             "assessments": len(body["assessments"]),
             "separateEnvironment": True,
@@ -298,7 +308,13 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--python", help=(
         "alternate Python with venv/ensurepip; rerun under it before the clean install"
     ))
+    parser.add_argument("--official-assets", type=Path,
+                        help="directory of separately acquired approved curriculum assets")
+    parser.add_argument("--navigation-report", type=Path,
+                        help="write canonical official navigation for byte comparison")
     args = parser.parse_args(argv)
+    if args.navigation_report is not None and args.official_assets is None:
+        parser.error("--navigation-report requires --official-assets")
     try:
         if args.python is not None:
             interpreter = selected_python(args.python)
@@ -307,12 +323,18 @@ def main(argv: list[str] | None = None) -> int:
                     str(interpreter), str(Path(__file__).resolve()),
                     "--dist", str(args.dist.resolve()),
                     "--source", str(args.source.resolve()),
+                    *(["--official-assets", str(args.official_assets.resolve())]
+                      if args.official_assets is not None else []),
+                    *(["--navigation-report", str(args.navigation_report.resolve())]
+                      if args.navigation_report is not None else []),
                 ])
         files = list(args.dist.glob("*.whl"))
         archives = list(args.dist.glob("*.tar.gz"))
         if len(files) != 1 or len(archives) != 1:
             parser.error("requires exactly one wheel and one source archive")
-        result = verify(files[0].resolve(), archives[0].resolve(), args.source.resolve())
+        result = verify(files[0].resolve(), archives[0].resolve(), args.source.resolve(),
+                        official_assets=args.official_assets.resolve() if args.official_assets else None,
+                        navigation_report=args.navigation_report.resolve() if args.navigation_report else None)
     except PackageVerificationEnvironmentError as exc:
         print(f"toolkit_verifier_environment: {exc}", file=sys.stderr)
         return 3
