@@ -81,3 +81,22 @@ Credentials, secrets, and private learner information MUST be handled responsibl
 Changes that alter the responsibilities of the specification, curriculum, tools, or reference implementation MUST be proposed through the [RFC process](../rfcs/README.md).
 
 The proposal MUST explain the affected requirements, the reason for the change, and its consequences for existing material and implementations.
+
+## 8. Required accessible interaction paths
+
+An implementation claiming conformance for a web-based required learning, submission, feedback, reassessment or review path MUST make the complete required web process satisfy WCAG 2.2 Level AA, including the applicable Level A criteria and formal conformance requirements. Use the [12 December 2024 WCAG 2.2 Recommendation](https://www.w3.org/TR/2024/REC-WCAG22-20241212/). A conforming alternate version may be used only under the Recommendation's own conditions; an unrelated text dump or accessible landing page is not sufficient. Identify page/process scope, evaluated revision, technologies and evidence. Optional features outside the stated scope do not automatically become covered by the claim; dependencies that a learner or reviewer must use are within the required process. Do not imply whole-product WCAG conformance from selected checks.
+
+For required non-web documents, CLI, local software and other interaction paths, authors and implementations MUST identify applicable accessibility requirements by function, use [WCAG2ICT guidance](https://www.w3.org/TR/2025/NOTE-wcag2ict-22-20251211/) where relevant, and verify the following concrete OEE conditions:
+
+| Function | Required behavior and review evidence |
+| --- | --- |
+| Read instructions and results | Required information is available in an accessible text or equivalent representation; verify content meaning, order, labels and errors. |
+| Operate required controls | Provide a usable keyboard or equivalent assistive-input route where the interface supports such interaction; demonstrate navigation, operation, escape and recovery without traps. |
+| Distinguish states | No required decision depends only on color, animation, sound or visual position; expose status, validation and errors through perceivable alternatives. |
+| Terminal/CLI work | Where required, commands, options, progress, results and errors are interpretable without reliance on color, cursor animation or pointer use. Supply a documented plain-output or equivalent route where needed; preserve actual exit/result semantics and reproducible execution. |
+| Time and input | Avoid arbitrary timing or input restrictions. Where timing or input modality is not essential, permit adjustment or equivalent interaction; retain genuine timed-system behavior when it is the assessed claim. |
+| Evidence exchange | Allow required evidence and feedback to be read, submitted, reproduced and reviewed in a usable form without a compulsory inaccessible proprietary service. |
+
+Do not present this non-web mapping as WCAG conformance of non-web software. Where a condition is inapplicable, record the function absent and the reason; where it is applicable but unmet, record the barrier and remediation or hold. Do not mark a known unmet mandatory requirement as an exception to a MUST. Review accessibility features and actual completion of the required workflow, not merely a settings toggle.
+
+Apply the revision and review rules in [Conformance](conformance.md).
