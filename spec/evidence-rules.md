@@ -342,3 +342,33 @@ pin is automatically upgraded or invalidated. Reassess changed claims
 against their actual requirements. Downstream adoption and any machine-readable
 contract changes require separate review. Existing readiness thresholds in
 [Status Labels](status-labels.md) are unchanged.
+
+## 9. Accommodation and equivalent assessment routes
+
+An **access barrier** is a condition of content, interaction, resource access or evaluation that prevents or materially obstructs a learner from demonstrating the published capability. An **accommodation** changes a means, environment, timing or support used to demonstrate that capability. An **equivalent assessment route** changes task presentation, permitted interaction, fixture, evidence format or review modality while preserving the relevant published requirements. An **essential criterion** is one whose removal changes the capability or validity of the claim, rather than an arbitrary preferred interface or delivery method.
+
+Accessibility and affordability are related but distinct. A free interface may still be inaccessible; a paid or high-resource alternative cannot be the only path to a mandatory requirement. An accommodation does not itself establish completion, readiness, conformance or a lower standard.
+
+### 9.1 Criterion-preserving equivalence
+
+When approving an alternative, an evaluator MUST establish and record:
+
+1. The original assessment, course/specification revision, evaluated outcome and criterion.
+2. The access barrier and whether the original modality, resource, timing or interaction is essential to the claim.
+3. The alternative task and actual observable evidence, including applicable negative cases, reproduction, safety and individual ownership.
+4. Why the evidence measures the same capability to the same published success condition without introducing a new unapproved requirement or removing an essential one.
+5. Applicable assistance permissions under Evidence Rules §8, the review decision and any limitations.
+
+Equivalent does not mean identical artifacts, equal elapsed time, identical tools or identical presentation. It means the same assessed capability, substantive depth and acceptance conditions. An alternative MUST preserve the original criterion and the ability to distinguish success from failure. Equivalent resources MUST preserve actual execution and observable effects when those are required. A simulated, prerecorded or hypothetical result is acceptable only to the extent permitted by the source contract and the claim it can actually establish.
+
+If the assessed capability itself requires a particular sensory observation, interaction, real environment, timed behavior, authorization or device, do not waive it through accommodation. Examine assistive representation, accessible controls, lawful equivalent equipment or another valid performance. If no valid route is currently established, record the criterion as pending or not demonstrated and route the unresolved barrier for review; do not invent an equivalent outcome, penalize the learner for an unrelated access barrier, or award completion on insufficient evidence.
+
+### 9.2 Requests, review and privacy
+
+A learner MUST be able to identify an access barrier and request a criterion-preserving route through an understandable accessible process. Course authors SHOULD publish known alternative routes and the scope of accepted supports in advance. Implementations that offer assessment MUST identify the responsible reviewer or review route, how requests and disagreements are handled, and how an unresolved barrier affects submission or review. The process MUST be available without mandatory purchase of a particular platform; independent study MAY use public criteria and an appropriately qualified reviewer rather than a hosted accommodation service.
+
+Request only the functional constraint and evidence necessary to decide the route. Medical diagnoses, disability documentation, private communications or sensitive personal records MUST NOT be universal OEE evidence requirements. Keep restricted accommodation records separate from public learner evidence; disclose only the relevant adjustment and its impact on the assessed claim to the intended reviewer, with applicable privacy protections. This does not override lawful institutional obligations or authorize public exposure of sensitive records.
+
+Assess the proposed support against the applicable assistance profile. Non-substitutive assistive technology, transcription of a learner's own reasoning, an accessible input device or equivalent communication support does not inherently violate independent performance. A support that supplies the required solution or reasoning is material assistance and MUST be judged under the published profile. Do not assume that every use of AI is assistive or that every assistive tool supplies the assessed capability. For unchanged existing assessments, preserve their actual published assistance and evidence conditions under RFC 0030's transition.
+
+The reviewer MUST communicate the decision, criterion, reason and available reconsideration or equivalent reassessment route. If a request cannot be resolved without changing the normative requirement, record the specific barrier and seek the appropriate public review without disclosing private learner details. No course-specific waiver of binding requirements, automatic rejection based on disability or unsupported completion is permitted.

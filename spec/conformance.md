@@ -186,3 +186,11 @@ Future normative changes MUST follow the
 [RFC process](../rfcs/README.md). Changes MUST document implications
 for curriculum authors, downstream implementations, historical learner
 records, and previously assessed conformance.
+
+## 10. Accessibility review and prospective adoption
+
+Authors and implementations MUST document the applicable scope, revision, required path, evaluation method, findings, unresolved barriers and actual evidence. Include manual inspection or interaction testing where the claim cannot be established through automation. Automated checks MAY assist, but a score or tool result alone cannot establish accessibility, WCAG conformance or assessment equivalence. Involve relevant users and assistive technologies where feasible and disclose untested configurations. Do not claim all disabilities, environments or learner experiences are covered.
+
+Use the existing Conformance distinction between justified SHOULD exceptions, unmet MUST requirements and unassessed scope. A documented alternative route must actually satisfy the same required criterion. A temporary access barrier, unavailable device, inaccessible third-party dependency or reviewer limitation is a reason to investigate, remediate or hold a claim, not a conformance waiver. If a genuine normative exception beyond these requirements is needed, follow public RFC governance.
+
+The requirements of [Course Format §11](course-format.md), [Evidence Rules §9](evidence-rules.md) and [Implementation Boundary §8](implementation-boundary.md) take effect at the reviewed merge revision implementing RFC 0031 in the current draft. Apply them to new or explicitly migrated course and assessment source, and to required paths covered by implementation claims against that revision or a successor. Assess historical evidence against its actual course and specification revisions. Do not require retrospective logs or disclosures, automatically credit alternative work, or change readiness labels. Existing resource, privacy, safety and evidence obligations continue.

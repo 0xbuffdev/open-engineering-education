@@ -235,3 +235,19 @@ conformance. See [Conformance](conformance.md).
 Changes to normative requirements MUST follow the
 [RFC process](../rfcs/README.md). Individual curriculum authors and
 implementations MUST NOT silently alter these requirements.
+
+## 11. Accessible course and assessment source
+
+Course authors MUST make required instructions, outcomes, success criteria, examples and evidence expectations understandable in a freely available, accessible form. Identify material platform, device, network, tool, resource and interaction assumptions before assessed work begins. When a modality or environment is essential to the capability, explain why and identify the actual permitted route; do not silently substitute a different capability.
+
+For required Markdown or other documents, authors MUST provide:
+
+- Meaningful heading order, descriptive links, and explicit relationships between instructions, outcomes, criteria and evidence.
+- Textual or otherwise accessible equivalents for information carried only by images, diagrams, graphs, color, spatial arrangement or audio; preserve relevant labels, relationships, units and data.
+- Readable and copyable code, commands, expected observations, mathematical notation and error descriptions; where rendering alone is inaccessible, provide an equivalent source or structured representation.
+- Tables with meaningful headers and readable alternatives for relationships that cannot be navigated or understood through the chosen rendering.
+- For required time-based media, accessible equivalents for information needed to understand and perform the work, including speech and essential non-speech information and essential visual action. A media alternative MUST NOT disclose a solution that is intentionally part of the assessment.
+
+No particular Markdown renderer is required. A plain-text or structured alternative MAY satisfy document-level requirements when it preserves meaning, but does not excuse an inaccessible mandatory web interface. Test the actual delivery and interaction path when making claims about that path. Optional supplementary material SHOULD be accessible; it MUST NOT silently become mandatory when the accessible required path does not include its information.
+
+These requirements apply to newly authored and explicitly migrated course source under the adopting revision. See [Conformance](conformance.md) for transition and review, and [Evidence Rules](evidence-rules.md) for equivalent assessment decisions.

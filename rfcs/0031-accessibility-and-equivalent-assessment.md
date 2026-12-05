@@ -1,11 +1,11 @@
 # RFC 0031: Accessibility and equivalent assessment routes
 
-- **Status:** `draft`
+- **Status:** `accepted`
 - **Author:** OEE proposal contributor (AI-assisted draft for steward review)
 - **Created:** 2026-12-05
 - **Last updated:** 2026-12-05
 - **Related issue:** none
-- **Affected specification version:** `v0.2.0` draft; adoption revision to be decided
+- **Affected specification version:** `v0.2.0` draft; effective at the reviewed normative merge revision
 
 ## 1. Summary
 
@@ -168,9 +168,9 @@ Following acceptance, implement reviewed normative text and document-level regre
 
 ## 10. Decision
 
-- **Decision:** Pending
-- **Decision date:** pending
+- **Decision:** Accepted for implementation ([steward decision](https://github.com/0xbuffdev/open-engineering-education/pull/376#issuecomment-7432496452))
+- **Decision date:** 2026-12-05
 - **Decision-maker:** OEE steward
-- **Rationale:** pending public review
-- **Conditions:** pending
-- **Implementation pull request:** pending
+- **Rationale:** Accessible routes preserve the assessed capability, individual ownership and published success criteria.
+- **Conditions:** Prospective adoption at the reviewed normative merge revision. Evaluate actual mandatory workflows for accessibility claims and preserve historical evidence.
+- **Implementation pull request:** [PR #377](https://github.com/0xbuffdev/open-engineering-education/pull/377), effective upon reviewed merge.
