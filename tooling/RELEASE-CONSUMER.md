@@ -208,8 +208,6 @@ or modify the installed release or reviewed lock. Output is canonical,
 with no network, Git, learner state or hidden source fallback.
 Academic review remains required.
 
-The candidate implements the contract reviewed in
-[Context PR 377](https://github.com/0xbuffdev/context/pull/377).
 Repository tests reconstruct the exact published curriculum origin with
 disposable signing keys and exercise navigation independently of the Git
 reader. Separate real steward-signed archive, package installation,

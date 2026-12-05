@@ -53,7 +53,12 @@ def table(text, heading, path):
     result = []
     for number, line in rows[2:]:
         fields = cells(line, number)
-        if len(fields) != len(columns) or not all(fields):
+        # The root summary row has no catalog link. All program and course
+        # rows still require a value in every column.
+        summary = (heading == "## Choose a program" and fields[0] == "**Total**"
+                   and columns[-1] == "Catalog" and fields[-1] == "")
+        required = fields[:-1] if summary else fields
+        if len(fields) != len(columns) or not all(required):
             fail(path, number, "unsupported catalog cell count or empty cell")
         result.append((number, dict(zip(columns, fields)), line))
     return columns, result
