@@ -159,7 +159,7 @@ other module activities are formative.
 
 6. **Custom Event Contracts Where Justified** — Demonstrate a bounded CustomEvent payload and propagation policy between components, then compare it with a simpler direct callback; do not require a global event bus when local events suffice.
 
-*Optional practice — interaction repair:* Reproduce a duplicate-action or lost-focus bug, provide failing test evidence and demonstrate a corrected listener lifecycle.
+*Optional practice — interaction repair:* Start from a different component than the lesson example. Before inspecting a proposed fix, write down the initial state, keyboard steps, expected action count and focus destination. Use them to reproduce a duplicate action or lost focus and check the repair. A supplied patch can serve as the proposed fix for review.
 
 ### Module 4 — Main-Thread Scheduling and Lifecycle Constraints
 
