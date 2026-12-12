@@ -1,6 +1,6 @@
 # REL-I03 — Git-free installed curriculum resolution and export v2
 
-**Current status:** This offline consumer is shipped in [OEE Toolkit `0.1.0`](https://github.com/0xbuffdev/open-engineering-education/releases/tag/toolkit-v0.1.0) and reads the steward-signed [curriculum `2026.11.1`](https://github.com/0xbuffdev/open-engineering-education/releases/tag/curriculum-2026.11.1). [Workspace `v0.1.0`](https://github.com/0xbuffdev/oee-workspace/releases/tag/v0.1.0) consumes the published release. This does not grade learners, certify courses or authorize a Content/0xNAND deployment.
+**Current status:** [OEE Toolkit `0.3.0`](https://github.com/0xbuffdev/open-engineering-education/releases/tag/toolkit-v0.3.0) reads the steward-signed [curriculum `2026.11.1`](https://github.com/0xbuffdev/open-engineering-education/releases/tag/curriculum-2026.11.1). [Workspace `v0.1.0`](https://github.com/0xbuffdev/oee-workspace/releases/tag/v0.1.0) uses Toolkit 0.1.0 with that curriculum. [Workspace #36](https://github.com/0xbuffdev/oee-workspace/pull/36) updated the Toolkit pin to 0.3.0 while keeping the same curriculum.
 
 This milestone implements the consumer side of
 [accepted RFC 0005](../rfcs/0005-immutable-curriculum-releases.md), after
@@ -19,12 +19,14 @@ REL-I03 selects **one** approved release by its human release ID **and exact
 manifest SHA-256**, with the full Git commit preserved **inside** the
 signed manifest for audits, never as a learner/author CLI argument.
 
-The installed binary `oee-toolkit` and `python -m oee_toolkit` expose only:
+With Toolkit 0.3.0 installed, use `oee-toolkit` or `python -m oee_toolkit` for these offline operations.
 
 ```sh
 oee-toolkit check SEF1 --json
 oee-toolkit check --all --json
 oee-toolkit export SEF1 --output sef1.json
+oee-toolkit assessment-context SEF1 --output sef1-context.json
+oee-toolkit navigation --output navigation.json
 ```
 
 Default project source selection uses only
@@ -131,9 +133,9 @@ exports format-2 SEF1 and checks all courses on Linux, macOS and Windows.
 It compares exact JSON export bytes and manifest digests independently;
 ephemeral private keys and public release artifacts are **not uploaded**.
 
-[Workspace `v0.1.0`](https://github.com/0xbuffdev/oee-workspace/releases/tag/v0.1.0) uses the current release-locked Toolkit export and independently governs its resource maps and learner evidence. Its optional reading plans require a separately approved release-keyed resource map. Content/0xNAND host integration remains an independent consumer decision. Toolkit publication, curriculum publication and hosted deployment require separate approvals.
+[Workspace `v0.1.0`](https://github.com/0xbuffdev/oee-workspace/releases/tag/v0.1.0) uses course export v2 and independently governs its resource maps and learner evidence. Its optional reading plans require a separately approved release-keyed resource map. Content/0xNAND host integration remains an independent consumer decision. Toolkit publication, curriculum publication and hosted deployment require separate approvals.
 
-## Source-bound assessment context (Toolkit 0.2.0 candidate)
+## Source-bound assessment context
 
 Course export v2 remains unchanged in shape. It is a structural projection,
 not the complete academic task specification. The separate context v1 command
@@ -150,8 +152,7 @@ and complete original UTF-8 Markdown for the course and each required linked
 brief. Documents carry their file SHA-256 from the manifest and inclusive source-line range.
 The context SHA-256 covers canonical JSON of every field except itself.
 
-The reviewed SEF1 index is applicable only to the exact published course
-SHA-256. Its ranges point to shared rules, individual assessment definitions,
+The reviewed SEF1 index applies only to the course digest in `2026.11.1`. Its ranges point to shared rules, individual assessment definitions,
 completion rules and explicitly optional practice. Each mandatory range names
 the assessment IDs to which it applies; optional ranges name none. The
 shared investigation range retains the source's conditional applicability
@@ -170,15 +171,19 @@ Consumers must verify the context and course export against the same trusted
 installed release, recompute document and range hashes from the source, bind
 the context digest and independently reviewed applicability to approval and
 learner-facing tasks, and reject stale or unresolved context. No private
-Markdown parser or second curriculum is needed. The current published
-Toolkit 0.1.0 does not provide this command; separate package review and
-release are required before downstream adoption.
+Markdown parser or second curriculum is needed. [Toolkit 0.2.0](https://github.com/0xbuffdev/open-engineering-education/releases/tag/toolkit-v0.2.0)
+introduced assessment context v1. Toolkit 0.3.0 retains it.
 
-## Verified curriculum navigation (OT-I07 candidate)
+For example, [RFC 0015](../rfcs/0015-sef-computing-historical-societal-context.md)
+replaced SEF1-AS3 with SEF1-AS4. The earlier index cannot identify the
+new task. When the Toolkit returns `manual-resolution-required`, display
+the original documents and tell the reviewer that the relevant sections
+must be identified manually. Keep earlier evidence tied to its source.
 
-The candidate Toolkit adds a separate release-wide navigation v1 export.
-It does not change course export v2 or assessment context v1, and it is
-not a released capability until separately reviewed and distributed.
+## Verified curriculum navigation
+
+[Toolkit 0.3.0](https://github.com/0xbuffdev/open-engineering-education/releases/tag/toolkit-v0.3.0)
+adds navigation v1 while preserving course export v2 and assessment context v1.
 
 ```sh
 oee-toolkit navigation --lock ./oee-curriculum.lock.json \

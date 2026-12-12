@@ -2,7 +2,7 @@
 
 The Toolkit checks OEE course structure and produces deterministic exports from a digest-locked, locally installed curriculum release. It is the first-party implementation of the approach accepted in [RFC 0002](../rfcs/0002-toolkit-stewardship-and-licensing.md) and [RFC 0005](../rfcs/0005-immutable-curriculum-releases.md).
 
-The [OEE Toolkit `0.1.0`](https://github.com/0xbuffdev/open-engineering-education/releases/tag/toolkit-v0.1.0) is published as a Python wheel and source distribution. It has a supported command-line interface; its importable Python library API is not yet promised to be stable. See [Toolkit licensing](LICENSING.md) for the software and curriculum license boundaries.
+[OEE Toolkit `0.3.0`](https://github.com/0xbuffdev/open-engineering-education/releases/tag/toolkit-v0.3.0) is published as a Python wheel and source distribution. It has a supported command-line interface; its importable Python library API is not yet promised to be stable. See [Toolkit licensing](LICENSING.md) for the software and curriculum license boundaries.
 
 To run a consumer command, install a verified curriculum release and pin it in `oee-curriculum.lock.json`. Consumer commands work without Git or network access and never follow a moving `main` branch. Git revisions are used by maintainers to record where a release came from and to run source regression tests.
 
@@ -21,10 +21,10 @@ This command tests repository source. To check the distributed wheel and source 
 
 ## Install and test the Toolkit package
 
-Packaging is configured in [`pyproject.toml`](../pyproject.toml). The version is defined in [`oee_toolkit/__init__.py`](oee_toolkit/__init__.py), and the installed command is `oee-toolkit`. Download the audited wheel or source distribution from the [Toolkit `0.1.0` GitHub release](https://github.com/0xbuffdev/open-engineering-education/releases/tag/toolkit-v0.1.0). The project has not claimed a PyPI distribution here.
+Packaging is configured in [`pyproject.toml`](../pyproject.toml). The version is defined in [`oee_toolkit/__init__.py`](oee_toolkit/__init__.py), and the installed command is `oee-toolkit`. Download the audited wheel or source distribution from the [Toolkit `0.3.0` GitHub release](https://github.com/0xbuffdev/open-engineering-education/releases/tag/toolkit-v0.3.0). The project has not claimed a PyPI distribution here.
 
 The package contains only the MIT-covered Toolkit implementation, the shared
-v0.2.0 parser, the release resolver, and the current `course-export-v2` JSON Schema.
+v0.2.0 parser, the release resolver and the [interface schemas](oee_toolkit/schemas/).
 The CC BY educational course Markdown and actual-course golden JSON exports
 are **not bundled**. The OEE repository maintenance checker calls the exact
 same installed-package parser implementation. `scripts/` is no longer a
@@ -80,10 +80,11 @@ Manifest generation checks source integrity without signing or publishing anythi
 
 The [release archive format](RELEASE-ARCHIVE.md) is a canonical, uncompressed TAR built from the complete OEE manifest. The release tools verify the Ed25519 attestation and install the archive without replacing existing data. Signing uses a separately trusted key and the optional `oee-toolkit[release]` dependency. The installer does not publish releases, modify learner work or change course status.
 
-The release resolver and v2 exporter are available in the published Toolkit.
-The next Toolkit candidate also provides a separate, versioned
-[assessment context export](RELEASE-CONSUMER.md#source-bound-assessment-context-toolkit-020-candidate)
-for complete source-bound review; it does not change course export v2. [OEE Workspace v0.1.0](https://github.com/0xbuffdev/oee-workspace/releases/tag/v0.1.0) uses the signed curriculum and its reviewed lock. Content and 0xNAND integration is a separate consumer task.
+Use course export v2 for structured outcomes and assessment identifiers.
+The [assessment context export](RELEASE-CONSUMER.md#source-bound-assessment-context)
+provides the full course and required briefs. The [navigation export](RELEASE-CONSUMER.md#verified-curriculum-navigation)
+provides program order, prerequisites and lesson locations. All three read
+the same installed release when given the same lock.
 
 ## Consumer commands (REL-I03)
 
@@ -107,6 +108,8 @@ The lock above identifies the actual published `2026.11.1` release, not a dispos
 oee-toolkit check SEF1 --json
 oee-toolkit check --all --json
 oee-toolkit export SEF1 --output sef1.json
+oee-toolkit assessment-context SEF1 --output sef1-context.json
+oee-toolkit navigation --output navigation.json
 
 # Hermetic CI can choose explicit reviewed inputs:
 oee-toolkit export SEF1 --lock ./oee-curriculum.lock.json \
@@ -179,10 +182,9 @@ Cross-course prerequisite codes are checked against the same verified
 installed release. Course-level exports **do not invent program catalog
 order** or establish the assessed quality of prerequisite work.
 
-The Toolkit supports offline course checks, deterministic exports and read-only inspection of an installed release. Full program-catalog export is not available in Toolkit 0.2.0. The
-[OT-I07 navigation candidate](RELEASE-CONSUMER.md#verified-curriculum-navigation-ot-i07-candidate)
-adds a separately versioned, release-wide navigation view; it requires
-reviewed distribution before consumer activation. The [Toolkit package](https://github.com/0xbuffdev/open-engineering-education/releases/tag/toolkit-v0.1.0) and [signed curriculum](https://github.com/0xbuffdev/open-engineering-education/releases/tag/curriculum-2026.11.1) have been published; future software changes still require their own release review.
+[Workspace v0.1.0](https://github.com/0xbuffdev/oee-workspace/releases/tag/v0.1.0) shipped with a Toolkit 0.1.0 pin.
+[Workspace #36](https://github.com/0xbuffdev/oee-workspace/pull/36) updated the software pin to 0.3.0 and retained curriculum `2026.11.1`.
+Follow the software and curriculum locks for the Workspace revision you use.
 
 Tests first build disposable signed releases from synthetic Git fixtures,
 then exercise the installed consumer **without Git**: deterministic v2
