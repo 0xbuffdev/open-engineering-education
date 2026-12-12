@@ -172,7 +172,7 @@ The 10–12-week duration is a provisional planning range for programming, inves
 5. **A falsifiable debugging investigation** — Record an observation, propose a causal hypothesis, choose a discriminating experiment, repair the actual cause and show a test that failed before the correction.
 6. **Independent expected results with `unittest`** — Create normal, empty, boundary and malformed cases with oracles not copied from the implementation; isolate fixture state and explain why a green test alone cannot prove a missing behavior.
 
-*Optional practice:* Repair a record parser that silently accepts invalid input and document a minimal negative fixture that would expose a regression.
+*Optional practice:* Repair a record parser that silently accepts invalid input. Predict the result for a minimal negative case before running it, then compare the copyable diagnostic output with your prediction. Return to the exercise with a different malformed record during file-handling practice and identify which part of your earlier diagnosis still applies.
 
 ### Module 8 — Local Files, Structured Records and Safe Updates
 

@@ -195,6 +195,13 @@ A useful design may move through scope and motivation, foundational mechanism, g
 
 Use worked examples and feedback to support learning, then gradually reduce scaffolding. An unfamiliar problem is particularly useful where a course claims transferable reasoning or independent engineering judgment.
 
+Choose formative support by looking at the decisions learners will eventually make on their own. In a worked example, show how an engineer chooses an observation and checks a prediction. In a follow-up case, provide the initial setup and let the learner choose the next step. Revisit the same mechanism after other work by asking the learner to reconstruct the reasoning before consulting the example. Give feedback on where the reasoning diverged from the observed behavior. Offer the fixture and feedback in a form that preserves the information and interaction the learner needs.
+
+Two examples use existing course outcomes and optional practice:
+
+- [SEF2](SEF/SEF2.md), Module 7. Demonstrate a traceback and a minimal failing input for one parser. In the next case, ask learners to pick a discriminating input and predict the result before running it. Return to debugging with a different malformed record after they work on file handling. A text fixture and copyable diagnostic output preserve the evidence.
+- [APP2](APP/APP2.md), Module 3. Demonstrate how an event handler outlives a component. Ask learners to specify the intended behavior of a changed component before diagnosing either a duplicate action or lost focus. Keep the initial state, interaction steps and expected focus destination available as text and support keyboard interaction.
+
 Do not create a separate "formative lesson" at the end of every module by habit. Feedback might be embedded in a worked example, an observation task, a failure investigation, a revision, or a project checkpoint. It need not always produce permanent evidence.
 
 ## 8. Align practice, assessment, and outcome evidence
@@ -223,6 +230,8 @@ Challenge each assessment:
 - Can an independent learner understand and reproduce the required work without hidden tools or a paid provider?
 
 The binding rules for assessed work and evidence remain in [Course Format](../spec/course-format.md) and [Evidence Rules](../spec/evidence-rules.md). This guide does not impose a test-then-lab sequence or a universal final integration exercise.
+
+Where a course uses agent-assisted formative practice, start from the learner's own short behavior specification. Ask them to state success and failure cases and the files or effects a proposed change may touch. Review the diff against that specification, derive an expected result independently and run the relevant checks before accepting the change. A supplied patch supports the same review exercise without requiring a particular assistant. For assessed work, apply the published assistance profile and the rules for criterion-preserving accommodation in [Evidence Rules](../spec/evidence-rules.md).
 
 ## 9. Recalculate workload after designing the real work
 
