@@ -2,6 +2,8 @@
 
 For curriculum `2026.12.1`, use the [December release record](RELEASE-2026.12.1.md) for the source, hashes, signature checks and changes to assessments.
 
+Use the GitHub description to tell learners what changed and how to handle earlier work. Link to the release record for verification details. For `2026.12.1`, the attached `RELEASE-EVIDENCE.txt` preserves the build references and hashes. When editing the description, leave the tag and all six assets intact. Check their identities against the [published file list](RELEASE-2026.12.1.md#steward-signing-and-draft-verification).
+
 **First release (2026-11-22):** [OEE Toolkit `0.1.0`](https://github.com/0xbuffdev/open-engineering-education/releases/tag/toolkit-v0.1.0) and [signed curriculum `2026.11.1`](https://github.com/0xbuffdev/open-engineering-education/releases/tag/curriculum-2026.11.1) are public. This document records how the first release was prepared, signed and verified. **Do not rerun the publication commands below for these tags.** They are retained for auditing the original release; new versions need new reviewed IDs, manifests and release decisions.
 
 This runbook is for OEE release maintainers. It uses the current archive builder, detached Ed25519 signature, installer and Toolkit exporter. Each archive is built from an explicit commit. The consumer never searches Git or follows a moving branch.
@@ -28,8 +30,8 @@ The first published curriculum release ID is `2026.11.1`. The successful [three-
 
 Before preparing a new release, run [Toolkit and release validation](../.github/workflows/release-validation.yml) on the reviewed release source. For curriculum-only edits, dispatch it manually and record the run's exact source commit. Routine CI validates source contracts and representative exports; it does not rerun every cross-platform release test. Retain the applicable manifest, archive, installed consumer, interoperability, independent readiness and package evidence for review. Successful test runs do not authorize publication.
 
-Use [Unsigned OEE curriculum release candidate](../.github/workflows/curriculum-official-candidate.yml)
-on the repository's **main** branch with these exact workflow inputs:
+The November run of [Unsigned OEE curriculum release candidate](../.github/workflows/curriculum-official-candidate.yml)
+used these inputs on `main`. For a new release, supply its own reviewed ID and source commit.
 
 | Input | Candidate value |
 | --- | --- |
@@ -147,6 +149,6 @@ For a **new** release, choose a new version and source commit, independently rev
 
 ## 6. Consumer status
 
-[OEE Workspace v0.1.0](https://github.com/0xbuffdev/oee-workspace/releases/tag/v0.1.0) installs and verifies the signed curriculum through the published Toolkit. Its [official](https://github.com/0xbuffdev/oee-workspace/actions/runs/45005744426) and [disposable](https://github.com/0xbuffdev/oee-workspace/actions/runs/45005744423) smoke tests passed on Ubuntu, macOS and Windows before publication.
+[OEE Workspace v0.1.0](https://github.com/0xbuffdev/oee-workspace/releases/tag/v0.1.0) shipped with curriculum `2026.11.1` as its [selected release](https://github.com/0xbuffdev/oee-workspace/blob/v0.1.0/oee-curriculum.lock.json). Its [official](https://github.com/0xbuffdev/oee-workspace/actions/runs/45005744426) and [disposable](https://github.com/0xbuffdev/oee-workspace/actions/runs/45005744423) smoke tests passed on Ubuntu, macOS and Windows before publication. Publishing a new curriculum does not update existing Workspace folders.
 
 Content/0xNAND integration requires separate consumer approval. Optional lesson-level resource maps need review against the actual released course source before activation. A signature proves source identity; it cannot promote academic course status, certify learners or authorize changes to learner files.

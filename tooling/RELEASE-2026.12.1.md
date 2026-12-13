@@ -1,10 +1,10 @@
 # Curriculum 2026.12.1 release record
 
-**Published on 13 December 2026.** [Download the signed curriculum](https://github.com/0xbuffdev/open-engineering-education/releases/tag/curriculum-2026.12.1). The archive contains all five programs. Use the [consumer instructions](RELEASE-CONSUMER.md) to verify and select this release. Keep work started on [2026.11.1](https://github.com/0xbuffdev/open-engineering-education/releases/tag/curriculum-2026.11.1) tied to its original lock and evidence.
+**Published on 13 December 2026.** [Download the signed curriculum](https://github.com/0xbuffdev/open-engineering-education/releases/tag/curriculum-2026.12.1). All 76 courses across five programs remain in draft. [Check which courses have new assessment IDs](#changes-since-2026111) before you start a new attempt. Use the [consumer instructions](RELEASE-CONSUMER.md) to verify and select this release. Keep work started on [2026.11.1](https://github.com/0xbuffdev/open-engineering-education/releases/tag/curriculum-2026.11.1) tied to its original lock and evidence.
 
 ## Source and scope
 
-The selected [source commit](https://github.com/0xbuffdev/open-engineering-education/commit/527dbe6a96fa407d493c369d218e06d7906bbc3d) includes all five programs. All 76 courses remain `draft`. The course format is `v0.2.0`. This snapshot includes two changes to the draft specification that took effect at their respective implementation merges.
+The selected [source commit](https://github.com/0xbuffdev/open-engineering-education/commit/527dbe6a96fa407d493c369d218e06d7906bbc3d) uses course format `v0.2.0`. It includes two changes to the draft specification. Each took effect when its implementation merged.
 
 | Requirement | Effective revision |
 | --- | --- |
@@ -26,9 +26,13 @@ On 12 December the repository tags, GitHub releases, candidate run history and p
 
 The fingerprint comes from the [first release decision](RELEASE-DECISION.md). The steward confirmed that key when signing the reviewed archive. A public key or digest bundled with a download cannot establish trust on its own.
 
+To verify a download, use the uncompressed `oee-curriculum-2026.12.1.tar` from the release assets. GitHub's automatic source archives have different contents. Download the matching `.attestation.json` and `.sig` files. Check the DER fingerprint of `oee-steward-ed25519-public.pem` against the independently approved value above.
+
+From the OEE checkout, use [`python3 scripts/build-curriculum-release-archive.py verify`](../scripts/build-curriculum-release-archive.py). Supply the TAR with `--archive`, the **manifest** digest from the table with `--expected-manifest-sha256`, and the corresponding files with `--attestation`, `--signature` and `--trusted-public-key`. The [detached signature](RELEASE-ARCHIVE.md#detached-signature-and-trusted-key) covers the attestation, which identifies the release and both hashes. Verification works offline and does not depend on the wording of the GitHub release notes.
+
 ## Changes since 2026.11.1
 
-The [source comparison](https://github.com/0xbuffdev/open-engineering-education/compare/curriculum-2026.11.1...527dbe6a96fa407d493c369d218e06d7906bbc3d) preserves course codes and prerequisite lists. All 76 course files changed. The Toolkit found 29 additional outcomes. Across 20 courses, 30 required assessment IDs left the set and 30 entered it. Equal counts do not establish that earlier work meets revised criteria.
+The [source comparison](https://github.com/0xbuffdev/open-engineering-education/compare/curriculum-2026.11.1...527dbe6a96fa407d493c369d218e06d7906bbc3d) shows changes to all 76 courses. Course codes and prerequisites stayed the same. The curriculum now lists 29 more outcomes. The number of required assessments stayed at 456, but 30 IDs changed across 20 courses. Before reusing earlier work, check what the revised course asks you to demonstrate.
 
 | Program | Courses | Previous outcomes | Revised outcomes | Required assessments | Courses with changed assessment IDs |
 | --- | ---: | ---: | ---: | ---: | --- |
@@ -39,7 +43,9 @@ The [source comparison](https://github.com/0xbuffdev/open-engineering-education/
 | SEC | 14 | 175 | 175 | 61 | None |
 | Total | 76 | 1,205 | 1,234 | 456 | 20 courses |
 
-For example, [revised SEF1](https://github.com/0xbuffdev/open-engineering-education/blob/527dbe6a96fa407d493c369d218e06d7906bbc3d/curriculum/SEF/SEF1.md) requires SEF1-O1 through SEF1-O8 and SEF1-AS1, SEF1-AS2 and SEF1-AS4. Keep SEF1-AS3 attempts attached to the earlier release. Toolkit 0.3.0 returns `manual-resolution-required` and an empty `reviewedRanges` for this revision. Review the full course text. Do not carry over the earlier line ranges or reading guide.
+For example, [revised SEF1](https://github.com/0xbuffdev/open-engineering-education/blob/527dbe6a96fa407d493c369d218e06d7906bbc3d/curriculum/SEF/SEF1.md) requires SEF1-O1 through SEF1-O8 and SEF1-AS1, SEF1-AS2 and SEF1-AS4. SEF1-AS4 replaces SEF1-AS3. Use at least two credible sources to explain a change in computing history. Relate it to your diagram or program trace and explain how the change could have helped people, limited access or caused harm. Include the comparison in your explanation of the model's limits.
+
+Keep SEF1-AS3 attempts with `2026.11.1`. For December's course, Toolkit 0.3.0 returns `manual-resolution-required` and an empty `reviewedRanges`. Read the full course. The earlier line ranges and Workspace reading guide apply only to November's version.
 
 ## Verification evidence
 
@@ -90,4 +96,4 @@ The steward downloaded all six assets after publication and repeated the verific
 
 Use the [reviewed lock](RELEASE-CONSUMER.md#reviewed-release-lock) for new consumers selecting this release. Workspace maintainers should independently verify the release and review the revised SEF1 course before changing defaults or attaching resources. Existing projects retain their selected version.
 
-[GitHub release metadata](https://api.github.com/repos/0xbuffdev/open-engineering-education/releases/480202865) reported `immutable: false` at publication. The project requires these bytes and the tag to remain unchanged. Verify the signature and pinned hashes on every acquisition. Publish corrections under a new identity.
+[GitHub release metadata](https://api.github.com/repos/0xbuffdev/open-engineering-education/releases/480202865) reported `immutable: false` at publication. The project requires these bytes and the tag to remain unchanged. Verify the signature and pinned hashes on every download. Corrections to the signed curriculum require a new release ID.

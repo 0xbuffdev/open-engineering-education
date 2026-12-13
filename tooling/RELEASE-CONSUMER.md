@@ -48,7 +48,7 @@ for locks, or silently update a project lock.
 
 ## Reviewed release lock
 
-Consumers commit one reviewed lock, with the exact active format:
+For a new project using December's curriculum, commit the following lock. If you already have a Workspace or other project, keep its existing lock with the work it identifies.
 
 ```json
 {
@@ -175,10 +175,11 @@ Markdown parser or second curriculum is needed. [Toolkit 0.2.0](https://github.c
 introduced assessment context v1. Toolkit 0.3.0 retains it.
 
 For example, [RFC 0015](../rfcs/0015-sef-computing-historical-societal-context.md)
-replaced SEF1-AS3 with SEF1-AS4 in `2026.12.1`. The earlier index cannot identify the
-new task. When the Toolkit returns `manual-resolution-required`, display
-the original documents and tell the reviewer that the relevant sections
-must be identified manually. Keep earlier evidence tied to its source.
+introduced the historical comparison in SEF1-AS4, which replaces SEF1-AS3
+in `2026.12.1`. For that revision, Toolkit 0.3.0 returns
+`manual-resolution-required` with an empty `reviewedRanges` list. Show
+reviewers the full course so they can identify the relevant requirements.
+Keep SEF1-AS3 evidence with `2026.11.1`.
 
 ## Verified curriculum navigation
 
@@ -213,7 +214,9 @@ or modify the installed release or reviewed lock. Output is canonical,
 with no network, Git, learner state or hidden source fallback.
 Academic review remains required.
 
-Repository tests reconstruct the exact published curriculum origin with
-disposable signing keys and exercise navigation independently of the Git
-reader. Separate real steward-signed archive, package installation,
-cross-platform and downstream consumer checks remain release gates.
+The [navigation tests](../tests/test_toolkit_release_consumer.py) rebuild
+`2026.11.1` with a disposable signing key and exercise navigation without
+the Git reader. The [December release record](RELEASE-2026.12.1.md)
+documents the all-course and navigation checks for `2026.12.1`. Each
+release still needs checks of the steward signature, package installation,
+supported platforms and downstream consumers.
