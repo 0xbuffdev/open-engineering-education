@@ -9,9 +9,13 @@ Open Engineering Education (OEE) is a free, public specification and curriculum 
 
 You can study OEE independently or teach it in a classroom or program. The public curriculum defines the same requirements in either setting.
 
-**Current specification:** `v0.2.0` (draft). The [signed curriculum release `2026.12.1`](https://github.com/0xbuffdev/open-engineering-education/releases/tag/curriculum-2026.12.1) and [OEE Toolkit `0.3.0`](https://github.com/0xbuffdev/open-engineering-education/releases/tag/toolkit-v0.3.0) are available for download. The [release record](tooling/RELEASE-2026.12.1.md) lists the verified hashes and changes since November.
+The [signed curriculum release `2026.12.1`](https://github.com/0xbuffdev/open-engineering-education/releases/tag/curriculum-2026.12.1) and [OEE Toolkit `0.3.0`](https://github.com/0xbuffdev/open-engineering-education/releases/tag/toolkit-v0.3.0) are available for download. The curriculum uses draft specification `v0.2.0`.
 
-If you use [OEE Workspace](https://github.com/0xbuffdev/oee-workspace), follow the course linked from your Workspace. [SEF1 in 2026.11.1](https://github.com/0xbuffdev/open-engineering-education/blob/f2afed3e36f6ae0495e2b44a8d9337661defeda1/curriculum/SEF/SEF1.md) ends with SEF1-AS3. [SEF1 in 2026.12.1](https://github.com/0xbuffdev/open-engineering-education/blob/527dbe6a96fa407d493c369d218e06d7906bbc3d/curriculum/SEF/SEF1.md) adds outcome SEF1-O8 and replaces that assessment with SEF1-AS4. Keep evidence tied to the version you studied. Installing a newer Toolkit leaves your curriculum selection unchanged.
+The December release revises all 76 courses. Course codes and prerequisites stayed the same, but required assessment IDs changed in 20 courses. The [release record](tooling/RELEASE-2026.12.1.md) lists the affected courses and explains how to verify the download.
+
+If you use [OEE Workspace](https://github.com/0xbuffdev/oee-workspace), follow the course linked from your Workspace. [SEF1 in 2026.11.1](https://github.com/0xbuffdev/open-engineering-education/blob/f2afed3e36f6ae0495e2b44a8d9337661defeda1/curriculum/SEF/SEF1.md) ends with SEF1-AS3. [SEF1 in 2026.12.1](https://github.com/0xbuffdev/open-engineering-education/blob/527dbe6a96fa407d493c369d218e06d7906bbc3d/curriculum/SEF/SEF1.md) replaces it with SEF1-AS4. For the new outcome, SEF1-O8, you use historical sources to explain how a change in computing affected people.
+
+Keep your evidence with the version you studied. Updating the Toolkit leaves your curriculum selection unchanged.
 
 ## Find what you need
 

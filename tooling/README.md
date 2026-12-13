@@ -49,10 +49,13 @@ python3 tooling/interop/verify_package_install.py --dist dist \
 ~~~
 
 Install the test-only `cryptography` dependency in the selected interpreter.
-For the optional actual signed-release navigation smoke, also install
-`jsonschema` in that interpreter and acquire the four pinned curriculum
-assets separately. Pass `--official-assets DIRECTORY` to the package
-verifier, optionally with `--navigation-report FILE` for byte comparison.
+For the optional [navigation test](interop/verify_navigation_release.py),
+also install `jsonschema` in that interpreter. The test uses the TAR,
+attestation, signature and public key from [curriculum 2026.11.1](https://github.com/0xbuffdev/open-engineering-education/releases/tag/curriculum-2026.11.1).
+Pass their directory to the package verifier with `--official-assets DIRECTORY`.
+Add `--navigation-report FILE` to compare the output byte for byte.
+For December's courses, use the [consumer commands](#consumer-commands-rel-i03)
+with the December lock and verified installation.
 Neither dependency is added to the base consumer runtime.
 If `ensurepip` is unavailable, the verifier reports an actionable host
 environment error before any wheel is tested. Separately, the source-readiness
