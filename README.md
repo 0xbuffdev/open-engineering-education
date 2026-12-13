@@ -9,9 +9,9 @@ Open Engineering Education (OEE) is a free, public specification and curriculum 
 
 You can study OEE independently or teach it in a classroom or program. The public curriculum defines the same requirements in either setting.
 
-**Current specification:** `v0.2.0` (draft). The [signed curriculum release `2026.11.1`](https://github.com/0xbuffdev/open-engineering-education/releases/tag/curriculum-2026.11.1) and [OEE Toolkit `0.3.0`](https://github.com/0xbuffdev/open-engineering-education/releases/tag/toolkit-v0.3.0) are available for download. The signature establishes which source was published. Learner testing is a separate requirement.
+**Current specification:** `v0.2.0` (draft). The [signed curriculum release `2026.12.1`](https://github.com/0xbuffdev/open-engineering-education/releases/tag/curriculum-2026.12.1) and [OEE Toolkit `0.3.0`](https://github.com/0xbuffdev/open-engineering-education/releases/tag/toolkit-v0.3.0) are available for download. The [release record](tooling/RELEASE-2026.12.1.md) lists the verified hashes and changes since November.
 
-For study with [OEE Workspace](https://github.com/0xbuffdev/oee-workspace), follow the course linked from your Workspace. The files on `main` can include later revisions. For example, [SEF1 in 2026.11.1](https://github.com/0xbuffdev/open-engineering-education/blob/f2afed3e36f6ae0495e2b44a8d9337661defeda1/curriculum/SEF/SEF1.md) ends with SEF1-AS3. [The revised course](curriculum/SEF/SEF1.md) adds outcome SEF1-O8 and replaces that assessment with SEF1-AS4. Keep your evidence tied to the version you studied. Installing a newer Toolkit leaves your curriculum selection unchanged.
+If you use [OEE Workspace](https://github.com/0xbuffdev/oee-workspace), follow the course linked from your Workspace. [SEF1 in 2026.11.1](https://github.com/0xbuffdev/open-engineering-education/blob/f2afed3e36f6ae0495e2b44a8d9337661defeda1/curriculum/SEF/SEF1.md) ends with SEF1-AS3. [SEF1 in 2026.12.1](https://github.com/0xbuffdev/open-engineering-education/blob/527dbe6a96fa407d493c369d218e06d7906bbc3d/curriculum/SEF/SEF1.md) adds outcome SEF1-O8 and replaces that assessment with SEF1-AS4. Keep evidence tied to the version you studied. Installing a newer Toolkit leaves your curriculum selection unchanged.
 
 ## Find what you need
 
@@ -71,7 +71,7 @@ Binding changes follow [governance](GOVERNANCE.md) and the [RFC process](rfcs/RE
 
 All five program catalogs publish `v0.2.0` draft course definitions. AI contains 16 required courses and four electives. SEC contains 13 specialist courses and a capstone; entry to the capstone requires separate completion evidence from the other SEC courses.
 
-All courses remain `draft`, including those in the signed `2026.11.1` snapshot. Structural checks and academic review alone cannot establish how well a course works with learners. The evidence needed to change a course status is defined in [Status Labels](spec/status-labels.md). The [curriculum inventory](curriculum/INVENTORY.md) explains the source and structure reports.
+All courses remain `draft`, including those in the signed `2026.12.1` snapshot. Structural checks and academic review alone cannot establish how well a course works with learners. The evidence needed to change a course status is defined in [Status Labels](spec/status-labels.md). The [curriculum inventory](curriculum/INVENTORY.md) explains the source and structure reports.
 
 The published `v0.2.0` tag contains an error in its citation metadata. The [release erratum](releases/ERRATA.md) records the correct citation information without changing the tag.
 

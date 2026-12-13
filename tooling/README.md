@@ -68,7 +68,7 @@ software-license attribution and source-archive contents. The
 repeats the test on Linux, macOS and Windows; it has no publishing
 permissions or registry credentials.
 
-The installed Toolkit reads an approved curriculum archive through the offline release resolver and exports course data in format 2. The current public curriculum is [signed release `2026.11.1`](https://github.com/0xbuffdev/open-engineering-education/releases/tag/curriculum-2026.11.1). Verify its Ed25519 signature against the independently approved steward public-key fingerprint before installing it. Installing the Toolkit package alone does not install a curriculum.
+The installed Toolkit reads an approved curriculum archive through the offline release resolver and exports course data in format 2. The current public curriculum is [signed release `2026.12.1`](https://github.com/0xbuffdev/open-engineering-education/releases/tag/curriculum-2026.12.1). Verify its Ed25519 signature against the independently approved steward public-key fingerprint before installing it. Installing the Toolkit package alone does not install a curriculum.
 
 ## Immutable curriculum release manifest (REL-I01)
 
@@ -97,12 +97,12 @@ A project must commit a reviewed `oee-curriculum.lock.json`:
 ~~~json
 {
   "formatVersion": 1,
-  "releaseId": "2026.11.1",
-  "manifestSha256": "57441494eb69c2ff9cb3f6029c8adc3c6a56f8c6ecabc43196c9b686e5959a6c"
+  "releaseId": "2026.12.1",
+  "manifestSha256": "50f8483571894cfb296778d75f1a59acbf1c598826168716ffb8ded7d90c4a23"
 }
 ~~~
 
-The lock above identifies the actual published `2026.11.1` release, not a disposable test fixture. Before installing, independently confirm the manifest digest and steward signing key against the [published release decision](RELEASE-DECISION.md) and [curriculum release](https://github.com/0xbuffdev/open-engineering-education/releases/tag/curriculum-2026.11.1). Then install the signed archive into a trusted local store and run:
+This example selects [curriculum 2026.12.1](https://github.com/0xbuffdev/open-engineering-education/releases/tag/curriculum-2026.12.1). Verify the manifest digest and steward key fingerprint against the [release record](RELEASE-2026.12.1.md). Keep the existing lock when continuing earlier work. Once you have installed the selected signed archive in a trusted store, run the following commands.
 
 ~~~sh
 oee-toolkit check SEF1 --json
@@ -199,7 +199,7 @@ python3 -m unittest discover -s tests -p 'test_*.py' -v
 python3 -m unittest discover -s tests -p 'test_toolkit_release_consumer.py' -v
 ~~~
 
-**Release records:** The [0.1.0 and 2026.11.1 release decision](RELEASE-DECISION.md) preserves verified hashes and the independent signing-key fingerprint. The [publication runbook](RELEASE-PUBLICATION.md) documents steward signing, key security and how releases are audited. Future packages and curriculum archives need their own source review, cross-platform acceptance, and explicit publication approval.
+**Release records:** The [2026.12.1 record](RELEASE-2026.12.1.md) lists the current archive, signature and assessment changes. The [0.1.0 and 2026.11.1 release decision](RELEASE-DECISION.md) preserves verified hashes and the independent signing-key fingerprint. The [publication runbook](RELEASE-PUBLICATION.md) documents steward signing, key security and how releases are audited. Future packages and curriculum archives need their own source review, cross-platform acceptance, and explicit publication approval.
 
 **License boundaries:** Original Toolkit implementation, software
 interface schemas and tests are MIT; normative OEE curriculum and actual

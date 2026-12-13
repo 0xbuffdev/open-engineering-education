@@ -1,6 +1,8 @@
 # OEE release publication record and maintainer runbook
 
-**Release status (2026-11-22):** [OEE Toolkit `0.1.0`](https://github.com/0xbuffdev/open-engineering-education/releases/tag/toolkit-v0.1.0) and [signed curriculum `2026.11.1`](https://github.com/0xbuffdev/open-engineering-education/releases/tag/curriculum-2026.11.1) are public. This document records how the first release was prepared, signed and verified. **Do not rerun the publication commands below for these tags.** They are retained for auditing the original release; new versions need new reviewed IDs, manifests and release decisions.
+For curriculum `2026.12.1`, use the [December release record](RELEASE-2026.12.1.md) for the source, hashes, signature checks and changes to assessments.
+
+**First release (2026-11-22):** [OEE Toolkit `0.1.0`](https://github.com/0xbuffdev/open-engineering-education/releases/tag/toolkit-v0.1.0) and [signed curriculum `2026.11.1`](https://github.com/0xbuffdev/open-engineering-education/releases/tag/curriculum-2026.11.1) are public. This document records how the first release was prepared, signed and verified. **Do not rerun the publication commands below for these tags.** They are retained for auditing the original release; new versions need new reviewed IDs, manifests and release decisions.
 
 This runbook is for OEE release maintainers. It uses the current archive builder, detached Ed25519 signature, installer and Toolkit exporter. Each archive is built from an explicit commit. The consumer never searches Git or follows a moving branch.
 

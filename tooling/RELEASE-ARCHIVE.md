@@ -63,7 +63,7 @@ SHA-256 and full TAR SHA-256. It is detached from the archive.
   `oee-toolkit[release]` from the published wheel or a separately approved future distribution. The default
   core parser remains dependency-free.
 
-Each future release still requires independent steward approval of the trusted public key, source hash, provenance, rights/notices, archive bytes, signature and publication. The prior approval covers only the published `2026.11.1` artifacts; see the [release decision](RELEASE-DECISION.md).
+Each release requires independent steward approval of the trusted key, source hash, provenance, rights, notices, archive bytes, signature and publication. See the decisions for [2026.11.1](RELEASE-DECISION.md) and [2026.12.1](RELEASE-2026.12.1.md). Each approval covers only the listed artifacts.
 
 ## Local disposable candidate example
 
