@@ -1,6 +1,6 @@
 # REL-I03 — Git-free installed curriculum resolution and export v2
 
-**Current status:** [OEE Toolkit `0.3.0`](https://github.com/0xbuffdev/open-engineering-education/releases/tag/toolkit-v0.3.0) reads the steward-signed [curriculum `2026.11.1`](https://github.com/0xbuffdev/open-engineering-education/releases/tag/curriculum-2026.11.1). [Workspace `v0.1.0`](https://github.com/0xbuffdev/oee-workspace/releases/tag/v0.1.0) uses Toolkit 0.1.0 with that curriculum. [Workspace #36](https://github.com/0xbuffdev/oee-workspace/pull/36) updated the Toolkit pin to 0.3.0 while keeping the same curriculum.
+[OEE Toolkit `0.3.0`](https://github.com/0xbuffdev/open-engineering-education/releases/tag/toolkit-v0.3.0) reads both [curriculum `2026.12.1`](https://github.com/0xbuffdev/open-engineering-education/releases/tag/curriculum-2026.12.1) and [curriculum `2026.11.1`](https://github.com/0xbuffdev/open-engineering-education/releases/tag/curriculum-2026.11.1). The project lock selects the curriculum. [Workspace #36](https://github.com/0xbuffdev/oee-workspace/pull/36) updated the Toolkit pin to 0.3.0 while keeping the earlier curriculum.
 
 This milestone implements the consumer side of
 [accepted RFC 0005](../rfcs/0005-immutable-curriculum-releases.md), after
@@ -53,12 +53,12 @@ Consumers commit one reviewed lock, with the exact active format:
 ```json
 {
   "formatVersion": 1,
-  "releaseId": "2026.11.1",
-  "manifestSha256": "57441494eb69c2ff9cb3f6029c8adc3c6a56f8c6ecabc43196c9b686e5959a6c"
+  "releaseId": "2026.12.1",
+  "manifestSha256": "50f8483571894cfb296778d75f1a59acbf1c598826168716ffb8ded7d90c4a23"
 }
 ```
 
-The example identifies the actual signed `2026.11.1` curriculum. Check its independently approved [source digest and steward public-key fingerprint](RELEASE-DECISION.md) before accepting or installing the release. A lock must use unique keys, a supported format, an approved `YYYY.MM.N` identifier and a full lowercase 64-character manifest SHA-256.
+The example selects the signed `2026.12.1` curriculum. Check the [manifest digest and steward public-key fingerprint](RELEASE-2026.12.1.md) before installation. The [original release record](RELEASE-DECISION.md) retains the digest for earlier work. A lock must use unique keys, a supported format, an approved `YYYY.MM.N` identifier and a full lowercase 64-character manifest SHA-256.
 Unknown/missing fields, duplicate keys, invalid UTF-8 and symlinks are
 rejected. A lock digest is expected to be obtained from a **reviewed,
 approved release record**, not derived solely from an untrusted download.
@@ -175,7 +175,7 @@ Markdown parser or second curriculum is needed. [Toolkit 0.2.0](https://github.c
 introduced assessment context v1. Toolkit 0.3.0 retains it.
 
 For example, [RFC 0015](../rfcs/0015-sef-computing-historical-societal-context.md)
-replaced SEF1-AS3 with SEF1-AS4. The earlier index cannot identify the
+replaced SEF1-AS3 with SEF1-AS4 in `2026.12.1`. The earlier index cannot identify the
 new task. When the Toolkit returns `manual-resolution-required`, display
 the original documents and tell the reviewer that the relevant sections
 must be identified manually. Keep earlier evidence tied to its source.
